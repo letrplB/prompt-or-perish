@@ -1,0 +1,33 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "prompt-or-perish",
+  "owner": {
+    "name": "bastian beitzinger"
+  },
+  "metadata": {
+    "description": "Claude Code skills for academic work: reviewing papers and abstracts, preparing to chair a session, checking documents for AI generation, and building or rebuilding lecture courses as animated HTML decks.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "research-review",
+      "source": "./plugins/research-review",
+      "description": "Multi-agent paper review with reference verification, senior-co-author review of conference abstracts (Word comments and tracked changes), session-host briefings with questions on a risk spectrum, and forensic checks of .docx files for AI generation.",
+      "version": "1.0.0",
+      "author": { "name": "bastian beitzinger" },
+      "license": "MIT",
+      "keywords": ["peer-review", "academic-writing", "reference-verification", "conference", "docx", "research"],
+      "category": "productivity"
+    },
+    {
+      "name": "teaching",
+      "source": "./plugins/teaching",
+      "description": "Analyse lecture PDFs, build and rebuild lecture courses as animated HTML decks with an agent team (scene engine, presenter view, screenshot QA, SCORM export), review decks for their red line, and write exam solution keys with grading rubrics.",
+      "version": "1.0.0",
+      "author": { "name": "bastian beitzinger" },
+      "license": "MIT",
+      "keywords": ["teaching", "lectures", "slides", "html-presentations", "exam", "education"],
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "research-review",
+  "version": "1.0.0",
+  "description": "Multi-agent paper review with reference verification, senior-co-author review of conference abstracts (Word comments and tracked changes), session-host briefings with questions on a risk spectrum, and forensic checks of .docx files for AI generation.",
+  "author": { "name": "bastian beitzinger" },
+  "license": "MIT",
+  "keywords": ["peer-review", "academic-writing", "reference-verification", "conference", "docx", "research"]
+}

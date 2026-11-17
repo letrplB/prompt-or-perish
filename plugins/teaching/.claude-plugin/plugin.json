@@ -1,0 +1,8 @@
+{
+  "name": "teaching",
+  "version": "1.0.0",
+  "description": "Analyse lecture PDFs, build and rebuild lecture courses as animated HTML decks with an agent team (scene engine, presenter view, screenshot QA, SCORM export), review decks for their red line, and write exam solution keys with grading rubrics.",
+  "author": { "name": "bastian beitzinger" },
+  "license": "MIT",
+  "keywords": ["teaching", "lectures", "slides", "html-presentations", "exam", "education"]
+}
