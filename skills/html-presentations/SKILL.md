@@ -42,7 +42,7 @@ Read references/verification.md. Check real slides in a browser, especially both
     node tools/export.mjs TALK --scorm
     node tools/export.mjs TALK --presenter
 
-Default export removes speaker notes and disables presenter mode. --presenter keeps notes and presenter features for the speaker's copy. Both exports inline local scripts, CSS, fonts and images; external resource dependencies cause export to fail. --scorm wraps the student copy for an LMS (some Moodle setups strip CSS and JS from plain file resources; a SCORM package keeps them). --site produces a selected-course bundle; --strict refuses visible unresolved placeholders. For German decks (`lang="de"`) QA also flags decimal points that should be commas.
+Default export removes speaker notes and disables presenter mode. --presenter keeps notes and presenter features for the speaker's copy. Both exports inline local scripts, CSS, fonts and images; external resource dependencies cause export to fail. --scorm wraps the student copy for an LMS (some Moodle setups strip CSS and JS from plain file resources; a SCORM package keeps them). --site produces a selected-course bundle. The export prints visible placeholders (⚠, "placeholder", "TODO", …); --strict refuses to export them. Number formatting follows the deck language: `api.fmt` and plot.js tick labels use a decimal comma for languages that write one (de, fr, …) and a point otherwise; for German decks (`lang="de"`) QA also flags decimal points that should be commas.
 
 QA reports and screenshots are transient. Keep them ignored and discard them once findings are resolved. Keep reusable tools, content sources and final deliverables.
 

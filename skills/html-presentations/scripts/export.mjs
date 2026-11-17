@@ -53,8 +53,9 @@ function inline(code) {
   if (!presenter) html = html.replace(/\sdata-(?:notes|bridge)="[^"]*"/g,'').replace(/<script\b(?=[^>]*\bid=["']speaker-notes["'])[^>]*>[\s\S]*?<\/script>/gi,'');
   html = html.replace(/<!--[\s\S]*?-->/g, '');
   const visible = html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
-  const warnings = visible.match(/Quelle klären|Quelle prüfen|⚠|Platzhalter|TODO/g) || [];
+  const warnings = visible.match(/Quelle klären|Quelle prüfen|Platzhalter|[Pp]laceholder|[Ss]ource to check|⚠|TODO/g) || [];
   if (args.includes('--strict') && warnings.length) throw new Error(code + ': unresolved placeholders: ' + [...new Set(warnings)].join(', '));
+  if (warnings.length) console.warn(code + ': visible placeholders: ' + [...new Set(warnings)].join(', '));
   const switches = '<script>window.DECK_STANDALONE=true;window.LECTURE_STUDENT=' + !presenter + ';</script>';
   html = html.replace(/<head([^>]*)>/i, '<head$1>' + switches);
   html = html.replace(/<link\b[^>]*>/gi, tag => {

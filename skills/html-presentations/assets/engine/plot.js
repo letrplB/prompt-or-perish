@@ -1,5 +1,8 @@
 /* plot.js — minimal SVG chart helper shared by all scenes. */
 (function () {
+  // tick labels: the deck language's decimal mark (de: comma, en: point) and a true minus
+  const comma = (() => { try { return new Intl.NumberFormat(document.documentElement.lang || 'en').format(1.5).includes(','); } catch (e) { return false; } })();
+  const tick = (v) => { const t = String(v).replace(/^-/, '−'); return comma ? t.replace('.', ',') : t; };
   const { svg } = Lecture.api;
 
   function plot(parent, o) {
@@ -19,11 +22,11 @@
       gGrid.innerHTML = ''; gAx.innerHTML = '';
       (opt.yticks || []).forEach((v) => {
         svg('line', { x1: sx(x0), x2: sx(x1), y1: sy(v), y2: sy(v), class: 'grid' + (opt.seven && v === 7 ? ' seven' : '') }, gGrid);
-        svg('text', { x: m.l - 16, y: sy(v) + 6, 'text-anchor': 'end' }, gAx).textContent = opt.yfmt ? opt.yfmt(v) : String(v).replace('.', ',').replace(/^-/, '−');
+        svg('text', { x: m.l - 16, y: sy(v) + 6, 'text-anchor': 'end' }, gAx).textContent = opt.yfmt ? opt.yfmt(v) : tick(v);
       });
       (opt.xticks || []).forEach((v) => {
         svg('line', { x1: sx(v), x2: sx(v), y1: sy(y0), y2: sy(y0) + 8, class: 'ax' }, gAx);
-        svg('text', { x: sx(v), y: sy(y0) + 32, 'text-anchor': 'middle' }, gAx).textContent = opt.xfmt ? opt.xfmt(v) : String(v).replace('.', ',').replace(/^-/, '−');
+        svg('text', { x: sx(v), y: sy(y0) + 32, 'text-anchor': 'middle' }, gAx).textContent = opt.xfmt ? opt.xfmt(v) : tick(v);
       });
       svg('line', { x1: sx(x0), x2: sx(x1), y1: sy(y0), y2: sy(y0), class: 'ax' }, gAx);
       svg('line', { x1: sx(x0), x2: sx(x0), y1: sy(y0), y2: sy(y1), class: 'ax' }, gAx);

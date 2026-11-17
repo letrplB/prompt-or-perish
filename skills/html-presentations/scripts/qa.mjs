@@ -189,7 +189,7 @@ for (const i of idx) {
         // a clean switch (k=0 already equals k=1) is fine; an animation must start from the previous picture
         const test = (prev, to, from, dir) => { R({ step: prev, from: prev, k: 1 }); const a = snaps(); R({ step: to, from, k: 0 }); const b0 = snaps(); R({ step: to, from, k: 1 }); const b1 = snaps();
           hosts.forEach((h, j) => { if (b0[j] !== a[j] && b0[j] !== b1[j]) bad.push(h.dataset.scene + ' click ' + s + ' ' + dir + (b1[j] === a[j] ? ': replays an animation that belongs to another click' : ': jumps, then animates')); }); };
-        test(s - 1, s, s - 1, 'vorwärts'); test(s, s - 1, s, 'rückwärts');
+        test(s - 1, s, s - 1, 'forward'); test(s, s - 1, s, 'backward');
       }
       R({ step: ${steps[i]}, from: ${steps[i]}, k: 1 }); return bad; })()`);
     if (jumps.length) res.warn.push({ type: 'jump-step', hits: jumps });

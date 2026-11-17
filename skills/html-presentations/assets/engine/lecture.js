@@ -33,6 +33,8 @@
   }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // decimal comma for languages that write one (de, fr, …), point otherwise (en); read from <html lang> at call time
+  const decimalComma = () => { try { return new Intl.NumberFormat(document.documentElement.lang || 'en').format(1.5).includes(','); } catch (e) { return false; } };
   const easeInOut = (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
   const api = {
@@ -52,7 +54,7 @@
       if (parent) parent.appendChild(n);
       return n;
     },
-    fmt(x, d = 2) { return x.toFixed(d).replace('.', ',').replace(/^-/, '−'); },   // German decimal comma, true minus sign
+    fmt(x, d = 2) { const t = x.toFixed(d).replace(/^-/, '−'); return decimalComma() ? t.replace('.', ',') : t; },   // the deck language's decimal mark, true minus sign
     reveal(step, from, k, at) { const now = step >= at, before = from >= at; return now && before ? 1 : now ? k : before ? 1 - k : 0; },
     seeded(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); },
   };
