@@ -1,0 +1,831 @@
+{
+  "format": "mining-schema-tree/1",
+  "schemaKey": "msn-template-removal",
+  "version": 1,
+  "label": "Template removal and pore structure of mesoporous silica nanoparticles",
+  "description": "How does the template-removal route (calcination vs. solvent extraction) change the pore diameter and specific surface area of mesoporous silica nanoparticles?",
+  "tree": [
+    {
+      "node": "field",
+      "key": "label",
+      "required": true,
+      "field": {
+        "key": "label",
+        "label": "Label",
+        "type": "text"
+      },
+      "id": "948abd41-c707-54d0-b81d-fe7062beb8bb"
+    },
+    {
+      "node": "field",
+      "key": "data_origin",
+      "field": {
+        "key": "data_origin",
+        "label": "Data origin",
+        "type": "select",
+        "options": [
+          "measured",
+          "literature"
+        ]
+      },
+      "id": "3349c40c-c23d-5430-80dd-536152a5ca01"
+    },
+    {
+      "node": "field",
+      "key": "produced_by",
+      "field": {
+        "key": "produced_by",
+        "label": "Produced by",
+        "type": "select",
+        "options": [
+          "agent_extracted",
+          "matrix_lifted",
+          "hand_authored",
+          "si_followup"
+        ]
+      },
+      "id": "1542ee04-f5ab-537d-ad9c-d84f51f64fea"
+    },
+    {
+      "node": "field",
+      "key": "verification",
+      "field": {
+        "key": "verification",
+        "label": "Verification",
+        "type": "select",
+        "options": [
+          "unverified",
+          "human_corrected",
+          "gold"
+        ]
+      },
+      "id": "a98a4bb2-b343-5efc-ab3c-3219897cad37"
+    },
+    {
+      "node": "group",
+      "id": "e163ecfc-c9c7-536c-a705-c8d153c6f315",
+      "key": "paper",
+      "label": "Paper",
+      "children": [
+        {
+          "node": "field",
+          "id": "7d33bbf2-edc0-5d58-8cb7-3ba838ae059e",
+          "key": "literature_id",
+          "field": {
+            "key": "literature_id",
+            "label": "Literature item",
+            "type": "text",
+            "description": "The literature item this record was mined from. Written by the platform from the import source."
+          },
+          "moduleNodeId": "mol-paper-literature-id"
+        },
+        {
+          "node": "field",
+          "id": "df6a3708-0d4c-5145-b178-ede10e642ca7",
+          "key": "literature_doi",
+          "field": {
+            "key": "literature_doi",
+            "label": "Literature DOI",
+            "type": "text",
+            "description": "The literature item's DOI, where it has one. Written by the platform from the import source."
+          },
+          "moduleNodeId": "mol-paper-literature-doi"
+        },
+        {
+          "node": "field",
+          "id": "a4f3e802-5c75-5edd-89ed-fb75d433f2d5",
+          "key": "summary",
+          "field": {
+            "key": "summary",
+            "label": "Summary",
+            "type": "text"
+          },
+          "moduleNodeId": "mol-paper-summary"
+        },
+        {
+          "node": "field",
+          "id": "15664447-f6da-545e-91ec-b77ee9a4d2ea",
+          "key": "research_focus",
+          "field": {
+            "key": "research_focus",
+            "label": "Research focus",
+            "type": "text"
+          },
+          "moduleNodeId": "mol-paper-research-focus"
+        },
+        {
+          "node": "field",
+          "id": "a419ea72-71ea-5e25-a96a-b3bb16eda4dc",
+          "key": "keywords",
+          "occurrence": "many",
+          "field": {
+            "key": "keywords",
+            "label": "Keywords",
+            "type": "text"
+          },
+          "moduleNodeId": "mol-paper-keywords"
+        },
+        {
+          "node": "group",
+          "id": "7b1fe292-6bfe-51e9-b613-4c93c3b98c64",
+          "key": "claims",
+          "label": "Claims",
+          "occurrence": "many",
+          "keyField": "id",
+          "children": [
+            {
+              "node": "field",
+              "id": "10c366aa-e3d3-5a5f-8ae0-62c128f6f065",
+              "key": "id",
+              "field": {
+                "key": "id",
+                "label": "Id",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-paper-claim-id"
+            },
+            {
+              "node": "field",
+              "id": "830215da-8dca-5b49-a40c-0a8bd78f230f",
+              "key": "statement",
+              "required": true,
+              "field": {
+                "key": "statement",
+                "label": "Statement",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-paper-claim-statement"
+            },
+            {
+              "node": "field",
+              "id": "76a1d68d-f2cc-52aa-8b5a-aec8200d513b",
+              "key": "kind",
+              "field": {
+                "key": "kind",
+                "label": "Kind",
+                "type": "select",
+                "options": [
+                  "empirical",
+                  "mechanistic",
+                  "comparative"
+                ]
+              },
+              "moduleNodeId": "mol-paper-claim-kind"
+            },
+            {
+              "node": "field",
+              "id": "39eb323a-b531-59f0-af89-f86aa8ea151d",
+              "key": "strength",
+              "field": {
+                "key": "strength",
+                "label": "Strength",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-paper-claim-strength"
+            },
+            {
+              "node": "field",
+              "id": "96de5d50-f8ad-593b-9fca-97a65187d4ee",
+              "key": "evidence_type",
+              "occurrence": "many",
+              "field": {
+                "key": "evidence_type",
+                "label": "Evidence type",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-paper-claim-evidence-type"
+            },
+            {
+              "node": "field",
+              "id": "8a40bad7-f3ce-5192-ad97-eaf90a49deb5",
+              "key": "support",
+              "field": {
+                "key": "support",
+                "label": "Support",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-paper-claim-support"
+            },
+            {
+              "node": "field",
+              "id": "ad6bdb1a-b456-5121-9cdd-c42542f81d0a",
+              "key": "quantitative",
+              "field": {
+                "key": "quantitative",
+                "label": "Quantitative",
+                "type": "boolean"
+              },
+              "moduleNodeId": "mol-paper-claim-quantitative"
+            },
+            {
+              "node": "field",
+              "id": "8592689c-c1a4-5556-a07a-f48129e35491",
+              "key": "origin",
+              "field": {
+                "key": "origin",
+                "label": "Origin",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-paper-claim-origin"
+            },
+            {
+              "node": "field",
+              "id": "69216acd-889d-5d8f-96e8-f9aa64770c12",
+              "key": "quote",
+              "field": {
+                "key": "quote",
+                "label": "Quote",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-paper-claim-quote"
+            },
+            {
+              "node": "field",
+              "id": "4ec8fbc5-143a-5bde-bbb7-158367aa13b9",
+              "key": "location",
+              "field": {
+                "key": "location",
+                "label": "Location",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-paper-claim-location"
+            },
+            {
+              "node": "field",
+              "id": "48a2ac1d-223b-5d1c-8aec-d5c97b650b11",
+              "key": "dossier_item_id",
+              "field": {
+                "key": "dossier_item_id",
+                "label": "Paper dossier item",
+                "type": "text",
+                "description": "The paper dossier item whose passages anchor this claim (its id), where the platform keeps a dossier of the paper's passages. Optional; a claim without it keeps its quote."
+              },
+              "moduleNodeId": "mol-paper-claim-dossier-item"
+            },
+            {
+              "node": "field",
+              "id": "1e6e07fc-19db-512e-bf2f-7c339a43d38a",
+              "key": "about",
+              "occurrence": "many",
+              "field": {
+                "key": "about",
+                "label": "About",
+                "type": "text",
+                "description": "Labels of the samples (in samples) this claim is about."
+              },
+              "moduleNodeId": "mol-paper-claim-about"
+            },
+            {
+              "node": "field",
+              "id": "bfdce07f-fc80-571a-92ee-0e960040dd80",
+              "key": "values",
+              "occurrence": "many",
+              "field": {
+                "key": "values",
+                "label": "Values",
+                "type": "text",
+                "description": "Paths of the values behind this claim, written like a known gap’s field path (samples[].sorption.pore_diameter)."
+              },
+              "moduleNodeId": "mol-paper-claim-values"
+            }
+          ],
+          "moduleNodeId": "mol-paper-claims"
+        },
+        {
+          "node": "group",
+          "id": "33c7aa35-5319-58f1-a674-9ed9c707b57e",
+          "key": "known_gaps",
+          "label": "Known gaps",
+          "children": [
+            {
+              "node": "field",
+              "id": "9302066c-1754-52d5-98df-e59747ad96da",
+              "key": "needed",
+              "field": {
+                "key": "needed",
+                "label": "Needed",
+                "type": "boolean"
+              },
+              "moduleNodeId": "mol-paper-known-gaps-needed"
+            },
+            {
+              "node": "group",
+              "id": "21165f68-08a6-54b9-9bfd-c9f0341191b8",
+              "key": "items",
+              "label": "Items",
+              "occurrence": "many",
+              "children": [
+                {
+                  "node": "field",
+                  "id": "ffa33a0e-e2e4-5b5e-acd3-5e5ff1bd00ae",
+                  "key": "text",
+                  "required": true,
+                  "field": {
+                    "key": "text",
+                    "label": "Gap",
+                    "type": "text"
+                  },
+                  "moduleNodeId": "mol-paper-known-gap-text"
+                },
+                {
+                  "node": "field",
+                  "id": "5b493d31-b99f-5e74-92b2-57cd52c6ecb3",
+                  "key": "field_path",
+                  "field": {
+                    "key": "field_path",
+                    "label": "Field path",
+                    "type": "text"
+                  },
+                  "moduleNodeId": "mol-paper-known-gap-field-path"
+                }
+              ],
+              "moduleNodeId": "mol-paper-known-gaps-items"
+            },
+            {
+              "node": "field",
+              "id": "3b3dde35-55d1-5101-89f6-1cd9369e5f31",
+              "key": "reference_hint",
+              "field": {
+                "key": "reference_hint",
+                "label": "Reference hint",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-paper-known-gaps-reference-hint"
+            }
+          ],
+          "moduleNodeId": "mol-paper-known-gaps"
+        },
+        {
+          "node": "field",
+          "id": "fddf5d4d-80f2-5172-8ba0-1b3cf98c80cd",
+          "key": "extraction_notes",
+          "field": {
+            "key": "extraction_notes",
+            "label": "Extraction notes",
+            "type": "text"
+          },
+          "moduleNodeId": "mol-paper-extraction-notes"
+        }
+      ],
+      "fromModule": "paper@v2",
+      "moduleNodeId": "mol-paper"
+    },
+    {
+      "node": "field",
+      "id": "ca3b1471-761c-50ba-9636-7de7295452b8",
+      "key": "compares_routes",
+      "field": {
+        "key": "compares_routes",
+        "label": "Compares routes",
+        "type": "boolean",
+        "description": "True when the paper removes the template from one parent batch by both routes."
+      }
+    },
+    {
+      "node": "group",
+      "id": "3c56b3a1-79cd-5247-95d2-f5bd0c5f4922",
+      "key": "samples",
+      "label": "Samples",
+      "occurrence": "many",
+      "keyField": "label",
+      "children": [
+        {
+          "node": "field",
+          "id": "2df5b832-7002-5d56-be11-3f81612563ac",
+          "key": "label",
+          "required": true,
+          "field": {
+            "key": "label",
+            "label": "Label",
+            "type": "text"
+          }
+        },
+        {
+          "node": "field",
+          "id": "62ce1a1b-5286-586b-9684-d1b6bfb5d5fd",
+          "key": "template_removal_step",
+          "field": {
+            "key": "template_removal_step",
+            "label": "Template removal",
+            "type": "select",
+            "options": [
+              "calcination",
+              "solvent_extraction"
+            ],
+            "description": "The route that removed the template: a step key. Its conditions go in the stage that does it (stages[], stage_label \"template removal\")."
+          }
+        },
+        {
+          "node": "group",
+          "id": "7798c1ea-661a-5eae-8eaa-da4d0801a3f1",
+          "key": "stages",
+          "label": "Synthesis Stages",
+          "occurrence": "many",
+          "keyField": "stage_label",
+          "children": [
+            {
+              "node": "field",
+              "id": "9eca5e82-adeb-504c-9740-52170505b75d",
+              "key": "stage_label",
+              "required": true,
+              "field": {
+                "key": "stage_label",
+                "label": "Stage Label",
+                "type": "text"
+              },
+              "moduleNodeId": "mol-stage-label"
+            },
+            {
+              "node": "field",
+              "id": "289e1568-6cfb-56c3-b941-6d211a3b4803",
+              "key": "stage_role",
+              "field": {
+                "key": "stage_role",
+                "label": "Stage Role",
+                "type": "select",
+                "options": [
+                  "base",
+                  "functionalized",
+                  "coated",
+                  "re_derivatized",
+                  "targeted",
+                  "doped",
+                  "other"
+                ]
+              },
+              "moduleNodeId": "mol-stage-role"
+            },
+            {
+              "node": "group",
+              "id": "afcaeab4-4aae-5106-9122-150027fab593",
+              "key": "inputs",
+              "label": "Inputs",
+              "occurrence": "many",
+              "keyField": "name",
+              "children": [
+                {
+                  "node": "field",
+                  "id": "4ef0f828-30b7-5642-8b12-fe2f4a629833",
+                  "key": "kind",
+                  "field": {
+                    "key": "kind",
+                    "label": "Kind",
+                    "type": "select",
+                    "options": [
+                      "chemical",
+                      "material",
+                      "mixture",
+                      "solution",
+                      "buffer",
+                      "gas",
+                      "other"
+                    ]
+                  },
+                  "moduleNodeId": "mol-input-kind"
+                },
+                {
+                  "node": "field",
+                  "id": "427024cd-dc95-5260-8a40-ae888db3e05f",
+                  "key": "name",
+                  "field": {
+                    "key": "name",
+                    "label": "Name",
+                    "type": "text"
+                  },
+                  "moduleNodeId": "mol-input-name"
+                },
+                {
+                  "node": "field",
+                  "id": "d2dda225-1730-5bfc-93a5-438d62e2537f",
+                  "key": "role",
+                  "field": {
+                    "key": "role",
+                    "label": "Role",
+                    "type": "select",
+                    "registry": "component_role",
+                    "description": "The part the input plays: a component role key, a shared role (linker, metal_source, modulator, solvent, …) or one of the organization's own. Checked against the organization's component role registry when written; a label or alias is refused with the key to write."
+                  },
+                  "moduleNodeId": "mol-input-role"
+                },
+                {
+                  "node": "field",
+                  "id": "b14bfb7d-9b9f-5840-ae5b-0f0427fe5804",
+                  "key": "identifier",
+                  "field": {
+                    "key": "identifier",
+                    "label": "Identifier",
+                    "type": "text"
+                  },
+                  "moduleNodeId": "mol-input-identifier"
+                },
+                {
+                  "node": "field",
+                  "id": "ba167a0c-467b-53d8-979f-97ce50422c51",
+                  "key": "phase",
+                  "field": {
+                    "key": "phase",
+                    "label": "Phase",
+                    "type": "text",
+                    "description": "Reaction phase / mixture this input belongs to (e.g. \"aqueous\", \"oil\", \"catalyst slurry\"). Free text — mirrors the stoichiometry matrix phase column; NOT a physical-state enum."
+                  },
+                  "moduleNodeId": "mol-input-phase"
+                },
+                {
+                  "node": "field",
+                  "id": "9d0083ec-741d-5c47-aaaf-04faa9e453dd",
+                  "key": "limiting",
+                  "field": {
+                    "key": "limiting",
+                    "label": "Limiting",
+                    "type": "boolean",
+                    "description": "True when this input is the limiting reactant."
+                  },
+                  "moduleNodeId": "mol-input-limiting"
+                },
+                {
+                  "node": "measurement",
+                  "id": "88a59e5c-2e61-59e7-83ce-18167e086cd8",
+                  "key": "mass",
+                  "measurand": "mass",
+                  "moduleNodeId": "mol-input-mass"
+                },
+                {
+                  "node": "measurement",
+                  "id": "ea412cbe-8838-52ea-ab82-c8fc26775073",
+                  "key": "amount_of_substance",
+                  "measurand": "amount_of_substance",
+                  "moduleNodeId": "mol-input-amount-of-substance"
+                },
+                {
+                  "node": "measurement",
+                  "id": "206ba67d-e891-5f35-8a31-c3cb00b9b520",
+                  "key": "volume",
+                  "measurand": "volume",
+                  "moduleNodeId": "mol-input-volume"
+                },
+                {
+                  "node": "measurement",
+                  "id": "48c75c49-33c5-5b7e-945f-af2e5f643f04",
+                  "key": "molar_equivalents",
+                  "measurand": "molar_equivalents",
+                  "moduleNodeId": "mol-input-molar-equivalents"
+                },
+                {
+                  "node": "group",
+                  "id": "f5032b73-e24f-552c-839d-b09bf0b95655",
+                  "key": "subcomponents",
+                  "label": "Subcomponents",
+                  "occurrence": "many",
+                  "keyField": "name",
+                  "children": [
+                    {
+                      "node": "field",
+                      "id": "ba0fd7b6-db51-5330-98d6-696d5cc11917",
+                      "key": "kind",
+                      "field": {
+                        "key": "kind",
+                        "label": "Kind",
+                        "type": "select",
+                        "options": [
+                          "chemical",
+                          "material",
+                          "mixture",
+                          "solution",
+                          "buffer",
+                          "gas",
+                          "other"
+                        ]
+                      },
+                      "moduleNodeId": "mol-subcomponent-kind"
+                    },
+                    {
+                      "node": "field",
+                      "id": "aeebc9de-6b20-53ee-b3dd-e584482750ca",
+                      "key": "name",
+                      "field": {
+                        "key": "name",
+                        "label": "Name",
+                        "type": "text"
+                      },
+                      "moduleNodeId": "mol-subcomponent-name"
+                    },
+                    {
+                      "node": "measurement",
+                      "id": "db4157ce-ac49-5a63-a61f-dd4b4861b116",
+                      "key": "mass_fraction",
+                      "measurand": "mass_fraction",
+                      "moduleNodeId": "mol-subcomponent-mass-fraction"
+                    },
+                    {
+                      "node": "measurement",
+                      "id": "15a91606-4fa2-5c63-b418-dcc9fa4d537a",
+                      "key": "mole_fraction",
+                      "measurand": "mole_fraction",
+                      "moduleNodeId": "mol-subcomponent-mole-fraction"
+                    },
+                    {
+                      "node": "measurement",
+                      "id": "9f8e3854-87e9-5078-a8b3-5d5fb58c4ced",
+                      "key": "volume_fraction",
+                      "measurand": "volume_fraction",
+                      "moduleNodeId": "mol-subcomponent-volume-fraction"
+                    }
+                  ],
+                  "moduleNodeId": "mol-input-subcomponents"
+                }
+              ],
+              "moduleNodeId": "mol-inputs"
+            },
+            {
+              "node": "group",
+              "id": "ecad2af1-db4d-543a-ab82-296f9bb8ba8f",
+              "key": "conditions",
+              "label": "Conditions",
+              "children": [
+                {
+                  "node": "measurement",
+                  "id": "b463f27d-6d41-5872-ae42-83392cce734a",
+                  "key": "duration",
+                  "measurand": "duration",
+                  "moduleNodeId": "mol-condition-duration"
+                },
+                {
+                  "node": "field",
+                  "id": "f2cd2bf7-10bf-5988-a304-4847595180fe",
+                  "key": "atmosphere",
+                  "field": {
+                    "key": "atmosphere",
+                    "label": "Atmosphere",
+                    "type": "text"
+                  },
+                  "moduleNodeId": "mol-condition-atmosphere"
+                },
+                {
+                  "node": "measurement",
+                  "id": "67d63b1e-4af4-5591-8616-91fa7f6ddd43",
+                  "key": "temperature",
+                  "measurand": "temperature",
+                  "moduleNodeId": "mol-condition-temperature"
+                }
+              ],
+              "moduleNodeId": "mol-conditions"
+            }
+          ],
+          "fromModule": "stages@v4",
+          "moduleNodeId": "mol-stages"
+        },
+        {
+          "node": "group",
+          "id": "9aecd64c-e28d-5fea-a2d5-8f1e96ad8b26",
+          "key": "sorption",
+          "label": "Gas physisorption",
+          "description": "Surface area, pore size and pore volume from a gas physisorption isotherm, with the adsorptive the isotherm was measured with.",
+          "children": [
+            {
+              "node": "measurement",
+              "id": "30e4541e-5018-5a61-a4bd-c83eff4ed26f",
+              "key": "specific_surface_area",
+              "label": "Specific surface area",
+              "description": "Name the evaluation in method (bet, langmuir, t_plot, …), not just gas_physisorption.",
+              "measurand": "specific_surface_area",
+              "moduleNodeId": "mol-gasphys-specific-surface-area"
+            },
+            {
+              "node": "measurement",
+              "id": "3b1d3e0e-bf8a-51c3-87b2-a2665b45615b",
+              "key": "pore_diameter",
+              "label": "Pore diameter (peak)",
+              "description": "The peak of the pore size distribution (statistic mode), or a single stated pore size. One evaluation per value: the method names the kernel (bjh_desorption, nldft_equilibrium_kernel, …).",
+              "measurand": "pore_diameter",
+              "moduleNodeId": "mol-gasphys-pore-diameter"
+            },
+            {
+              "node": "measurement",
+              "id": "cd53bba5-cefa-5cdb-a2db-c01176f8da27",
+              "key": "pore_diameter_range",
+              "label": "Pore diameter (range)",
+              "description": "The span of the distribution as the paper states it (value_shape range), kept apart from the peak: a range is never turned into a midpoint.",
+              "measurand": "pore_diameter",
+              "moduleNodeId": "mol-gasphys-pore-diameter-range"
+            },
+            {
+              "node": "measurement",
+              "id": "8b4accab-8639-5a70-ad36-040a9cf4ab41",
+              "key": "total_pore_volume",
+              "label": "Total pore volume",
+              "description": "State the relative pressure it was read at in the location or quote; it is not a second pore volume.",
+              "measurand": "total_pore_volume",
+              "moduleNodeId": "mol-gasphys-total-pore-volume"
+            },
+            {
+              "node": "measurement",
+              "id": "f69c91de-86ed-5f1f-84c8-238d87efd184",
+              "key": "micropore_volume",
+              "label": "Micropore volume",
+              "description": "Name the evaluation in method (t_plot, dubinin_radushkevich, nldft, …).",
+              "measurand": "micropore_volume",
+              "moduleNodeId": "mol-gasphys-micropore-volume"
+            },
+            {
+              "node": "group",
+              "id": "025a074d-ab96-5418-91fd-d75c075f7fa4",
+              "key": "conditions",
+              "label": "Conditions",
+              "children": [
+                {
+                  "node": "measurement",
+                  "id": "23ef01b3-05ff-5f41-8c97-1df29027dea6",
+                  "key": "adsorptive",
+                  "label": "Adsorptive",
+                  "description": "The gas of the isotherm (category n2, ar, co2, kr, …). Every gas physisorption method requires it.",
+                  "measurand": "adsorptive",
+                  "moduleNodeId": "mol-gasphys-adsorptive"
+                }
+              ],
+              "moduleNodeId": "mol-gasphys-conditions"
+            },
+            {
+              "node": "field",
+              "id": "7f875742-bb9a-5468-82ee-850bc0f9dc1f",
+              "key": "bet_c_constant",
+              "field": {
+                "key": "bet_c_constant",
+                "label": "BET C constant",
+                "type": "number",
+                "description": "The C constant of the BET fit, as reported."
+              },
+              "moduleNodeId": "mol-gasphys-bet-c-constant"
+            }
+          ],
+          "fromModule": "gas_physisorption@v1",
+          "moduleNodeId": "mol-gas-physisorption"
+        },
+        {
+          "node": "group",
+          "id": "0ecfb0fd-6daa-5666-97bd-f48b2cd37e17",
+          "key": "colloid",
+          "label": "Colloid size and charge",
+          "description": "Hydrodynamic size, polydispersity and zeta potential of colloids, with the medium and pH they were measured in.",
+          "children": [
+            {
+              "node": "measurement",
+              "id": "deb9cf2e-559b-54a7-bfc4-c305e9e26e79",
+              "key": "hydrodynamic_diameter_z_average",
+              "label": "Z-average hydrodynamic diameter",
+              "description": "The cumulants z-average of dynamic light scattering. An intensity- or number-weighted peak is a different measurand.",
+              "measurand": "hydrodynamic_diameter_z_average",
+              "moduleNodeId": "mol-colloid-z-average"
+            },
+            {
+              "node": "measurement",
+              "id": "8da04804-e6c5-5d33-a3cd-6971ab0c4427",
+              "key": "dls_polydispersity_index",
+              "label": "Polydispersity index (DLS)",
+              "description": "The cumulants PDI. A spread, not an uncertainty of the size.",
+              "measurand": "dls_polydispersity_index",
+              "moduleNodeId": "mol-colloid-pdi"
+            },
+            {
+              "node": "measurement",
+              "id": "0935458e-64e5-545e-aceb-9ec01b513b30",
+              "key": "zeta_potential",
+              "label": "Zeta potential",
+              "description": "Name the model in method where the paper says it (els_smoluchowski, els_huckel).",
+              "measurand": "zeta_potential",
+              "moduleNodeId": "mol-colloid-zeta-potential"
+            },
+            {
+              "node": "group",
+              "id": "5932f773-4fd0-565d-8c75-38ebb04edc68",
+              "key": "conditions",
+              "label": "Conditions",
+              "children": [
+                {
+                  "node": "measurement",
+                  "id": "76bc65ec-e818-5248-b32d-1081ea343840",
+                  "key": "medium",
+                  "label": "Medium",
+                  "description": "The dispersion medium (category). Size and zeta potential cannot be read without it.",
+                  "measurand": "medium",
+                  "moduleNodeId": "mol-colloid-medium"
+                },
+                {
+                  "node": "measurement",
+                  "id": "3f67b4e3-e70e-53ae-b1c0-47979c3605ce",
+                  "key": "ph",
+                  "label": "pH",
+                  "description": "The pH of the dispersion, where stated.",
+                  "measurand": "ph",
+                  "moduleNodeId": "mol-colloid-ph"
+                }
+              ],
+              "moduleNodeId": "mol-colloid-conditions"
+            }
+          ],
+          "fromModule": "colloid_size_charge@v1",
+          "moduleNodeId": "mol-colloid-size-charge"
+        }
+      ]
+    }
+  ]
+}

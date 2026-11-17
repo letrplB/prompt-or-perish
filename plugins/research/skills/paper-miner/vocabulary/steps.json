@@ -1,0 +1,573 @@
+[
+  {
+    "key": "acid_digestion",
+    "label": "Acid digestion",
+    "parent": "sample_preparation",
+    "definition": "Dissolving a solid sample in acid, often microwave-heated, to bring elements into solution.",
+    "aliases": [
+      "microwave digestion",
+      "wet digestion"
+    ]
+  },
+  {
+    "key": "addition",
+    "label": "Addition and dosing",
+    "definition": "Adding one material to another; amount, rate and order are settings.",
+    "aliases": [
+      "adding",
+      "dropwise addition",
+      "injection",
+      "dosing",
+      "charging"
+    ]
+  },
+  {
+    "key": "aging",
+    "label": "Aging",
+    "parent": "reaction",
+    "definition": "Holding a product mixture without further additions so its structure develops (ripening, condensation).",
+    "aliases": [
+      "ageing",
+      "maturation"
+    ]
+  },
+  {
+    "key": "annealing",
+    "label": "Annealing",
+    "parent": "thermal_treatment",
+    "definition": "Heating and holding a solid to change its structure without intended decomposition, often in inert gas."
+  },
+  {
+    "key": "calcination",
+    "label": "Calcination",
+    "parent": "thermal_treatment",
+    "definition": "Heating a solid in air or oxygen to decompose or burn off components, or to change its phase.",
+    "aliases": [
+      "calcining"
+    ]
+  },
+  {
+    "key": "centrifugation",
+    "label": "Centrifugation",
+    "parent": "separation",
+    "definition": "Separating phases or particles by sedimentation in a centrifugal field.",
+    "aliases": [
+      "centrifuging",
+      "spin down",
+      "pelleting",
+      "ultracentrifugation"
+    ]
+  },
+  {
+    "key": "chemical_treatment",
+    "label": "Chemical treatment",
+    "definition": "Treating a solid with a reagent solution to remove, dissolve or exchange part of it."
+  },
+  {
+    "key": "coating",
+    "label": "Coating",
+    "parent": "surface_modification",
+    "definition": "Depositing a non-covalently bound layer (polymer, lipid, shell) on a surface or particle.",
+    "aliases": [
+      "surface coating",
+      "layer-by-layer assembly"
+    ]
+  },
+  {
+    "key": "column_chromatography",
+    "label": "Column chromatography (preparative)",
+    "parent": "purification",
+    "definition": "Isolating a product by passing a mixture through a column of stationary phase.",
+    "aliases": [
+      "flash chromatography",
+      "flash column chromatography"
+    ]
+  },
+  {
+    "key": "decantation",
+    "label": "Decantation",
+    "parent": "separation",
+    "definition": "Pouring or drawing off a liquid from a settled solid or a denser liquid.",
+    "aliases": [
+      "decanting",
+      "supernatant removal"
+    ]
+  },
+  {
+    "key": "dialysis",
+    "label": "Dialysis",
+    "parent": "purification",
+    "definition": "Removing small solutes from a solution or dispersion by diffusion through a semipermeable membrane.",
+    "aliases": [
+      "dialysing",
+      "dialyzing"
+    ]
+  },
+  {
+    "key": "dilution",
+    "label": "Dilution",
+    "parent": "addition",
+    "definition": "Adding solvent to lower the concentration of a solution or dispersion.",
+    "aliases": [
+      "diluting"
+    ]
+  },
+  {
+    "key": "dissolution",
+    "label": "Dissolution",
+    "parent": "mixing_and_dispersion",
+    "definition": "Dissolving a solid, liquid or gas in a solvent to give a solution.",
+    "aliases": [
+      "dissolving"
+    ]
+  },
+  {
+    "key": "distillation",
+    "label": "Distillation",
+    "parent": "separation",
+    "definition": "Separating liquids by evaporation and recondensation according to volatility.",
+    "aliases": [
+      "fractional distillation",
+      "vacuum distillation"
+    ]
+  },
+  {
+    "key": "drop_casting",
+    "label": "Drop casting",
+    "parent": "sample_preparation",
+    "definition": "Depositing a drop of dispersion on a grid or substrate and letting it dry.",
+    "aliases": [
+      "drop deposition",
+      "drop coating"
+    ]
+  },
+  {
+    "key": "drying",
+    "label": "Drying",
+    "definition": "Removing solvent or moisture from a material."
+  },
+  {
+    "key": "emulsification",
+    "label": "Emulsification",
+    "parent": "mixing_and_dispersion",
+    "definition": "Dispersing one liquid as droplets in another, immiscible liquid.",
+    "aliases": [
+      "emulsifying"
+    ]
+  },
+  {
+    "key": "etching",
+    "label": "Etching",
+    "parent": "chemical_treatment",
+    "definition": "Removing material from a solid by dissolving it chemically, e.g. a silica template with HF or NaOH.",
+    "aliases": [
+      "template etching",
+      "chemical etching",
+      "template dissolution",
+      "core etching"
+    ]
+  },
+  {
+    "key": "filtration",
+    "label": "Filtration",
+    "parent": "separation",
+    "definition": "Separating a solid from a fluid by passing the fluid through a porous medium that retains the solid.",
+    "aliases": [
+      "filtering",
+      "vacuum filtration",
+      "suction filtration",
+      "syringe filtration"
+    ]
+  },
+  {
+    "key": "freeze_drying",
+    "label": "Freeze-drying",
+    "parent": "drying",
+    "definition": "Drying a frozen sample by subliming the solvent under vacuum.",
+    "aliases": [
+      "lyophilisation",
+      "lyophilization"
+    ]
+  },
+  {
+    "key": "grafting",
+    "label": "Grafting",
+    "parent": "surface_modification",
+    "definition": "Covalently attaching molecules or polymers to a surface.",
+    "aliases": [
+      "covalent functionalization",
+      "surface functionalization",
+      "silanization",
+      "silanisation",
+      "post-grafting",
+      "conjugation"
+    ]
+  },
+  {
+    "key": "homogenization",
+    "label": "Homogenization",
+    "parent": "mixing_and_dispersion",
+    "definition": "Dispersing or emulsifying by high shear or high pressure in a homogeniser.",
+    "aliases": [
+      "homogenisation",
+      "high-shear mixing",
+      "high-pressure homogenization"
+    ]
+  },
+  {
+    "key": "hydrothermal_treatment",
+    "label": "Hydrothermal or solvothermal treatment",
+    "parent": "reaction",
+    "definition": "Heating a liquid mixture in a sealed vessel above the solvent's boiling point.",
+    "aliases": [
+      "hydrothermal synthesis",
+      "solvothermal synthesis",
+      "solvothermal treatment",
+      "autoclave treatment"
+    ]
+  },
+  {
+    "key": "impregnation",
+    "label": "Impregnation",
+    "definition": "Introducing a guest substance into a porous host from a liquid or a melt."
+  },
+  {
+    "key": "incipient_wetness_impregnation",
+    "label": "Incipient wetness impregnation",
+    "parent": "impregnation",
+    "definition": "Adding guest solution up to the pore volume so that the liquid is fully taken up, then drying.",
+    "aliases": [
+      "dry impregnation",
+      "pore-volume impregnation",
+      "capillary impregnation"
+    ]
+  },
+  {
+    "key": "ion_exchange",
+    "label": "Ion exchange",
+    "parent": "chemical_treatment",
+    "definition": "Replacing ions held in a solid by contacting it with a solution of other ions, e.g. NH4NO3 in ethanol.",
+    "aliases": [
+      "ion exchanging",
+      "ion-exchange treatment"
+    ]
+  },
+  {
+    "key": "liquid_liquid_extraction",
+    "label": "Liquid–liquid extraction",
+    "parent": "separation",
+    "definition": "Transferring a component between two immiscible liquids, then separating the phases.",
+    "aliases": [
+      "LLE",
+      "solvent partitioning"
+    ]
+  },
+  {
+    "key": "magnetic_separation",
+    "label": "Magnetic separation",
+    "parent": "separation",
+    "definition": "Collecting magnetic particles from a liquid or mixture with an external magnetic field.",
+    "aliases": [
+      "magnetic decantation",
+      "magnetic collection"
+    ]
+  },
+  {
+    "key": "melt_impregnation",
+    "label": "Melt impregnation",
+    "parent": "impregnation",
+    "definition": "Loading a porous host with the guest in its molten state.",
+    "aliases": [
+      "melt loading",
+      "melt infiltration"
+    ]
+  },
+  {
+    "key": "milling",
+    "label": "Milling",
+    "parent": "mixing_and_dispersion",
+    "definition": "Reducing particle size, or mixing solids, by mechanical grinding.",
+    "aliases": [
+      "grinding",
+      "ball milling",
+      "mortar grinding"
+    ]
+  },
+  {
+    "key": "mixing_and_dispersion",
+    "label": "Mixing and dispersion",
+    "definition": "Combining materials, distributing one in another, or breaking up agglomerates.",
+    "aliases": [
+      "mixing"
+    ]
+  },
+  {
+    "key": "outgassing",
+    "label": "Outgassing",
+    "parent": "sample_preparation",
+    "definition": "Removing adsorbed species from a solid under vacuum or gas flow, usually heated, before sorption analysis.",
+    "aliases": [
+      "sample degassing"
+    ]
+  },
+  {
+    "key": "oven_drying",
+    "label": "Oven or air drying",
+    "parent": "drying",
+    "definition": "Drying by evaporation at ambient pressure, with or without heating; the temperature is a setting.",
+    "aliases": [
+      "air drying",
+      "drying in an oven",
+      "heat drying",
+      "ambient drying"
+    ]
+  },
+  {
+    "key": "pellet_pressing",
+    "label": "Pellet pressing",
+    "parent": "sample_preparation",
+    "definition": "Compressing a powder, often mixed with KBr or a binder, into a pellet.",
+    "aliases": [
+      "KBr pellet preparation",
+      "pelletising"
+    ]
+  },
+  {
+    "key": "ph_adjustment",
+    "label": "pH adjustment",
+    "parent": "addition",
+    "definition": "Adding acid or base while monitoring until a target pH is reached.",
+    "aliases": [
+      "adjusting the pH",
+      "neutralisation",
+      "neutralization"
+    ]
+  },
+  {
+    "key": "precipitation",
+    "label": "Precipitation",
+    "parent": "reaction",
+    "definition": "Forming a solid from solution by adding a precipitant or changing conditions.",
+    "aliases": [
+      "co-precipitation",
+      "coprecipitation"
+    ]
+  },
+  {
+    "key": "purification",
+    "label": "Washing and purification",
+    "definition": "Removing impurities, by-products or excess reagents from a product."
+  },
+  {
+    "key": "pyrolysis",
+    "label": "Pyrolysis",
+    "parent": "thermal_treatment",
+    "definition": "Thermal decomposition of a material in an inert atmosphere, e.g. to carbonise organics.",
+    "aliases": [
+      "carbonization",
+      "carbonisation"
+    ]
+  },
+  {
+    "key": "reaction",
+    "label": "Reaction and synthesis",
+    "definition": "Holding reactants under set conditions so that a chemical transformation proceeds.",
+    "aliases": [
+      "reacting",
+      "synthesis step"
+    ]
+  },
+  {
+    "key": "recrystallization",
+    "label": "Recrystallization",
+    "parent": "purification",
+    "definition": "Purifying a solid by dissolving it and crystallising it again from a suitable solvent.",
+    "aliases": [
+      "recrystallisation"
+    ]
+  },
+  {
+    "key": "reflux",
+    "label": "Reflux",
+    "parent": "reaction",
+    "definition": "Running a reaction at the boiling point with a condenser returning the vapour.",
+    "aliases": [
+      "refluxing",
+      "heating under reflux"
+    ]
+  },
+  {
+    "key": "rotary_evaporation",
+    "label": "Rotary evaporation",
+    "parent": "drying",
+    "definition": "Removing solvent under reduced pressure from a rotating flask in a heated bath.",
+    "aliases": [
+      "rotavap",
+      "rotary evaporator",
+      "solvent removal under reduced pressure"
+    ]
+  },
+  {
+    "key": "sample_preparation",
+    "label": "Sample preparation for analysis",
+    "definition": "Bringing a sample into the form an analytical method needs."
+  },
+  {
+    "key": "sedimentation",
+    "label": "Sedimentation",
+    "parent": "separation",
+    "definition": "Letting particles settle under gravity so they can be separated from the liquid.",
+    "aliases": [
+      "gravitational settling",
+      "settling"
+    ]
+  },
+  {
+    "key": "separation",
+    "label": "Separation",
+    "definition": "Splitting a mixture into fractions by a physical difference such as density, size, magnetism or volatility."
+  },
+  {
+    "key": "shaking",
+    "label": "Shaking",
+    "parent": "mixing_and_dispersion",
+    "definition": "Mixing by moving the whole vessel, e.g. on an orbital shaker or a vortex mixer.",
+    "aliases": [
+      "orbital shaking",
+      "vortexing",
+      "vortex mixing"
+    ]
+  },
+  {
+    "key": "sintering",
+    "label": "Sintering",
+    "parent": "thermal_treatment",
+    "definition": "Heating a powder below its melting point so that particles bond and the body densifies."
+  },
+  {
+    "key": "solvent_extraction",
+    "label": "Solvent extraction",
+    "parent": "separation",
+    "definition": "Dissolving a component out of a solid into a solvent, by repeated contact or continuous reflux.",
+    "aliases": [
+      "template extraction",
+      "Soxhlet extraction",
+      "solid–liquid extraction",
+      "surfactant extraction",
+      "leaching"
+    ]
+  },
+  {
+    "key": "sonication",
+    "label": "Sonication",
+    "parent": "mixing_and_dispersion",
+    "definition": "Applying ultrasound to a liquid to disperse, mix or deagglomerate.",
+    "aliases": [
+      "ultrasonication",
+      "bath sonication",
+      "probe sonication",
+      "ultrasound treatment"
+    ]
+  },
+  {
+    "key": "spray_drying",
+    "label": "Spray drying",
+    "parent": "drying",
+    "definition": "Drying an atomised liquid feed in a hot gas stream to form dry particles."
+  },
+  {
+    "key": "sputter_coating",
+    "label": "Sputter coating",
+    "parent": "sample_preparation",
+    "definition": "Depositing a thin conductive metal layer on a sample by sputtering, e.g. before SEM.",
+    "aliases": [
+      "gold sputtering",
+      "metal sputter coating"
+    ]
+  },
+  {
+    "key": "stirring",
+    "label": "Stirring",
+    "parent": "mixing_and_dispersion",
+    "definition": "Mixing a liquid by rotating a stirrer bar or impeller in it.",
+    "aliases": [
+      "magnetic stirring",
+      "mechanical stirring",
+      "overhead stirring"
+    ]
+  },
+  {
+    "key": "storage",
+    "label": "Storage",
+    "definition": "Keeping a material under stated conditions until later use.",
+    "aliases": [
+      "storing"
+    ]
+  },
+  {
+    "key": "supercritical_drying",
+    "label": "Supercritical drying",
+    "parent": "drying",
+    "definition": "Removing pore liquid above its critical point so that no liquid–vapour interface forms.",
+    "aliases": [
+      "critical point drying",
+      "supercritical CO2 drying"
+    ]
+  },
+  {
+    "key": "surface_modification",
+    "label": "Surface modification",
+    "definition": "Changing the surface chemistry of a material by attaching or depositing species."
+  },
+  {
+    "key": "thermal_treatment",
+    "label": "Thermal treatment",
+    "definition": "Heating a solid to change its composition or structure.",
+    "aliases": [
+      "heat treatment"
+    ]
+  },
+  {
+    "key": "ultrafiltration",
+    "label": "Ultrafiltration",
+    "parent": "filtration",
+    "definition": "Pressure- or centrifuge-driven membrane filtration that retains macromolecules or nanoparticles by cut-off size.",
+    "aliases": [
+      "centrifugal ultrafiltration",
+      "diafiltration"
+    ]
+  },
+  {
+    "key": "vacuum_drying",
+    "label": "Vacuum drying",
+    "parent": "drying",
+    "definition": "Drying under reduced pressure, with or without heating.",
+    "aliases": [
+      "drying in vacuo",
+      "vacuum oven drying",
+      "drying under high vacuum"
+    ]
+  },
+  {
+    "key": "washing",
+    "label": "Washing",
+    "parent": "purification",
+    "definition": "Contacting a solid with fresh liquid to remove soluble impurities, then separating it again.",
+    "aliases": [
+      "rinsing",
+      "wash"
+    ]
+  },
+  {
+    "key": "wet_impregnation",
+    "label": "Wet impregnation",
+    "parent": "impregnation",
+    "definition": "Contacting a porous solid with an excess of guest solution, then separating the solid.",
+    "aliases": [
+      "loading by incubation",
+      "soaking",
+      "adsorptive loading",
+      "diffusional impregnation"
+    ]
+  }
+]

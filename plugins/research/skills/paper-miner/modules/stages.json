@@ -1,0 +1,243 @@
+{
+  "format": "mining-module/1",
+  "moduleId": "stages",
+  "version": 4,
+  "label": "Synthesis Stages",
+  "description": "Synthesis stages collection — sequential build steps (stages[]). Each stage carries a role/label, inputs[] (kind/name/role, identifier, phase, limiting; mass, amount of substance, volume and molar equivalents as entered; subcomponents[] with mass, mole and volume fractions) and reaction conditions (duration, atmosphere, temperature). Every measurement names a shared-ledger measurand. v4: an input's role is a component role key, checked against the organization's registry.",
+  "body": [
+    {
+      "node": "group",
+      "id": "mol-stages",
+      "key": "stages",
+      "label": "Synthesis Stages",
+      "occurrence": "many",
+      "keyField": "stage_label",
+      "children": [
+        {
+          "node": "field",
+          "id": "mol-stage-label",
+          "key": "stage_label",
+          "required": true,
+          "field": {
+            "key": "stage_label",
+            "label": "Stage Label",
+            "type": "text"
+          }
+        },
+        {
+          "node": "field",
+          "id": "mol-stage-role",
+          "key": "stage_role",
+          "field": {
+            "key": "stage_role",
+            "label": "Stage Role",
+            "type": "select",
+            "options": [
+              "base",
+              "functionalized",
+              "coated",
+              "re_derivatized",
+              "targeted",
+              "doped",
+              "other"
+            ]
+          }
+        },
+        {
+          "node": "group",
+          "id": "mol-inputs",
+          "key": "inputs",
+          "label": "Inputs",
+          "occurrence": "many",
+          "keyField": "name",
+          "children": [
+            {
+              "node": "field",
+              "id": "mol-input-kind",
+              "key": "kind",
+              "field": {
+                "key": "kind",
+                "label": "Kind",
+                "type": "select",
+                "options": [
+                  "chemical",
+                  "material",
+                  "mixture",
+                  "solution",
+                  "buffer",
+                  "gas",
+                  "other"
+                ]
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-input-name",
+              "key": "name",
+              "field": {
+                "key": "name",
+                "label": "Name",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-input-role",
+              "key": "role",
+              "field": {
+                "key": "role",
+                "label": "Role",
+                "type": "select",
+                "registry": "component_role",
+                "description": "The part the input plays: a component role key, a shared role (linker, metal_source, modulator, solvent, …) or one of the organization's own. Checked against the organization's component role registry when written; a label or alias is refused with the key to write."
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-input-identifier",
+              "key": "identifier",
+              "field": {
+                "key": "identifier",
+                "label": "Identifier",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-input-phase",
+              "key": "phase",
+              "field": {
+                "key": "phase",
+                "label": "Phase",
+                "type": "text",
+                "description": "Reaction phase / mixture this input belongs to (e.g. \"aqueous\", \"oil\", \"catalyst slurry\"). Free text — mirrors the stoichiometry matrix phase column; NOT a physical-state enum."
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-input-limiting",
+              "key": "limiting",
+              "field": {
+                "key": "limiting",
+                "label": "Limiting",
+                "type": "boolean",
+                "description": "True when this input is the limiting reactant."
+              }
+            },
+            {
+              "node": "measurement",
+              "id": "mol-input-mass",
+              "key": "mass",
+              "measurand": "mass"
+            },
+            {
+              "node": "measurement",
+              "id": "mol-input-amount-of-substance",
+              "key": "amount_of_substance",
+              "measurand": "amount_of_substance"
+            },
+            {
+              "node": "measurement",
+              "id": "mol-input-volume",
+              "key": "volume",
+              "measurand": "volume"
+            },
+            {
+              "node": "measurement",
+              "id": "mol-input-molar-equivalents",
+              "key": "molar_equivalents",
+              "measurand": "molar_equivalents"
+            },
+            {
+              "node": "group",
+              "id": "mol-input-subcomponents",
+              "key": "subcomponents",
+              "label": "Subcomponents",
+              "occurrence": "many",
+              "keyField": "name",
+              "children": [
+                {
+                  "node": "field",
+                  "id": "mol-subcomponent-kind",
+                  "key": "kind",
+                  "field": {
+                    "key": "kind",
+                    "label": "Kind",
+                    "type": "select",
+                    "options": [
+                      "chemical",
+                      "material",
+                      "mixture",
+                      "solution",
+                      "buffer",
+                      "gas",
+                      "other"
+                    ]
+                  }
+                },
+                {
+                  "node": "field",
+                  "id": "mol-subcomponent-name",
+                  "key": "name",
+                  "field": {
+                    "key": "name",
+                    "label": "Name",
+                    "type": "text"
+                  }
+                },
+                {
+                  "node": "measurement",
+                  "id": "mol-subcomponent-mass-fraction",
+                  "key": "mass_fraction",
+                  "measurand": "mass_fraction"
+                },
+                {
+                  "node": "measurement",
+                  "id": "mol-subcomponent-mole-fraction",
+                  "key": "mole_fraction",
+                  "measurand": "mole_fraction"
+                },
+                {
+                  "node": "measurement",
+                  "id": "mol-subcomponent-volume-fraction",
+                  "key": "volume_fraction",
+                  "measurand": "volume_fraction"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": "group",
+          "id": "mol-conditions",
+          "key": "conditions",
+          "label": "Conditions",
+          "children": [
+            {
+              "node": "measurement",
+              "id": "mol-condition-duration",
+              "key": "duration",
+              "measurand": "duration"
+            },
+            {
+              "node": "field",
+              "id": "mol-condition-atmosphere",
+              "key": "atmosphere",
+              "field": {
+                "key": "atmosphere",
+                "label": "Atmosphere",
+                "type": "text"
+              }
+            },
+            {
+              "node": "measurement",
+              "id": "mol-condition-temperature",
+              "key": "temperature",
+              "measurand": "temperature"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -144,7 +144,7 @@ const CHECK = `(() => {
   while ((t = w2.nextNode())) {
     const p = t.parentElement; if (p.closest('.chrome, .kicker, script, style') || !vis(p) || !t.textContent.trim()) continue;
     words[p.closest('[data-scene]') ? 'scene' : 'body'] += t.textContent.trim().split(/\\s+/).length;
-    if (p.closest('[data-allow-small], .tag, .lbl, .ctl, .tab th, .herleitung .was, .quelle')) continue;   // SDK label components keep their design size
+    if (p.closest('[data-allow-small], .tag, .lbl, .ctl, .tab th, .derivation .what, .credit')) continue;   // SDK label components keep their design size
     const svg = p.closest('svg'), base = p.closest('sub, sup') ? (p.closest('sub, sup').parentElement || p) : p;
     const isScript = !svg && base !== p, el = svg ? (p.closest('text') || p) : (isScript ? base : p);
     const fs = parseFloat(getComputedStyle(el).fontSize) * (svg && el.getScreenCTM ? el.getScreenCTM().a : 1);

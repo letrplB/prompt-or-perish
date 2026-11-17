@@ -18,7 +18,7 @@ Read the skill's `references/recap-decks.md` first: shape, "explain, do not remi
 1. Your seminar's worksheet and its solutions. Read the solutions to know what the tasks need and where students go wrong, **never to copy**.
 2. The matching tutorial or exam versions, if any (`{{TUTORIAL_OR_EXAM_VERSIONS}}`): no system, molecule, scenario or number from them may appear anywhere in your deck, including scene presets and slider ranges.
 3. The seminar plan entry: which lectures come before this seminar (`{{SEMINAR_PLAN}}`). Only that content.
-4. The lecture mirrors and the didactic review for your topics (`_analysis/`), and the decisions (`_rebuild/02c_decisions.md`) for notation and the design system.
+4. The transcript, presentation notes and didactic review for your topics (`_analysis/`), and the decisions (`_rebuild/02c_decisions.md`) for notation and the design system.
 5. The deck: engine and theme (`deck/sdk/`), the model file `deck/sdk/{{MODEL_FILE}}`, and existing lecture scenes you may reuse by loading their files read-only.
 
 ## 3 · What you may write

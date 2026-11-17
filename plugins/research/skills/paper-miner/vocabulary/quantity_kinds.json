@@ -1,0 +1,3899 @@
+[
+  {
+    "id": "absorbance",
+    "hint": "A — log of incident over transmitted light, and unitless",
+    "defaultAggregation": "order-statistics-only",
+    "pivotUnit": "AU",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "AU": 1,
+      "A": 1,
+      "abs": 1,
+      "mAU": 0.001
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "absorbed_dose",
+    "pivotUnit": "Gy",
+    "dimensionVector": [
+      2,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Gy": 1,
+      "mGy": 0.001,
+      "uGy": 0.000001,
+      "nGy": 1e-9,
+      "cGy": 0.01,
+      "kGy": 1000,
+      "MGy": 1000000,
+      "rad": 0.01,
+      "mrad": 0.00001,
+      "krad": 10,
+      "erg/g": 0.0001
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "absorbed_dose_rate",
+    "pivotUnit": "Gy/s",
+    "dimensionVector": [
+      2,
+      0,
+      -3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Gy/s": 1,
+      "Gy/min": 0.016666666666666666,
+      "Gy/h": 0.0002777777777777778,
+      "mGy/h": 2.7777777777777776e-7,
+      "uGy/h": 2.7777777777777777e-10,
+      "kGy/h": 0.2777777777777778,
+      "rad/s": 0.01,
+      "rad/min": 0.00016666666666666666
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "acceleration",
+    "pivotUnit": "m/s^2",
+    "dimensionVector": [
+      1,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m/s^2": 1,
+      "cm/s^2": 0.01,
+      "Gal": 0.01,
+      "mGal": 0.00001,
+      "uGal": 1e-8,
+      "g_n": 9.80665
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "activity",
+    "pivotUnit": "Bq",
+    "dimensionVector": [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Bq": 1,
+      "kBq": 1000,
+      "MBq": 1000000,
+      "GBq": 1000000000,
+      "TBq": 1000000000000,
+      "Ci": 37000000000,
+      "mCi": 37000000,
+      "uCi": 37000,
+      "nCi": 37,
+      "dps": 1,
+      "dpm": 0.016666666666666666
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "activity_concentration",
+    "pivotUnit": "Bq/m^3",
+    "dimensionVector": [
+      -3,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Bq/m^3": 1,
+      "Bq/L": 1000,
+      "kBq/L": 1000000,
+      "MBq/L": 1000000000,
+      "Bq/mL": 1000000,
+      "kBq/mL": 1000000000,
+      "MBq/mL": 1000000000000,
+      "Ci/L": 37000000000000,
+      "mCi/mL": 37000000000000,
+      "uCi/mL": 37000000000
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "amount_basis_polymorphic",
+    "pivotUnit": "",
+    "polymorphic": true,
+    "units": {},
+    "domain": "dimensionless"
+  },
+  {
+    "id": "amount_concentration",
+    "hint": "moles per volume of solution",
+    "pivotUnit": "mol/m^3",
+    "tableGroup": "molarity",
+    "dimensionVector": [
+      -3,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "units": {
+      "mol/m^3": 1,
+      "M": 1000,
+      "mol/L": 1000,
+      "mol/dm^3": 1000,
+      "mM": 1,
+      "mmol/L": 1,
+      "µM": 0.001,
+      "uM": 0.001,
+      "µmol/L": 0.001,
+      "mmol/m^3": 0.001,
+      "nM": 0.000001,
+      "nmol/L": 0.000001,
+      "pM": 1e-9,
+      "pmol/L": 1e-9,
+      "fM": 1e-12,
+      "fmol/L": 1e-12,
+      "mol/mL": 1000000,
+      "mmol/µL": 1000000,
+      "mmol/mL": 1000,
+      "µmol/µL": 1000,
+      "µmol/mL": 1,
+      "nmol/µL": 1,
+      "nmol/mL": 0.001,
+      "pmol/µL": 0.001,
+      "kmol/m^3": 1000
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "amount_of_substance",
+    "pivotUnit": "mol",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "units": {
+      "mol": 1,
+      "kmol": 1000,
+      "mmol": 0.001,
+      "µmol": 0.000001,
+      "umol": 0.000001,
+      "nmol": 1e-9,
+      "pmol": 1e-12,
+      "fmol": 1e-15
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "angular_velocity",
+    "pivotUnit": "rad/s",
+    "dimensionVector": [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "rad/s": 1,
+      "mrad/s": 0.001,
+      "deg/s": 0.017453292519943295,
+      "deg/min": 0.0002908882086657216,
+      "rpm": 0.10471975511965977,
+      "rev/min": 0.10471975511965977,
+      "rev/s": 6.283185307179586
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "arbitrary_signal",
+    "pivotUnit": "a.u.",
+    "tagBased": true,
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "a.u.": 1,
+      "RFU": 1,
+      "RLU": 1,
+      "intensity": 1,
+      "relative_intensity": 1
+    },
+    "tagClasses": {
+      "a.u.": "a.u.",
+      "RFU": "RFU",
+      "RLU": "RLU",
+      "intensity": "intensity",
+      "relative_intensity": "relative_intensity"
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "area",
+    "hint": "a plain geometric area",
+    "pivotUnit": "m^2",
+    "dimensionVector": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^2": 1,
+      "cm^2": 0.0001,
+      "mm^2": 0.000001,
+      "um^2": 1e-12,
+      "nm^2": 1e-18,
+      "Å^2": 1e-20,
+      "Ang^2": 1e-20,
+      "b": 1e-28,
+      "mb": 1e-31,
+      "ha": 10000,
+      "are": 100,
+      "in^2": 0.00064516
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "areal_charge_density",
+    "pivotUnit": "C/m^2",
+    "tableGroup": "charge-per-area",
+    "dimensionVector": [
+      -2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "C/m^2": 1,
+      "C/cm^2": 10000,
+      "mC/cm^2": 10,
+      "µC/cm^2": 0.01,
+      "uC/cm^2": 0.01,
+      "e/nm^2": 0.1602176634
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "areal_count_density",
+    "pivotUnit": "1/m^2",
+    "dimensionVector": [
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1/m^2": 1,
+      "1/Å^2": 100000000000000000000,
+      "1/nm^2": 1000000000000000000,
+      "molecules/nm^2": 1000000000000000000,
+      "1/cm^2": 10000
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "areal_mass_density",
+    "pivotUnit": "kg/m^2",
+    "dimensionVector": [
+      -2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "kg/m^2": 1,
+      "mg/cm^2": 0.01,
+      "µg/cm^2": 0.00001,
+      "g/m^2": 0.001,
+      "mg/m^2": 0.000001,
+      "ng/cm^2": 1e-8
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "areal_number_density",
+    "pivotUnit": "mol/m^2",
+    "dimensionVector": [
+      -2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "units": {
+      "mol/m^2": 1,
+      "µmol/m^2": 0.000001,
+      "umol/m^2": 0.000001,
+      "mmol/m^2": 0.001,
+      "nmol/m^2": 1e-9,
+      "µmol/cm^2": 0.01,
+      "nmol/cm^2": 0.00001,
+      "pmol/cm^2": 1e-8,
+      "molecules/nm^2": 0.0000016605390671738467
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "binding_affinity",
+    "hint": "K_d or K_i — the concentration at which binding is half-maximal",
+    "pivotUnit": "mol/m^3",
+    "tableGroup": "molarity",
+    "dimensionVector": [
+      -3,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "units": {
+      "mol/m^3": 1,
+      "M": 1000,
+      "mol/L": 1000,
+      "mM": 1,
+      "mmol/L": 1,
+      "µM": 0.001,
+      "uM": 0.001,
+      "µmol/L": 0.001,
+      "nM": 0.000001,
+      "nmol/L": 0.000001,
+      "pM": 1e-9,
+      "pmol/L": 1e-9,
+      "fM": 1e-12,
+      "fmol/L": 1e-12
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "capacitance",
+    "hint": "charge stored per volt — F here is the farad, not Fahrenheit",
+    "pivotUnit": "F",
+    "dimensionVector": [
+      -2,
+      -1,
+      4,
+      2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "F": 1,
+      "mF": 0.001,
+      "µF": 0.000001,
+      "uF": 0.000001,
+      "nF": 1e-9,
+      "pF": 1e-12,
+      "fF": 1e-15,
+      "aF": 1e-18
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "capacitance_per_area",
+    "pivotUnit": "F/m^2",
+    "dimensionVector": [
+      -4,
+      -1,
+      4,
+      2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "F/m^2": 1,
+      "F/cm^2": 10000,
+      "mF/cm^2": 10,
+      "µF/cm^2": 0.01,
+      "uF/cm^2": 0.01
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "capacitance_per_mass",
+    "pivotUnit": "F/kg",
+    "dimensionVector": [
+      -2,
+      -2,
+      4,
+      2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "F/kg": 1,
+      "F/g": 1000,
+      "mF/g": 1
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "capacitance_per_volume",
+    "pivotUnit": "F/m^3",
+    "dimensionVector": [
+      -5,
+      -1,
+      4,
+      2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "F/m^3": 1,
+      "F/cm^3": 1000000
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "catalytic_activity",
+    "pivotUnit": "kat",
+    "dimensionVector": [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "units": {
+      "kat": 1,
+      "mol/s": 1,
+      "mkat": 0.001,
+      "µkat": 0.000001,
+      "nkat": 1e-9,
+      "pkat": 1e-12,
+      "U": 1.6666666666666667e-8,
+      "µmol/min": 1.6666666666666667e-8,
+      "mol/min": 0.016666666666666666,
+      "mmol/min": 0.000016666666666666667,
+      "nmol/min": 1.6666666666666667e-11,
+      "mol/h": 0.0002777777777777778
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "categorical",
+    "pivotUnit": "",
+    "categorical": true,
+    "units": {},
+    "domain": "dimensionless"
+  },
+  {
+    "id": "charge_capacity_per_area",
+    "pivotUnit": "C/m^2",
+    "tableGroup": "charge-per-area",
+    "dimensionVector": [
+      -2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "C/m^2": 1,
+      "mAh/cm^2": 36000
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "charge_capacity_per_mass",
+    "pivotUnit": "C/kg",
+    "dimensionVector": [
+      0,
+      -1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "C/kg": 1,
+      "mAh/g": 3600,
+      "Ah/kg": 3600,
+      "mAh/kg": 3.6
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "conductivity",
+    "pivotUnit": "S/m",
+    "dimensionVector": [
+      -3,
+      -1,
+      3,
+      2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "S/m": 1,
+      "mS/m": 0.001,
+      "µS/m": 0.000001,
+      "uS/m": 0.000001,
+      "S/cm": 100,
+      "mS/cm": 0.1,
+      "µS/cm": 0.0001,
+      "uS/cm": 0.0001,
+      "S/mm": 1000,
+      "mho/cm": 100
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "count",
+    "pivotUnit": "counts",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "counts": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "count_rate",
+    "pivotUnit": "cps",
+    "dimensionVector": [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "cps": 1,
+      "cpm": 0.016666666666666666
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "coupling_constant",
+    "hint": "J — the splitting between coupled nuclei",
+    "pivotUnit": "Hz",
+    "dimensionVector": [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tableGroup": "frequency-scale",
+    "units": {
+      "Hz": 1,
+      "kHz": 1000,
+      "mHz": 0.001
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "cross_section",
+    "hint": "effective area presented to an incident beam (the barn)",
+    "pivotUnit": "m^2",
+    "dimensionVector": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^2": 1,
+      "cm^2": 0.0001,
+      "barn": 1e-28,
+      "b": 1e-28,
+      "kbarn": 1e-25,
+      "mbarn": 1e-31,
+      "ubarn": 1e-34,
+      "nbarn": 1e-37,
+      "pbarn": 1e-40
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "current_density",
+    "pivotUnit": "A/m^2",
+    "dimensionVector": [
+      -2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "A/m^2": 1,
+      "mA/m^2": 0.001,
+      "µA/cm^2": 0.01,
+      "uA/cm^2": 0.01,
+      "mA/cm^2": 10,
+      "A/cm^2": 10000,
+      "A/dm^2": 100,
+      "kA/m^2": 1000,
+      "uA/mm^2": 1
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "diffusion_coefficient",
+    "hint": "how fast MATTER spreads (the Fick coefficient)",
+    "pivotUnit": "m^2/s",
+    "tableGroup": "diffusivity-l2-per-t",
+    "dimensionVector": [
+      2,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^2/s": 1,
+      "cm^2/s": 0.0001,
+      "mm^2/s": 0.000001,
+      "µm^2/s": 1e-12,
+      "nm^2/s": 1e-18,
+      "µm^2/ms": 1e-9,
+      "Å^2/ps": 1e-8,
+      "A^2/ps": 1e-8
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "dimensionless",
+    "hint": "a bare ratio with no further meaning attached",
+    "pivotUnit": "1",
+    "tagBased": true,
+    "units": {
+      "1": 1,
+      "ratio": 1,
+      "fold": 1,
+      "pH": 1,
+      "pI": 1,
+      "PCC": 1,
+      "equiv": 1,
+      "molar_equiv": 1,
+      "p/p0": 1,
+      "a.u.": 1,
+      "e": 1
+    },
+    "tagClasses": {
+      "1": "ratio",
+      "ratio": "ratio",
+      "pI": "pH",
+      "pH": "pH",
+      "equiv": "molar_equiv",
+      "molar_equiv": "molar_equiv",
+      "fold": "fold",
+      "PCC": "PCC",
+      "p/p0": "p/p0",
+      "a.u.": "a.u.",
+      "e": "e"
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "dispersity",
+    "pivotUnit": "Đ",
+    "tagBased": true,
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Đ": 1,
+      "dispersity": 1,
+      "Mw/Mn": 1
+    },
+    "tagClasses": {
+      "Đ": "Đ",
+      "dispersity": "Đ",
+      "Mw/Mn": "Đ"
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "dls_polydispersity_index",
+    "pivotUnit": "PDI",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "PDI": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "dose_equivalent",
+    "pivotUnit": "Sv",
+    "dimensionVector": [
+      2,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Sv": 1,
+      "mSv": 0.001,
+      "uSv": 0.000001,
+      "nSv": 1e-9,
+      "rem": 0.01,
+      "mrem": 0.00001
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "dose_equivalent_rate",
+    "pivotUnit": "Sv/s",
+    "dimensionVector": [
+      2,
+      0,
+      -3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Sv/s": 1,
+      "uSv/s": 0.000001,
+      "Sv/h": 0.0002777777777777778,
+      "mSv/h": 2.7777777777777776e-7,
+      "uSv/h": 2.7777777777777777e-10,
+      "rem/h": 0.000002777777777777778,
+      "mrem/h": 2.777777777777778e-9
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "dynamic_viscosity",
+    "pivotUnit": "Pa·s",
+    "dimensionVector": [
+      -1,
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Pa·s": 1,
+      "Pa.s": 1,
+      "mPa·s": 0.001,
+      "mPa.s": 0.001,
+      "µPa·s": 0.000001,
+      "µPa.s": 0.000001,
+      "P": 0.1,
+      "cP": 0.001,
+      "mP": 0.0001,
+      "dyn·s/cm^2": 0.1,
+      "dyn.s/cm^2": 0.1,
+      "kg/(m·s)": 1,
+      "kg/(m.s)": 1,
+      "N·s/m^2": 1,
+      "N.s/m^2": 1
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "elastic_modulus",
+    "hint": "stiffness — stress over the resulting strain",
+    "pivotUnit": "Pa",
+    "tableGroup": "pressure-like",
+    "dimensionVector": [
+      -1,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Pa": 1,
+      "kPa": 1000,
+      "MPa": 1000000,
+      "GPa": 1000000000,
+      "N/mm^2": 1000000,
+      "psi": 6894.757293168361,
+      "ksi": 6894757.293168361,
+      "Msi": 6894757293.168361,
+      "dyn/cm^2": 0.1
+    },
+    "domain": "mechanics"
+  },
+  {
+    "id": "electric_charge",
+    "hint": "a quantity of charge — C here is the coulomb, not Celsius",
+    "pivotUnit": "C",
+    "dimensionVector": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "C": 1,
+      "mC": 0.001,
+      "µC": 0.000001,
+      "uC": 0.000001,
+      "nC": 1e-9,
+      "pC": 1e-12,
+      "kC": 1000,
+      "Ah": 3600,
+      "mAh": 3.6,
+      "µAh": 0.0036,
+      "uAh": 0.0036,
+      "e": 1.602176634e-19,
+      "F": 96485.33212
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "electric_current",
+    "hint": "charge per second — A here is the ampere, not the angstrom",
+    "pivotUnit": "A",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "A": 1,
+      "mA": 0.001,
+      "µA": 0.000001,
+      "uA": 0.000001,
+      "nA": 1e-9,
+      "pA": 1e-12,
+      "fA": 1e-15,
+      "kA": 1000
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "electric_dipole_moment",
+    "pivotUnit": "C.m",
+    "dimensionVector": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "C.m": 1,
+      "C·m": 1,
+      "D": 3.33564095198152e-30,
+      "mD": 3.33564095198152e-33,
+      "e.Ang": 1.602176634e-29,
+      "e.a0": 8.4783536198e-30
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "electric_field_strength",
+    "pivotUnit": "V/m",
+    "dimensionVector": [
+      1,
+      1,
+      -3,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "V/m": 1,
+      "mV/m": 0.001,
+      "V/cm": 100,
+      "V/mm": 1000,
+      "kV/m": 1000,
+      "kV/cm": 100000,
+      "kV/mm": 1000000,
+      "MV/m": 1000000,
+      "N/C": 1
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "electric_potential",
+    "pivotUnit": "V",
+    "dimensionVector": [
+      2,
+      1,
+      -3,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "V": 1,
+      "mV": 0.001,
+      "µV": 0.000001,
+      "uV": 0.000001,
+      "nV": 1e-9,
+      "pV": 1e-12,
+      "kV": 1000,
+      "MV": 1000000
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "electrical_conductance",
+    "pivotUnit": "S",
+    "dimensionVector": [
+      -2,
+      -1,
+      3,
+      2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "S": 1,
+      "pS": 1e-12,
+      "nS": 1e-9,
+      "µS": 0.000001,
+      "uS": 0.000001,
+      "mS": 0.001,
+      "kS": 1000,
+      "mho": 1
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "electrical_impedance",
+    "hint": "the combined magnitude of resistance and reactance together",
+    "pivotUnit": "ohm",
+    "tableGroup": "ohm-scale",
+    "dimensionVector": [
+      2,
+      1,
+      -3,
+      -2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "ohm": 1,
+      "Ohm": 1,
+      "OHM": 1,
+      "Ω": 1,
+      "Ω": 1,
+      "uohm": 0.000001,
+      "µΩ": 0.000001,
+      "µΩ": 0.000001,
+      "mohm": 0.001,
+      "mΩ": 0.001,
+      "mΩ": 0.001,
+      "kohm": 1000,
+      "kΩ": 1000,
+      "kΩ": 1000,
+      "Mohm": 1000000,
+      "megohm": 1000000,
+      "MΩ": 1000000,
+      "MΩ": 1000000,
+      "Gohm": 1000000000,
+      "GΩ": 1000000000,
+      "GΩ": 1000000000,
+      "Tohm": 1000000000000
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "electrical_reactance",
+    "hint": "opposition from capacitance or inductance — stores energy",
+    "pivotUnit": "ohm",
+    "tableGroup": "ohm-scale",
+    "dimensionVector": [
+      2,
+      1,
+      -3,
+      -2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "ohm": 1,
+      "Ohm": 1,
+      "OHM": 1,
+      "Ω": 1,
+      "Ω": 1,
+      "uohm": 0.000001,
+      "µΩ": 0.000001,
+      "µΩ": 0.000001,
+      "mohm": 0.001,
+      "mΩ": 0.001,
+      "mΩ": 0.001,
+      "kohm": 1000,
+      "kΩ": 1000,
+      "kΩ": 1000,
+      "Mohm": 1000000,
+      "megohm": 1000000,
+      "MΩ": 1000000,
+      "MΩ": 1000000,
+      "Gohm": 1000000000,
+      "GΩ": 1000000000,
+      "GΩ": 1000000000,
+      "Tohm": 1000000000000
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "electrical_resistance",
+    "hint": "real opposition to current — dissipates energy",
+    "pivotUnit": "ohm",
+    "tableGroup": "ohm-scale",
+    "dimensionVector": [
+      2,
+      1,
+      -3,
+      -2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "ohm": 1,
+      "Ohm": 1,
+      "OHM": 1,
+      "Ω": 1,
+      "Ω": 1,
+      "uohm": 0.000001,
+      "µΩ": 0.000001,
+      "µΩ": 0.000001,
+      "mohm": 0.001,
+      "mΩ": 0.001,
+      "mΩ": 0.001,
+      "kohm": 1000,
+      "kΩ": 1000,
+      "kΩ": 1000,
+      "Mohm": 1000000,
+      "megohm": 1000000,
+      "MΩ": 1000000,
+      "MΩ": 1000000,
+      "Gohm": 1000000000,
+      "GΩ": 1000000000,
+      "GΩ": 1000000000,
+      "Tohm": 1000000000000
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "electron_mobility",
+    "pivotUnit": "m^2/(V.s)",
+    "dimensionVector": [
+      0,
+      -1,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^2/(V.s)": 1,
+      "cm^2/(V.s)": 0.0001,
+      "µm.cm/(V.s)": 1e-8,
+      "um.cm/(V.s)": 1e-8
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "energy",
+    "hint": "an energy, quoted here in spectroscopic wavenumber units",
+    "pivotUnit": "J",
+    "dimensionVector": [
+      2,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "J": 1,
+      "mJ": 0.001,
+      "uJ": 0.000001,
+      "nJ": 1e-9,
+      "kJ": 1000,
+      "MJ": 1000000,
+      "eV": 1.602176634e-19,
+      "meV": 1.602176634e-22,
+      "keV": 1.602176634e-16,
+      "MeV": 1.602176634e-13,
+      "GeV": 1.602176634e-10,
+      "erg": 1e-7,
+      "cal": 4.184,
+      "cal_IT": 4.1868,
+      "kcal": 4184,
+      "Wh": 3600,
+      "kWh": 3600000,
+      "BTU_IT": 1055.05585262,
+      "BTU_th": 1054.350264488889,
+      "Ha": 4.359744722206e-18,
+      "hartree": 4.359744722206e-18,
+      "E_h": 4.359744722206e-18,
+      "Eh": 4.359744722206e-18,
+      "Ry": 2.179872361103e-18,
+      "cm^-1": 1.9864458571489288e-23,
+      "THz": 6.62607015e-22,
+      "L.atm": 101.325,
+      "L·atm": 101.325
+    },
+    "domain": "mechanics"
+  },
+  {
+    "id": "entropy",
+    "pivotUnit": "J/K",
+    "tableGroup": "heat-capacity-entropy",
+    "dimensionVector": [
+      2,
+      1,
+      -2,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "units": {
+      "J/K": 1,
+      "kJ/K": 1000,
+      "MJ/K": 1000000,
+      "mJ/K": 0.001,
+      "µJ/K": 0.000001,
+      "uJ/K": 0.000001,
+      "cal/K": 4.184
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "force",
+    "pivotUnit": "N",
+    "dimensionVector": [
+      1,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "N": 1,
+      "kN": 1000,
+      "mN": 0.001,
+      "uN": 0.000001,
+      "nN": 1e-9,
+      "pN": 1e-12,
+      "fN": 1e-15,
+      "dyn": 0.00001,
+      "kgf": 9.80665,
+      "kp": 9.80665,
+      "gf": 0.00980665,
+      "lbf": 4.4482216152605
+    },
+    "domain": "mechanics"
+  },
+  {
+    "id": "fraction_basis_polymorphic",
+    "pivotUnit": "",
+    "polymorphic": true,
+    "units": {},
+    "domain": "dimensionless"
+  },
+  {
+    "id": "frequency",
+    "hint": "cycles per second of a periodic process",
+    "pivotUnit": "Hz",
+    "dimensionVector": [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tableGroup": "frequency-scale",
+    "units": {
+      "Hz": 1,
+      "mHz": 0.001,
+      "kHz": 1000,
+      "MHz": 1000000,
+      "GHz": 1000000000,
+      "THz": 1000000000000,
+      "PHz": 1000000000000000,
+      "s^-1": 1,
+      "rpm": 0.016666666666666666,
+      "min^-1": 0.016666666666666666,
+      "rps": 1,
+      "cps": 1
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "gas_permeability_membrane",
+    "pivotUnit": "barrer",
+    "units": {
+      "barrer": 1,
+      "mbarrer": 0.001,
+      "kbarrer": 1000
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "gas_permeance_membrane",
+    "pivotUnit": "GPU",
+    "units": {
+      "GPU": 1
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "heat_capacity",
+    "pivotUnit": "J/K",
+    "tableGroup": "heat-capacity-entropy",
+    "dimensionVector": [
+      2,
+      1,
+      -2,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "units": {
+      "J/K": 1,
+      "kJ/K": 1000,
+      "MJ/K": 1000000,
+      "mJ/K": 0.001,
+      "µJ/K": 0.000001,
+      "uJ/K": 0.000001,
+      "cal/K": 4.184
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "heat_transfer_coefficient",
+    "pivotUnit": "W/(m^2·K)",
+    "dimensionVector": [
+      0,
+      1,
+      -3,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "units": {
+      "W/(m^2·K)": 1,
+      "W/(m^2·degC)": 1,
+      "W/(m^2·°C)": 1,
+      "W/m2K": 1,
+      "kW/(m^2·K)": 1000,
+      "W/(cm^2·K)": 10000
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "illuminance",
+    "pivotUnit": "lx",
+    "dimensionVector": [
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "units": {
+      "lx": 1,
+      "lux": 1,
+      "klx": 1000,
+      "mlx": 0.001,
+      "nox": 0.001,
+      "fc": 10.763910416709722,
+      "footcandle": 10.763910416709722,
+      "foot-candle": 10.763910416709722,
+      "ph": 10000,
+      "phot": 10000
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "inductance",
+    "pivotUnit": "H",
+    "dimensionVector": [
+      2,
+      1,
+      -2,
+      -2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "H": 1,
+      "mH": 0.001,
+      "µH": 0.000001,
+      "uH": 0.000001,
+      "nH": 1e-9,
+      "pH": 1e-12
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "inhibitory_potency",
+    "hint": "IC50 or EC50 — the concentration giving half-maximal effect",
+    "pivotUnit": "mol/m^3",
+    "tableGroup": "molarity",
+    "dimensionVector": [
+      -3,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "units": {
+      "mol/m^3": 1,
+      "M": 1000,
+      "mol/L": 1000,
+      "mM": 1,
+      "mmol/L": 1,
+      "µM": 0.001,
+      "uM": 0.001,
+      "µmol/L": 0.001,
+      "nM": 0.000001,
+      "nmol/L": 0.000001,
+      "pM": 1e-9,
+      "pmol/L": 1e-9,
+      "fM": 1e-12,
+      "fmol/L": 1e-12
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "irradiance",
+    "pivotUnit": "W/m^2",
+    "dimensionVector": [
+      0,
+      1,
+      -3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "W/m^2": 1,
+      "kW/m^2": 1000,
+      "mW/m^2": 0.001,
+      "W/cm^2": 10000,
+      "mW/cm^2": 10,
+      "µW/cm^2": 0.01,
+      "uW/cm^2": 0.01,
+      "mW/mm^2": 1000
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "kinematic_viscosity",
+    "hint": "how fast MOMENTUM spreads (eta over rho)",
+    "pivotUnit": "m^2/s",
+    "tableGroup": "diffusivity-l2-per-t",
+    "dimensionVector": [
+      2,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^2/s": 1,
+      "mm^2/s": 0.000001,
+      "cm^2/s": 0.0001,
+      "St": 0.0001,
+      "cSt": 0.000001
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "length",
+    "hint": "a distance — A here is the angstrom, not the ampere",
+    "pivotUnit": "m",
+    "dimensionVector": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m": 1,
+      "km": 1000,
+      "dm": 0.1,
+      "cm": 0.01,
+      "mm": 0.001,
+      "µm": 0.000001,
+      "um": 0.000001,
+      "nm": 1e-9,
+      "pm": 1e-12,
+      "fm": 1e-15,
+      "Å": 1e-10,
+      "Ang": 1e-10,
+      "A": 1e-10,
+      "micron": 0.000001,
+      "fermi": 1e-15,
+      "in": 0.0254,
+      "mil": 0.0000254,
+      "ft": 0.3048,
+      "nmi": 1852
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "linear_charge_density",
+    "pivotUnit": "C/m",
+    "dimensionVector": [
+      -1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "C/m": 1,
+      "C/cm": 100
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "linear_energy_transfer",
+    "pivotUnit": "J/m",
+    "dimensionVector": [
+      1,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "J/m": 1,
+      "keV/um": 1.602176634e-10,
+      "eV/nm": 1.602176634e-10,
+      "MeV/mm": 1.602176634e-10,
+      "MeV/cm": 1.602176634e-11,
+      "MeV/um": 1.602176634e-7,
+      "keV/nm": 1.602176634e-7
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "log_reduction",
+    "defaultAggregation": "order-statistics-only",
+    "pivotUnit": "log_reduction",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "log_reduction": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "log2_fold_change",
+    "pivotUnit": "log2FC",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "log2FC": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "logarithmic_level",
+    "defaultAggregation": "order-statistics-only",
+    "pivotUnit": "B",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "B": 1,
+      "dB": 0.1,
+      "Np": 0.8685889638065035
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "luminance",
+    "pivotUnit": "cd/m^2",
+    "dimensionVector": [
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "units": {
+      "cd/m^2": 1,
+      "nit": 1,
+      "nt": 1,
+      "sb": 10000,
+      "stilb": 10000,
+      "lambert": 3183.098861837907,
+      "Lmb": 3183.098861837907,
+      "fL": 3.4262590996353905,
+      "foot-lambert": 3.4262590996353905,
+      "cd/in^2": 1550.0031000062
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "luminous_flux",
+    "pivotUnit": "lm",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "units": {
+      "lm": 1,
+      "lumen": 1,
+      "mlm": 0.001,
+      "klm": 1000
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "luminous_intensity",
+    "pivotUnit": "cd",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "units": {
+      "cd": 1,
+      "candela": 1,
+      "mcd": 0.001,
+      "kcd": 1000
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "magnetic_anisotropy_energy_density",
+    "pivotUnit": "J/m^3",
+    "dimensionVector": [
+      -1,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "J/m^3": 1,
+      "kJ/m^3": 1000,
+      "MJ/m^3": 1000000,
+      "erg/cm^3": 0.1,
+      "Merg/cm^3": 100000,
+      "Merg/cc": 100000
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "magnetic_field_gradient",
+    "pivotUnit": "T/m",
+    "dimensionVector": [
+      -1,
+      1,
+      -2,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "T/m": 1,
+      "mT/m": 0.001,
+      "µT/m": 0.000001,
+      "T/cm": 100,
+      "mT/cm": 0.1,
+      "T/mm": 1000,
+      "mT/mm": 1,
+      "G/m": 0.0001,
+      "G/cm": 0.01,
+      "G/mm": 0.1,
+      "kG/cm": 10
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "magnetic_field_strength",
+    "pivotUnit": "A/m",
+    "tableGroup": "magnetic-field-per-metre",
+    "dimensionVector": [
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "A/m": 1,
+      "kA/m": 1000,
+      "Oe": 79.57747154594767,
+      "kOe": 79577.47154594767
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "magnetic_flux",
+    "pivotUnit": "Wb",
+    "dimensionVector": [
+      2,
+      1,
+      -2,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Wb": 1,
+      "mWb": 0.001,
+      "µWb": 0.000001,
+      "Mx": 1e-8
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "magnetic_flux_density",
+    "pivotUnit": "T",
+    "dimensionVector": [
+      0,
+      1,
+      -2,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "T": 1,
+      "mT": 0.001,
+      "µT": 0.000001,
+      "nT": 1e-9,
+      "G": 0.0001,
+      "kG": 0.1,
+      "gamma": 1e-9
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "magnetic_moment",
+    "pivotUnit": "A·m^2",
+    "dimensionVector": [
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "A·m^2": 1,
+      "J/T": 1,
+      "erg/G": 0.001,
+      "emu": 0.001,
+      "µB": 9.2740100657e-24
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "mass",
+    "pivotUnit": "kg",
+    "dimensionVector": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "kg": 1,
+      "g": 0.001,
+      "mg": 0.000001,
+      "µg": 1e-9,
+      "ug": 1e-9,
+      "ng": 1e-12
+    },
+    "domain": "mechanics"
+  },
+  {
+    "id": "mass_attenuation_coefficient",
+    "pivotUnit": "m^2/kg",
+    "dimensionVector": [
+      2,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^2/kg": 1,
+      "cm^2/g": 0.1,
+      "m^2/g": 1000,
+      "L/(g.cm)": 100,
+      "mL/(mg.cm)": 100
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "mass_concentration",
+    "pivotUnit": "kg/m^3",
+    "dimensionVector": [
+      -3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tableGroup": "mass-per-volume",
+    "units": {
+      "kg/m^3": 1,
+      "g/mL": 1000,
+      "kg/L": 1000,
+      "mg/mL": 1,
+      "g/L": 1,
+      "µg/µL": 1,
+      "mg/L": 0.001,
+      "µg/mL": 0.001,
+      "ug/mL": 0.001,
+      "ng/µL": 0.001,
+      "ng/mL": 0.000001,
+      "µg/L": 0.000001,
+      "pg/µL": 0.000001,
+      "pg/mL": 1e-9,
+      "ng/L": 1e-9,
+      "pg/L": 1e-12,
+      "g/dL": 10,
+      "%w/v": 10,
+      "w/v%": 10,
+      "mg/dL": 0.01,
+      "µg/dL": 0.00001,
+      "mg/m^3": 0.000001,
+      "µg/m^3": 1e-9
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "mass_density",
+    "pivotUnit": "kg/m^3",
+    "dimensionVector": [
+      -3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tableGroup": "mass-per-volume",
+    "units": {
+      "kg/m^3": 1,
+      "g/cm^3": 1000,
+      "g/mL": 1000,
+      "kg/L": 1000,
+      "kg/dm^3": 1000,
+      "t/m^3": 1000,
+      "g/L": 1,
+      "mg/mL": 1,
+      "mg/cm^3": 1,
+      "g/m^3": 0.001,
+      "lb/ft^3": 16.01846337396014
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "mass_flow_rate",
+    "pivotUnit": "kg/s",
+    "dimensionVector": [
+      0,
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "kg/s": 1,
+      "g/s": 0.001,
+      "mg/s": 0.000001,
+      "g/min": 0.000016666666666666667,
+      "mg/min": 1.6666666666666667e-8,
+      "kg/h": 0.0002777777777777778,
+      "g/h": 2.7777777777777776e-7
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "mass_fraction",
+    "hint": "mass of the component over total mass (w/w)",
+    "pivotUnit": "fraction",
+    "tableGroup": "fraction_of_unity",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1": 1,
+      "fraction": 1,
+      "%": 0.01,
+      "wt%": 0.01,
+      "w/w%": 0.01,
+      "%w/w": 0.01,
+      "w/w": 1,
+      "ppth": 0.001,
+      "‰": 0.001,
+      "ppm": 0.000001,
+      "ppb": 1e-9,
+      "pptr": 1e-12,
+      "g/g": 1,
+      "kg/kg": 1,
+      "mg/g": 0.001,
+      "g/kg": 0.001,
+      "µg/mg": 0.001,
+      "ug/mg": 0.001,
+      "µg/g": 0.000001,
+      "mg/kg": 0.000001,
+      "ng/mg": 0.000001,
+      "ng/g": 1e-9,
+      "µg/kg": 1e-9,
+      "ng/kg": 1e-12,
+      "pg/g": 1e-12
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "mass_magnetization",
+    "pivotUnit": "A·m^2/kg",
+    "tagBased": true,
+    "dimensionVector": [
+      2,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "A·m^2/kg": 1,
+      "J/(T·kg)": 1,
+      "emu/g": 1
+    },
+    "tagClasses": {
+      "A·m^2/kg": "A·m^2/kg",
+      "J/(T·kg)": "A·m^2/kg",
+      "emu/g": "A·m^2/kg"
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "mass_transfer_coefficient",
+    "pivotUnit": "m/s",
+    "dimensionVector": [
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tableGroup": "velocity-scale",
+    "units": {
+      "m/s": 1,
+      "cm/s": 0.01,
+      "mm/s": 0.001,
+      "µm/s": 0.000001
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "molality",
+    "pivotUnit": "mol/kg",
+    "dimensionVector": [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "units": {
+      "mol/kg": 1,
+      "mmol/g": 1,
+      "m": 1,
+      "mol/g": 1000,
+      "mmol/kg": 0.001,
+      "µmol/g": 0.001,
+      "µmol/kg": 0.000001,
+      "nmol/g": 0.000001,
+      "nmol/kg": 1e-9
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "molar_absorption_coefficient",
+    "pivotUnit": "m^2/mol",
+    "tableGroup": "molar-absorption-coefficient",
+    "dimensionVector": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "units": {
+      "m^2/mol": 1,
+      "cm^2/mol": 0.0001,
+      "M^-1.cm^-1": 0.1,
+      "L/(mol.cm)": 0.1,
+      "dm^3/(mol.cm)": 0.1,
+      "mM^-1.cm^-1": 100,
+      "M^-1.m^-1": 0.001
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "molar_activity",
+    "pivotUnit": "Bq/mol",
+    "dimensionVector": [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "units": {
+      "Bq/mol": 1,
+      "MBq/mol": 1000000,
+      "GBq/mol": 1000000000,
+      "TBq/mol": 1000000000000,
+      "MBq/umol": 1000000000000,
+      "GBq/umol": 1000000000000000,
+      "Ci/mol": 37000000000,
+      "Ci/mmol": 37000000000000,
+      "mCi/mmol": 37000000000,
+      "Ci/umol": 37000000000000000
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "molar_energy",
+    "pivotUnit": "J/mol",
+    "dimensionVector": [
+      2,
+      1,
+      -2,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "units": {
+      "J/mol": 1,
+      "kJ/mol": 1000,
+      "cal/mol": 4.184,
+      "kcal/mol": 4184,
+      "eV": 96485.33212331001
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "molar_entropy",
+    "pivotUnit": "J/(mol·K)",
+    "tableGroup": "molar-heat-capacity-entropy",
+    "dimensionVector": [
+      2,
+      1,
+      -2,
+      0,
+      -1,
+      -1,
+      0
+    ],
+    "units": {
+      "J/(mol·K)": 1,
+      "J/molK": 1,
+      "kJ/(mol·K)": 1000,
+      "cal/(mol·K)": 4.184,
+      "cal/(mol·degC)": 4.184,
+      "cal/(mol·°C)": 4.184,
+      "kcal/(mol·K)": 4184
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "molar_heat_capacity",
+    "pivotUnit": "J/(mol·K)",
+    "tableGroup": "molar-heat-capacity-entropy",
+    "dimensionVector": [
+      2,
+      1,
+      -2,
+      0,
+      -1,
+      -1,
+      0
+    ],
+    "units": {
+      "J/(mol·K)": 1,
+      "J/molK": 1,
+      "kJ/(mol·K)": 1000,
+      "cal/(mol·K)": 4.184,
+      "cal/(mol·degC)": 4.184,
+      "cal/(mol·°C)": 4.184,
+      "kcal/(mol·K)": 4184
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "molar_mass",
+    "pivotUnit": "kg/mol",
+    "dimensionVector": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "units": {
+      "kg/mol": 1,
+      "g/mol": 0.001,
+      "mg/mol": 0.000001,
+      "mg/mmol": 0.001,
+      "kg/kmol": 0.001,
+      "g/mmol": 1,
+      "Da": 0.00100000000105,
+      "u": 0.00100000000105,
+      "kDa": 1.00000000105,
+      "MDa": 1000.00000105
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "molar_napierian_absorption_coefficient",
+    "pivotUnit": "m^2/mol",
+    "tableGroup": "molar-absorption-coefficient",
+    "dimensionVector": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "units": {
+      "m^2/mol": 1,
+      "cm^2/mol": 0.0001,
+      "M^-1.cm^-1": 0.1,
+      "L/(mol.cm)": 0.1,
+      "dm^3/(mol.cm)": 0.1,
+      "mM^-1.cm^-1": 100,
+      "M^-1.m^-1": 0.001
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "mole_fraction",
+    "hint": "moles of the component over total moles (n/n)",
+    "pivotUnit": "mol/mol",
+    "tableGroup": "fraction_of_unity",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1": 1,
+      "mol/mol": 1,
+      "%": 0.01,
+      "mol%": 0.01,
+      "at%": 0.01,
+      "‰": 0.001,
+      "mmol/mol": 0.001,
+      "ppm": 0.000001,
+      "µmol/mol": 0.000001,
+      "ppb": 1e-9,
+      "nmol/mol": 1e-9,
+      "pptr": 1e-12,
+      "pmol/mol": 1e-12
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "nmr_chemical_shift",
+    "hint": "δ — signal position relative to a reference, and never a fraction",
+    "pivotUnit": "ppm",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "ppm": 1
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "nmr_spectrometer_frequency",
+    "hint": "the operating frequency of the instrument, e.g. 400 MHz",
+    "pivotUnit": "Hz",
+    "dimensionVector": [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tableGroup": "frequency-scale",
+    "units": {
+      "Hz": 1,
+      "MHz": 1000000
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "number_concentration",
+    "pivotUnit": "1/m^3",
+    "dimensionVector": [
+      -3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1/m^3": 1,
+      "1/nL": 1000000000000,
+      "1/µL": 1000000000,
+      "1/mL": 1000000,
+      "1/cm^3": 1000000,
+      "1/dL": 10000,
+      "1/L": 1000,
+      "1/dm^3": 1000
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "number_fraction",
+    "hint": "count of items over total count — particles, not mass",
+    "pivotUnit": "fraction",
+    "tableGroup": "fraction_of_unity",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "fraction": 1,
+      "%": 0.01,
+      "percent": 0.01,
+      "pct": 0.01,
+      "‰": 0.001,
+      "per_mille": 0.001,
+      "permille": 0.001,
+      "ppth": 0.001,
+      "ppm": 0.000001,
+      "ppb": 1e-9
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "optical_density",
+    "pivotUnit": "OD",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "OD": 1
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "p_ion_activity",
+    "pivotUnit": "pX",
+    "tagBased": true,
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "pX": 1,
+      "pCa": 1,
+      "pMg": 1
+    },
+    "tagClasses": {
+      "pX": "pX",
+      "pCa": "pCa",
+      "pMg": "pMg"
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "p_value",
+    "hint": "a probability from a statistical test — never averaged",
+    "defaultAggregation": "none",
+    "pivotUnit": "1",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "particle_fluence",
+    "pivotUnit": "1/m^2",
+    "dimensionVector": [
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1/m^2": 1,
+      "1/cm^2": 10000,
+      "particles/cm^2": 10000,
+      "n/cm^2": 10000,
+      "1/mm^2": 1000000
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "pec50",
+    "pivotUnit": "pEC50",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "pEC50": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "permeability_porous_media",
+    "hint": "how readily a porous solid passes fluid (the darcy)",
+    "pivotUnit": "m^2",
+    "dimensionVector": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^2": 1,
+      "darcy": 9.869232667160128e-13,
+      "D": 9.869232667160128e-13,
+      "mdarcy": 9.869232667160128e-16,
+      "mD": 9.869232667160128e-16,
+      "udarcy": 9.869232667160128e-19,
+      "µD": 9.869232667160128e-19,
+      "µm^2": 1e-12,
+      "cm^2": 0.0001,
+      "nm^2": 1e-18
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "pic50",
+    "pivotUnit": "pIC50",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "pIC50": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "pka",
+    "pivotUnit": "pKa",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "pKa": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "pkb",
+    "pivotUnit": "pKb",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "pKb": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "pkd",
+    "pivotUnit": "pKd",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "pKd": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "pki",
+    "pivotUnit": "pKi",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "pKi": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "pkw",
+    "pivotUnit": "pKw",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "pKw": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "plane_angle",
+    "pivotUnit": "rad",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "rad": 1,
+      "mrad": 0.001,
+      "urad": 0.000001,
+      "deg": 0.017453292519943295,
+      "°": 0.017453292519943295,
+      "arcmin": 0.0002908882086657216,
+      "arcsec": 0.00000484813681109536,
+      "mas": 4.84813681109536e-9,
+      "gon": 0.015707963267948967,
+      "turn": 6.283185307179586,
+      "rev": 6.283185307179586
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "poh",
+    "pivotUnit": "pOH",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "pOH": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "power",
+    "pivotUnit": "W",
+    "dimensionVector": [
+      2,
+      1,
+      -3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "W": 1,
+      "nW": 1e-9,
+      "uW": 0.000001,
+      "mW": 0.001,
+      "kW": 1000,
+      "MW": 1000000,
+      "GW": 1000000000,
+      "erg/s": 1e-7,
+      "hp": 745.6998715822702,
+      "PS": 735.49875
+    },
+    "domain": "mechanics"
+  },
+  {
+    "id": "pressure",
+    "hint": "force per area exerted BY a fluid or gas",
+    "pivotUnit": "Pa",
+    "tableGroup": "pressure-like",
+    "dimensionVector": [
+      -1,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Pa": 1,
+      "hPa": 100,
+      "kPa": 1000,
+      "MPa": 1000000,
+      "GPa": 1000000000,
+      "mbar": 100,
+      "bar": 100000,
+      "kbar": 100000000,
+      "Mbar": 100000000000,
+      "atm": 101325,
+      "Torr": 133.32236842105263,
+      "torr": 133.32236842105263,
+      "mTorr": 0.13332236842105263,
+      "mmHg": 133.322387415,
+      "mm Hg": 133.322387415,
+      "umHg": 0.133322387415,
+      "inHg": 3386.388640341,
+      "cmH2O": 98.0665,
+      "mmH2O": 9.80665,
+      "psi": 6894.757293168361,
+      "psia": 6894.757293168361,
+      "at": 98066.5,
+      "att": 98066.5,
+      "Ba": 0.1,
+      "dyn/cm^2": 0.1
+    },
+    "domain": "mechanics"
+  },
+  {
+    "id": "pure_number",
+    "hint": "a count or index that is not a ratio of anything",
+    "pivotUnit": "1",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1": 1
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "quantification_cycle",
+    "pivotUnit": "Cq",
+    "tagBased": true,
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Cq": 1,
+      "Ct": 1
+    },
+    "tagClasses": {
+      "Cq": "Cq",
+      "Ct": "Cq"
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "radiant_exposure",
+    "pivotUnit": "J/m^2",
+    "dimensionVector": [
+      0,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "J/m^2": 1,
+      "kJ/m^2": 1000,
+      "J/cm^2": 10000,
+      "mJ/cm^2": 10,
+      "µJ/cm^2": 0.01,
+      "uJ/cm^2": 0.01
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "raman_shift",
+    "hint": "the wavenumber OFFSET from the excitation line",
+    "pivotUnit": "m^-1",
+    "tableGroup": "spectral-wavenumber",
+    "dimensionVector": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^-1": 1,
+      "cm^-1": 100
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "rate_constant_first_order",
+    "pivotUnit": "1/s",
+    "dimensionVector": [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1/s": 1,
+      "s^-1": 1,
+      "1/ms": 1000,
+      "1/µs": 1000000,
+      "1/min": 0.016666666666666666,
+      "1/h": 0.0002777777777777778,
+      "1/day": 0.000011574074074074073
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "rate_constant_second_order",
+    "pivotUnit": "m^3/(mol·s)",
+    "dimensionVector": [
+      3,
+      0,
+      -1,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "units": {
+      "m^3/(mol·s)": 1,
+      "mM^-1s^-1": 1,
+      "M^-1s^-1": 0.001,
+      "L/(mol·s)": 0.001,
+      "µM^-1s^-1": 1000,
+      "nM^-1s^-1": 1000000,
+      "M^-1min^-1": 0.000016666666666666667,
+      "cm^3/(molecule·s)": 602214076000000000
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "refractive_index",
+    "hint": "n — speed of light in vacuum over speed in the medium",
+    "pivotUnit": "1",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1": 1
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "relative_centrifugal_force",
+    "pivotUnit": "xg",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tagBased": true,
+    "tagClasses": {
+      "xg": "xg",
+      "x g": "xg",
+      "×g": "xg",
+      "RCF": "xg",
+      "rcf": "xg"
+    },
+    "units": {
+      "xg": 1,
+      "x g": 1,
+      "×g": 1,
+      "RCF": 1,
+      "rcf": 1
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "relative_fraction",
+    "hint": "a share of some other stated quantity, not of the whole sample",
+    "pivotUnit": "fraction",
+    "tableGroup": "fraction_of_unity",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "fraction": 1,
+      "%": 0.01,
+      "percent": 0.01,
+      "pct": 0.01,
+      "‰": 0.001,
+      "per_mille": 0.001,
+      "permille": 0.001,
+      "ppth": 0.001,
+      "ppm": 0.000001,
+      "ppb": 1e-9
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "relative_standard_deviation",
+    "hint": "spread of replicates over their mean (the CV of a measurement)",
+    "pivotUnit": "fraction",
+    "tableGroup": "fraction_of_unity",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "fraction": 1,
+      "%RSD": 0.01,
+      "%CV": 0.01,
+      "%": 0.01
+    },
+    "domain": "dimensionless"
+  },
+  {
+    "id": "resistivity",
+    "pivotUnit": "ohm.m",
+    "dimensionVector": [
+      3,
+      1,
+      -3,
+      -2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "ohm.m": 1,
+      "Ω·m": 1,
+      "ohm.cm": 0.01,
+      "Ω·cm": 0.01,
+      "mohm.cm": 0.00001,
+      "uohm.cm": 1e-8,
+      "µΩ·cm": 1e-8,
+      "ohm.mm^2/m": 0.000001
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "sedimentation_coefficient",
+    "pivotUnit": "s",
+    "dimensionVector": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "s": 1,
+      "S": 1e-13,
+      "[S]": 1e-13,
+      "Sv": 1e-13
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "sheet_resistance",
+    "pivotUnit": "ohm/sq",
+    "dimensionVector": [
+      2,
+      1,
+      -3,
+      -2,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "ohm/sq": 1,
+      "ohm/sq.": 1,
+      "Ω/□": 1,
+      "ohm_per_square": 1,
+      "mohm/sq": 0.001
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "solid_angle",
+    "pivotUnit": "sr",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "sr": 1,
+      "msr": 0.001,
+      "usr": 0.000001,
+      "sph": 12.566370614359172,
+      "deg^2": 0.00030461741978670857
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "specific_activity_mass",
+    "pivotUnit": "Bq/kg",
+    "dimensionVector": [
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Bq/kg": 1,
+      "Bq/g": 1000,
+      "kBq/g": 1000000,
+      "MBq/g": 1000000000,
+      "GBq/g": 1000000000000,
+      "kBq/mg": 1000000000,
+      "MBq/mg": 1000000000000,
+      "Ci/kg": 37000000000,
+      "Ci/g": 37000000000000,
+      "mCi/g": 37000000000,
+      "uCi/g": 37000000
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "specific_catalytic_activity",
+    "pivotUnit": "kat/kg",
+    "dimensionVector": [
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "units": {
+      "kat/kg": 1,
+      "µkat/mg": 1,
+      "kat/g": 1000,
+      "nkat/mg": 0.001,
+      "mkat/kg": 0.001,
+      "U/µg": 16.666666666666668,
+      "U/mg": 0.016666666666666666,
+      "U/g": 0.000016666666666666667
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "specific_entropy",
+    "pivotUnit": "J/(kg·K)",
+    "tableGroup": "specific-heat-capacity-entropy",
+    "dimensionVector": [
+      2,
+      0,
+      -2,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "units": {
+      "J/(kg·K)": 1,
+      "kJ/(kg·K)": 1000,
+      "kJ/kgK": 1000,
+      "J/(g·K)": 1000,
+      "J/gK": 1000,
+      "cal/(g·K)": 4184,
+      "cal/(g·degC)": 4184,
+      "cal/(g·°C)": 4184,
+      "cal/gC": 4184,
+      "cal_IT/(g·degC)": 4186.8,
+      "cal_IT/(g·°C)": 4186.8
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "specific_heat_capacity",
+    "pivotUnit": "J/(kg·K)",
+    "tableGroup": "specific-heat-capacity-entropy",
+    "dimensionVector": [
+      2,
+      0,
+      -2,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "units": {
+      "J/(kg·K)": 1,
+      "kJ/(kg·K)": 1000,
+      "kJ/kgK": 1000,
+      "J/(g·K)": 1000,
+      "J/gK": 1000,
+      "cal/(g·K)": 4184,
+      "cal/(g·degC)": 4184,
+      "cal/(g·°C)": 4184,
+      "cal/gC": 4184,
+      "cal_IT/(g·degC)": 4186.8,
+      "cal_IT/(g·°C)": 4186.8
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "specific_pore_volume",
+    "pivotUnit": "m^3/kg",
+    "dimensionVector": [
+      3,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^3/kg": 1,
+      "cm^3/g": 0.001,
+      "cm3/g": 0.001,
+      "cc/g": 0.001,
+      "mL/g": 0.001,
+      "m^3/g": 1000,
+      "mm^3/g": 0.000001,
+      "µL/g": 0.000001,
+      "uL/g": 0.000001
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "specific_rotation",
+    "pivotUnit": "deg.mL/(g.dm)",
+    "dimensionVector": [
+      2,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tagBased": true,
+    "tagClasses": {
+      "deg.mL/(g.dm)": "deg.mL/(g.dm)",
+      "deg.cm^3/(g.dm)": "deg.mL/(g.dm)"
+    },
+    "units": {
+      "deg.mL/(g.dm)": 1,
+      "deg.cm^3/(g.dm)": 1
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "specific_surface_area",
+    "pivotUnit": "m^2/kg",
+    "dimensionVector": [
+      2,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^2/kg": 1,
+      "m^2/g": 1000,
+      "m2/g": 1000,
+      "cm^2/g": 0.1,
+      "m^2/mg": 1000000
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "stiffness",
+    "pivotUnit": "N/m",
+    "tableGroup": "force-per-length",
+    "hint": "force per displacement — a spring constant, trap stiffness or force gradient",
+    "dimensionVector": [
+      0,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "N/m": 1,
+      "kN/m": 1000,
+      "mN/m": 0.001,
+      "µN/m": 0.000001,
+      "N/mm": 1000,
+      "mN/mm": 1,
+      "nN/nm": 1,
+      "nN/µm": 0.001,
+      "pN/nm": 0.001,
+      "pN/µm": 0.000001
+    },
+    "domain": "mechanics"
+  },
+  {
+    "id": "stress",
+    "hint": "force per area carried WITHIN a loaded material",
+    "pivotUnit": "Pa",
+    "tableGroup": "pressure-like",
+    "dimensionVector": [
+      -1,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Pa": 1,
+      "kPa": 1000,
+      "MPa": 1000000,
+      "GPa": 1000000000,
+      "N/mm^2": 1000000,
+      "psi": 6894.757293168361,
+      "ksi": 6894757.293168361,
+      "kgf/mm^2": 9806650,
+      "kgf/cm^2": 98066.5,
+      "dyn/cm^2": 0.1
+    },
+    "domain": "mechanics"
+  },
+  {
+    "id": "surface_activity_density",
+    "pivotUnit": "Bq/m^2",
+    "dimensionVector": [
+      -2,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "Bq/m^2": 1,
+      "Bq/cm^2": 10000,
+      "kBq/cm^2": 10000000,
+      "dpm/cm^2": 166.66666666666666
+    },
+    "domain": "radiation"
+  },
+  {
+    "id": "surface_tension",
+    "pivotUnit": "N/m",
+    "tableGroup": "force-per-length",
+    "hint": "energy per unit interface area, equivalently force per unit contact line",
+    "dimensionVector": [
+      0,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "N/m": 1,
+      "mN/m": 0.001,
+      "dyn/cm": 0.001,
+      "erg/cm^2": 0.001,
+      "mJ/m^2": 0.001,
+      "J/m^2": 1
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "susceptibility_mass_cgs",
+    "pivotUnit": "cm^3/g",
+    "tagBased": true,
+    "dimensionVector": [
+      3,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "cm^3/g": 1,
+      "emu/g": 1
+    },
+    "tagClasses": {
+      "cm^3/g": "cm^3/g",
+      "emu/g": "cm^3/g"
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "susceptibility_mass_si",
+    "pivotUnit": "m^3/kg",
+    "dimensionVector": [
+      3,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^3/kg": 1
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "susceptibility_molar_cgs",
+    "pivotUnit": "cm^3/mol",
+    "tagBased": true,
+    "dimensionVector": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "units": {
+      "cm^3/mol": 1,
+      "emu/mol": 1
+    },
+    "tagClasses": {
+      "cm^3/mol": "cm^3/mol",
+      "emu/mol": "cm^3/mol"
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "susceptibility_molar_si",
+    "pivotUnit": "m^3/mol",
+    "dimensionVector": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "units": {
+      "m^3/mol": 1
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "susceptibility_volume_cgs",
+    "hint": "volume magnetic susceptibility, cgs/emu convention",
+    "pivotUnit": "1",
+    "tagBased": true,
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1": 1,
+      "emu/cm^3": 1
+    },
+    "tagClasses": {
+      "1": "1",
+      "emu/cm^3": "1"
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "susceptibility_volume_si",
+    "hint": "volume magnetic susceptibility, SI convention (4π times the cgs value)",
+    "pivotUnit": "1",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1": 1
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "temperature",
+    "hint": "an absolute temperature — 25 °C is 298.15 K",
+    "pivotUnit": "K",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "units": {
+      "K": 1,
+      "mK": 0.001,
+      "µK": 0.000001,
+      "uK": 0.000001,
+      "°C": {
+        "factor": 1,
+        "offset": 273.15
+      },
+      "degC": {
+        "factor": 1,
+        "offset": 273.15
+      },
+      "C": {
+        "factor": 1,
+        "offset": 273.15
+      },
+      "°F": {
+        "factor": 0.5555555555555556,
+        "offset": 255.3722222222222
+      },
+      "degF": {
+        "factor": 0.5555555555555556,
+        "offset": 255.3722222222222
+      },
+      "F": {
+        "factor": 0.5555555555555556,
+        "offset": 255.3722222222222
+      },
+      "°R": 0.5555555555555556,
+      "degR": 0.5555555555555556
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "temperature_difference",
+    "hint": "an interval or a change — 25 °C is 25 K",
+    "pivotUnit": "K",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "units": {
+      "K": 1,
+      "mK": 0.001,
+      "µK": 0.000001,
+      "uK": 0.000001,
+      "°C": 1,
+      "degC": 1,
+      "C": 1,
+      "°F": 0.5555555555555556,
+      "degF": 0.5555555555555556,
+      "F": 0.5555555555555556,
+      "°R": 0.5555555555555556,
+      "degR": 0.5555555555555556
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "thermal_conductivity",
+    "pivotUnit": "W/(m·K)",
+    "dimensionVector": [
+      1,
+      1,
+      -3,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "units": {
+      "W/(m·K)": 1,
+      "W/(m·degC)": 1,
+      "W/(m·°C)": 1,
+      "W/mK": 1,
+      "mW/(m·K)": 0.001,
+      "mW/mK": 0.001,
+      "W/(cm·K)": 100
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "thermal_diffusivity",
+    "hint": "how fast HEAT spreads (k over rho c_p)",
+    "pivotUnit": "m^2/s",
+    "dimensionVector": [
+      2,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tableGroup": "diffusivity-l2-per-t",
+    "units": {
+      "m^2/s": 1,
+      "mm^2/s": 0.000001,
+      "cm^2/s": 0.0001
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "thermal_expansion_coefficient",
+    "pivotUnit": "1/K",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "units": {
+      "1/K": 1,
+      "1/degC": 1,
+      "1/°C": 1,
+      "ppm/K": 0.000001,
+      "ppm/degC": 0.000001,
+      "ppm/°C": 0.000001,
+      "10^-6/K": 0.000001,
+      "1e-6/K": 0.000001,
+      "µm/(m·K)": 0.000001,
+      "um/(m·K)": 0.000001,
+      "µm/(m·degC)": 0.000001,
+      "um/(m·degC)": 0.000001,
+      "µm/(m·°C)": 0.000001,
+      "um/(m·°C)": 0.000001,
+      "%/K": 0.01,
+      "1/degF": 1.8,
+      "1/°F": 1.8,
+      "ppm/degF": 0.0000018,
+      "ppm/°F": 0.0000018
+    },
+    "domain": "thermal"
+  },
+  {
+    "id": "time",
+    "pivotUnit": "s",
+    "dimensionVector": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "s": 1,
+      "sec": 1,
+      "ms": 0.001,
+      "us": 0.000001,
+      "ns": 1e-9,
+      "ps": 1e-12,
+      "fs": 1e-15,
+      "as": 1e-18,
+      "min": 60,
+      "h": 3600,
+      "hr": 3600,
+      "d": 86400,
+      "day": 86400,
+      "wk": 604800,
+      "a": 31557600,
+      "a_j": 31557600,
+      "yr": 31557600,
+      "year": 31557600,
+      "year_365": 31536000,
+      "a_g": 31556952,
+      "a_t": 31556925.216,
+      "d_sid": 86164.09,
+      "a_sid": 31558150
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "torque",
+    "pivotUnit": "N.m",
+    "dimensionVector": [
+      2,
+      1,
+      -2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "N.m": 1,
+      "N·m": 1,
+      "Nm": 1,
+      "mN.m": 0.001,
+      "mN·m": 0.001,
+      "uN.m": 0.000001,
+      "uN·m": 0.000001,
+      "kN.m": 1000,
+      "kN·m": 1000,
+      "dyn.cm": 1e-7,
+      "dyn·cm": 1e-7,
+      "kgf.m": 9.80665,
+      "kgf·m": 9.80665,
+      "kgf.cm": 0.0980665,
+      "kgf·cm": 0.0980665,
+      "lbf.ft": 1.3558179483314003,
+      "lbf·ft": 1.3558179483314003,
+      "lbf.in": 0.1129848290276167,
+      "lbf·in": 0.1129848290276167,
+      "ozf.in": 0.0070615518142260435,
+      "ozf·in": 0.0070615518142260435
+    },
+    "domain": "mechanics"
+  },
+  {
+    "id": "transmittance",
+    "hint": "light passed over light incident",
+    "pivotUnit": "fraction",
+    "tableGroup": "fraction_of_unity",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1": 1,
+      "fraction": 1,
+      "%": 0.01,
+      "percent": 0.01,
+      "permille": 0.001
+    },
+    "domain": "optics"
+  },
+  {
+    "id": "velocity",
+    "pivotUnit": "m/s",
+    "dimensionVector": [
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tableGroup": "velocity-scale",
+    "units": {
+      "m/s": 1,
+      "km/s": 1000,
+      "cm/s": 0.01,
+      "mm/s": 0.001,
+      "um/s": 0.000001,
+      "nm/s": 1e-9,
+      "km/h": 0.2777777777777778,
+      "m/min": 0.016666666666666666,
+      "cm/min": 0.00016666666666666666,
+      "mm/min": 0.000016666666666666667,
+      "um/min": 1.6666666666666667e-8,
+      "ft/s": 0.3048,
+      "mph": 0.44704,
+      "knot": 0.5144444444444445
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "volume",
+    "pivotUnit": "m^3",
+    "dimensionVector": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^3": 1,
+      "dm^3": 0.001,
+      "cm^3": 0.000001,
+      "mm^3": 1e-9,
+      "L": 0.001,
+      "l": 0.001,
+      "dL": 0.0001,
+      "mL": 0.000001,
+      "µL": 1e-9,
+      "uL": 1e-9,
+      "nL": 1e-12,
+      "pL": 1e-15,
+      "cc": 0.000001,
+      "Å^3": 1e-30,
+      "Ang^3": 1e-30,
+      "in^3": 0.000016387064
+    },
+    "domain": "geometry"
+  },
+  {
+    "id": "volume_charge_density",
+    "pivotUnit": "C/m^3",
+    "dimensionVector": [
+      -3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "C/m^3": 1,
+      "C/cm^3": 1000000,
+      "mC/cm^3": 1000
+    },
+    "domain": "electricity"
+  },
+  {
+    "id": "volume_fraction",
+    "hint": "volume of the component over total volume (v/v)",
+    "pivotUnit": "v/v",
+    "tableGroup": "fraction_of_unity",
+    "dimensionVector": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "1": 1,
+      "v/v": 1,
+      "L/L": 1,
+      "m^3/m^3": 1,
+      "%": 0.01,
+      "vol%": 0.01,
+      "v/v%": 0.01,
+      "%v/v": 0.01,
+      "‰": 0.001,
+      "mL/L": 0.001,
+      "ppm": 0.000001,
+      "ppmv": 0.000001,
+      "µL/L": 0.000001,
+      "ppb": 1e-9,
+      "ppbv": 1e-9,
+      "nL/L": 1e-9,
+      "pptr": 1e-12,
+      "pptrv": 1e-12,
+      "pL/L": 1e-12
+    },
+    "domain": "chemistry"
+  },
+  {
+    "id": "volume_magnetization",
+    "pivotUnit": "A/m",
+    "tableGroup": "magnetic-field-per-metre",
+    "dimensionVector": [
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "A/m": 1,
+      "kA/m": 1000,
+      "emu/cm^3": 1000,
+      "emu/cc": 1000
+    },
+    "domain": "magnetism"
+  },
+  {
+    "id": "volumetric_flow_rate",
+    "pivotUnit": "m^3/s",
+    "dimensionVector": [
+      3,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^3/s": 1,
+      "L/s": 0.001,
+      "cm^3/s": 0.000001,
+      "L/min": 0.000016666666666666667,
+      "mL/min": 1.6666666666666667e-8,
+      "µL/min": 1.6666666666666667e-11,
+      "nL/min": 1.6666666666666667e-14,
+      "L/h": 2.7777777777777776e-7,
+      "mL/h": 2.7777777777777777e-10,
+      "m^3/h": 0.0002777777777777778
+    },
+    "domain": "transport"
+  },
+  {
+    "id": "wavenumber",
+    "hint": "1 over wavelength — spatial frequency of the radiation itself",
+    "pivotUnit": "m^-1",
+    "tableGroup": "spectral-wavenumber",
+    "dimensionVector": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units": {
+      "m^-1": 1,
+      "cm^-1": 100
+    },
+    "domain": "mechanics"
+  }
+]

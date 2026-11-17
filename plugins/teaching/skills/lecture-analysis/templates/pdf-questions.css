@@ -67,10 +67,11 @@ h2:has-text("Easy"), h2:first-of-type {
 }
 
 /* Fallback for browsers without :has — use child IDs (pandoc auto-generates) */
-h2[id^="easy"]      { background: var(--easy); }
-h2[id^="medium"]    { background: var(--medium); }
-h2[id^="hard"]      { background: var(--hard); }
-h2[id^="questions"] { background: var(--accent); }
+/* Banks are written in the lecture's language: add a language's heading ids here. */
+h2[id^="easy"],      h2[id^="leicht"]  { background: var(--easy); }
+h2[id^="medium"],    h2[id^="mittel"]  { background: var(--medium); }
+h2[id^="hard"],      h2[id^="schwer"]  { background: var(--hard); }
+h2[id^="questions"], h2[id^="fragen"]  { background: var(--accent); }
 
 /* Question title */
 h3 {

@@ -1,0 +1,30 @@
+{
+  "format": "measurement-vocabulary/1",
+  "source": {
+    "commit": "eee8e5aa1a98282894b21ab07347a633a1a6b3af",
+    "commit_date": "2026-11-06"
+  },
+  "exported_at": "2026-11-17T19:15:10Z",
+  "files": {
+    "measurands.json": {
+      "count": 45,
+      "sha256": "884ff2d814746b01699efda72e511df74e4920760350e70ca24f78ee834f71bb"
+    },
+    "methods.json": {
+      "count": 84,
+      "sha256": "d10aee78693c5cf91b1f6830f2e54bc8ab4c43d9507e5fd4524c24371af95fa0"
+    },
+    "steps.json": {
+      "count": 60,
+      "sha256": "a9d7d84c7ec194ab31bad4def1001dd56265075921f888a21e9508466fd845a8"
+    },
+    "component_roles.json": {
+      "count": 34,
+      "sha256": "a4ca00b17952f31b5d41c7f98544b27bc4756d2bd6674b55919d0a111e668850"
+    },
+    "quantity_kinds.json": {
+      "count": 161,
+      "sha256": "08713efdc9a28cd12247c032a6a56188c41d9ca9fdbcbde217fd59c678b7773f"
+    }
+  }
+}

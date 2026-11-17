@@ -18,7 +18,7 @@ The lecturer's time goes into decisions, not into building: is this the right ho
 | | From existing slides | From scratch |
 |---|---|---|
 | Start | old decks, handouts, lecture notes with board work | a module description, a syllabus, an exam catalogue, a textbook's chapter list |
-| Phase 1 | `/lecture-analysis` mirrors and reviews the old slides | skipped, or used on related material (a colleague's deck, a textbook chapter) |
+| Phase 1 | `/lecture-ingest` transcribes the old slides, `/lecture-analysis` reviews them | skipped, or used on related material (a colleague's deck, a textbook chapter) |
 | Planning | every slide row names its old page (keep · adapt · rebuild · replace · new) | every row is `new`; the plan carries more of the content |
 | Main risk | carrying an old error forward (decisions Part C lists corrections) | scope creep and invented facts (every number from the model, ⚠️ for anything unsure) |
 
@@ -27,7 +27,7 @@ The lecturer's time goes into decisions, not into building: is this the right ho
 | # | Phase | Output | Who decides |
 |---|---|---|---|
 | 0 | Collect sources | slides, notes, seminar and exam tasks, a timetable check | lecturer |
-| 1 | Analyse the old lecture | `_analysis/` (mirrors, didactic review, question banks) | agent; the lecturer reads the review |
+| 1 | Analyse the old lecture | `_analysis/` (verified transcript, presentation notes, didactic review, question banks) | agent; the lecturer reads the review |
 | 2 | Storyboard the course | `_rebuild/01_storyline.md` (+ `02a_case.md` for a running case) | lecturer approves the spine |
 | 3 | Decisions and design system | `_rebuild/02c_decisions.md` (binding) | lecturer answers Part B |
 | 4 | Plan each lecture | `_rebuild/02_lectures/LNN-<slug>.md` | lecturer strikes or adds rows |
@@ -82,7 +82,7 @@ Copy each brief into `_rebuild/_briefs/` and replace its `{{…}}` placeholders 
     <course>/
     ├─ sources/                 old decks, notes with board work, seminar and exam tasks (phase 0)
     ├─ master.pdf               all old decks in teaching order (phase 1 input; page-map.json beside it)
-    ├─ _analysis/               phase 1 output: lecture-analysis writes its sidecar next to master.pdf
+    ├─ _analysis/               phase 1 output: the transcript (`course/`, lecture-ingest) and the analysis (lecture-analysis)
     └─ _rebuild/
        ├─ 01_storyline.md       phase 2
        ├─ 02a_case.md           phase 2, only with a running case (references/patterns.md)

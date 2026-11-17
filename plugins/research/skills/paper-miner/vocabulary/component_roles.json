@@ -1,0 +1,394 @@
+[
+  {
+    "key": "active_phase",
+    "label": "Active phase",
+    "definition": "The component of a supported catalyst or composite that does its work, such as metal particles on a support.",
+    "aliases": [
+      "active component"
+    ],
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "additive",
+    "label": "Additive",
+    "definition": "A minor component added to change a property of the reaction or the mixture.",
+    "fits": [
+      "synthesis",
+      "mixture",
+      "material",
+      "polymer"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "atmosphere",
+    "label": "Atmosphere",
+    "definition": "The gas a step runs under.",
+    "aliases": [
+      "protective gas",
+      "purge gas"
+    ],
+    "fits": [
+      "synthesis"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "catalyst",
+    "label": "Catalyst",
+    "definition": "A substance that speeds the reaction and is not consumed by it.",
+    "fits": [
+      "synthesis",
+      "material"
+    ],
+    "engineClass": "catalyst"
+  },
+  {
+    "key": "coating",
+    "label": "Coating",
+    "definition": "A layer applied over the surface of a material to protect it or to change its surface.",
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "constituent",
+    "label": "Constituent",
+    "definition": "A component of a mixture, alloy or composite with no more specific role.",
+    "aliases": [
+      "component"
+    ],
+    "fits": [
+      "mixture",
+      "material",
+      "polymer"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "core",
+    "label": "Core",
+    "definition": "The inner part of a core–shell or yolk–shell particle that a shell surrounds.",
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "counter_ion",
+    "label": "Counter-ion",
+    "definition": "An ion that balances the charge of a framework and is not part of it.",
+    "aliases": [
+      "extra-framework cation",
+      "charge-balancing ion"
+    ],
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "crosslinker",
+    "label": "Crosslinker",
+    "definition": "A substance that joins polymer chains into a network.",
+    "aliases": [
+      "crosslinking agent"
+    ],
+    "fits": [
+      "synthesis",
+      "polymer"
+    ],
+    "engineClass": "reactant"
+  },
+  {
+    "key": "dispersed_phase",
+    "label": "Dispersed phase",
+    "definition": "Particles or droplets spread through the continuous phase of a dispersion.",
+    "fits": [
+      "mixture"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "dopant",
+    "label": "Dopant",
+    "definition": "An element or species present in a small amount in a host lattice that changes its properties.",
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "dopant_source",
+    "label": "Dopant source",
+    "definition": "A substance that supplies a dopant element in small amounts.",
+    "aliases": [
+      "dopant precursor"
+    ],
+    "fits": [
+      "synthesis"
+    ],
+    "engineClass": "reactant"
+  },
+  {
+    "key": "end_group",
+    "label": "End group",
+    "definition": "A unit at the end of a polymer chain that is not a repeat unit.",
+    "aliases": [
+      "terminal group"
+    ],
+    "fits": [
+      "polymer"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "guest",
+    "label": "Guest",
+    "definition": "A molecule held in the pores of a framework that is not part of it.",
+    "aliases": [
+      "loaded molecule",
+      "cargo"
+    ],
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "initiator",
+    "label": "Initiator",
+    "definition": "A substance that starts a chain polymerization and ends up in the chains.",
+    "fits": [
+      "synthesis"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "linker",
+    "label": "Linker",
+    "definition": "An organic molecule that bridges metal nodes in a framework.",
+    "aliases": [
+      "ligand",
+      "organic linker",
+      "bridging ligand"
+    ],
+    "fits": [
+      "synthesis",
+      "material"
+    ],
+    "engineClass": "reactant"
+  },
+  {
+    "key": "matrix",
+    "label": "Base / matrix",
+    "definition": "The main component of an alloy or solid mixture that holds the others.",
+    "aliases": [
+      "host phase"
+    ],
+    "fits": [
+      "mixture",
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "metal_source",
+    "label": "Metal source",
+    "definition": "A substance that supplies the metal of the product's nodes or lattice: a salt, an oxide, a complex or the metal itself.",
+    "aliases": [
+      "metal precursor",
+      "metal salt"
+    ],
+    "fits": [
+      "synthesis"
+    ],
+    "engineClass": "reactant"
+  },
+  {
+    "key": "modulator",
+    "label": "Modulator",
+    "definition": "A ligand that competes with the linker to steer nucleation, crystal size or defects; not part of the ideal framework.",
+    "aliases": [
+      "coordination modulator",
+      "competing ligand"
+    ],
+    "fits": [
+      "synthesis"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "monomer",
+    "label": "Monomer",
+    "definition": "A substance whose molecules become repeat units of a polymer.",
+    "fits": [
+      "synthesis",
+      "polymer"
+    ],
+    "engineClass": "reactant"
+  },
+  {
+    "key": "node",
+    "label": "Node",
+    "definition": "The inorganic building unit of a framework that linkers connect: a metal ion, cluster or chain.",
+    "aliases": [
+      "SBU",
+      "secondary building unit",
+      "metal node",
+      "cluster"
+    ],
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "other",
+    "label": "Other",
+    "definition": "A component whose part no other role describes.",
+    "fits": [
+      "synthesis",
+      "mixture",
+      "material",
+      "polymer"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "precursor",
+    "label": "Precursor",
+    "definition": "A substance converted into a building block of the product during the synthesis, such as an ester hydrolysed to a linker.",
+    "fits": [
+      "synthesis"
+    ],
+    "engineClass": "reactant"
+  },
+  {
+    "key": "product",
+    "label": "Product",
+    "definition": "A substance the synthesis makes.",
+    "fits": [
+      "synthesis"
+    ],
+    "engineClass": "product"
+  },
+  {
+    "key": "reactant",
+    "label": "Reactant",
+    "definition": "A substance consumed in the synthesis whose atoms end up in the product.",
+    "aliases": [
+      "starting material"
+    ],
+    "fits": [
+      "synthesis"
+    ],
+    "engineClass": "reactant"
+  },
+  {
+    "key": "reagent",
+    "label": "Reagent",
+    "definition": "A substance that takes part in or drives the reaction without being a main building block of the product.",
+    "fits": [
+      "synthesis"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "shell",
+    "label": "Shell",
+    "definition": "A layer of another material that surrounds the core of a particle.",
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "solute",
+    "label": "Solute",
+    "definition": "The dissolved component of a solution.",
+    "fits": [
+      "mixture"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "solvent",
+    "label": "Solvent",
+    "definition": "The liquid that dissolves or disperses the other components.",
+    "fits": [
+      "synthesis",
+      "mixture"
+    ],
+    "engineClass": "solvent"
+  },
+  {
+    "key": "support",
+    "label": "Support",
+    "definition": "A solid on which the product is deposited or grown.",
+    "aliases": [
+      "substrate",
+      "carrier"
+    ],
+    "fits": [
+      "synthesis",
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "surface_ligand",
+    "label": "Surface ligand",
+    "definition": "A molecule bound to the surface of a particle that caps it and controls its growth, stability or dispersion.",
+    "aliases": [
+      "capping agent",
+      "capping ligand"
+    ],
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "surfactant",
+    "label": "Surfactant",
+    "definition": "A surface-active substance that controls interfaces, micelles or particle growth.",
+    "fits": [
+      "synthesis",
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "template",
+    "label": "Template",
+    "definition": "A substance that directs the structure or pores of the product and is usually removed afterwards.",
+    "aliases": [
+      "structure-directing agent",
+      "SDA",
+      "porogen"
+    ],
+    "fits": [
+      "synthesis",
+      "material"
+    ],
+    "engineClass": "reagent"
+  },
+  {
+    "key": "termination",
+    "label": "Termination",
+    "definition": "An atom or group that ends the surface of a material, such as -O, -OH or -F on a MXene.",
+    "aliases": [
+      "surface group",
+      "surface termination"
+    ],
+    "fits": [
+      "material"
+    ],
+    "engineClass": "reagent"
+  }
+]

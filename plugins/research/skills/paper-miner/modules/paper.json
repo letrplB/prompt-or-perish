@@ -1,0 +1,290 @@
+{
+  "format": "mining-module/1",
+  "moduleId": "paper",
+  "version": 2,
+  "label": "Paper",
+  "description": "The Paper block of a literature schema: the literature item the record was mined from (written by the platform), summary, research focus and keywords, the paper’s claims (keyed by id, with the samples and values each is about, and the paper dossier item whose passages anchor it), known gaps and extraction notes.",
+  "body": [
+    {
+      "node": "group",
+      "id": "mol-paper",
+      "key": "paper",
+      "label": "Paper",
+      "children": [
+        {
+          "node": "field",
+          "id": "mol-paper-literature-id",
+          "key": "literature_id",
+          "field": {
+            "key": "literature_id",
+            "label": "Literature item",
+            "type": "text",
+            "description": "The literature item this record was mined from. Written by the platform from the import source."
+          }
+        },
+        {
+          "node": "field",
+          "id": "mol-paper-literature-doi",
+          "key": "literature_doi",
+          "field": {
+            "key": "literature_doi",
+            "label": "Literature DOI",
+            "type": "text",
+            "description": "The literature item's DOI, where it has one. Written by the platform from the import source."
+          }
+        },
+        {
+          "node": "field",
+          "id": "mol-paper-summary",
+          "key": "summary",
+          "field": {
+            "key": "summary",
+            "label": "Summary",
+            "type": "text"
+          }
+        },
+        {
+          "node": "field",
+          "id": "mol-paper-research-focus",
+          "key": "research_focus",
+          "field": {
+            "key": "research_focus",
+            "label": "Research focus",
+            "type": "text"
+          }
+        },
+        {
+          "node": "field",
+          "id": "mol-paper-keywords",
+          "key": "keywords",
+          "occurrence": "many",
+          "field": {
+            "key": "keywords",
+            "label": "Keywords",
+            "type": "text"
+          }
+        },
+        {
+          "node": "group",
+          "id": "mol-paper-claims",
+          "key": "claims",
+          "label": "Claims",
+          "occurrence": "many",
+          "keyField": "id",
+          "children": [
+            {
+              "node": "field",
+              "id": "mol-paper-claim-id",
+              "key": "id",
+              "field": {
+                "key": "id",
+                "label": "Id",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-statement",
+              "key": "statement",
+              "required": true,
+              "field": {
+                "key": "statement",
+                "label": "Statement",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-kind",
+              "key": "kind",
+              "field": {
+                "key": "kind",
+                "label": "Kind",
+                "type": "select",
+                "options": [
+                  "empirical",
+                  "mechanistic",
+                  "comparative"
+                ]
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-strength",
+              "key": "strength",
+              "field": {
+                "key": "strength",
+                "label": "Strength",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-evidence-type",
+              "key": "evidence_type",
+              "occurrence": "many",
+              "field": {
+                "key": "evidence_type",
+                "label": "Evidence type",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-support",
+              "key": "support",
+              "field": {
+                "key": "support",
+                "label": "Support",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-quantitative",
+              "key": "quantitative",
+              "field": {
+                "key": "quantitative",
+                "label": "Quantitative",
+                "type": "boolean"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-origin",
+              "key": "origin",
+              "field": {
+                "key": "origin",
+                "label": "Origin",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-quote",
+              "key": "quote",
+              "field": {
+                "key": "quote",
+                "label": "Quote",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-location",
+              "key": "location",
+              "field": {
+                "key": "location",
+                "label": "Location",
+                "type": "text"
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-dossier-item",
+              "key": "dossier_item_id",
+              "field": {
+                "key": "dossier_item_id",
+                "label": "Paper dossier item",
+                "type": "text",
+                "description": "The paper dossier item whose passages anchor this claim (its id), where the platform keeps a dossier of the paper's passages. Optional; a claim without it keeps its quote."
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-about",
+              "key": "about",
+              "occurrence": "many",
+              "field": {
+                "key": "about",
+                "label": "About",
+                "type": "text",
+                "description": "Labels of the samples (in samples) this claim is about."
+              }
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-claim-values",
+              "key": "values",
+              "occurrence": "many",
+              "field": {
+                "key": "values",
+                "label": "Values",
+                "type": "text",
+                "description": "Paths of the values behind this claim, written like a known gap’s field path (samples[].sorption.pore_diameter)."
+              }
+            }
+          ]
+        },
+        {
+          "node": "group",
+          "id": "mol-paper-known-gaps",
+          "key": "known_gaps",
+          "label": "Known gaps",
+          "children": [
+            {
+              "node": "field",
+              "id": "mol-paper-known-gaps-needed",
+              "key": "needed",
+              "field": {
+                "key": "needed",
+                "label": "Needed",
+                "type": "boolean"
+              }
+            },
+            {
+              "node": "group",
+              "id": "mol-paper-known-gaps-items",
+              "key": "items",
+              "label": "Items",
+              "occurrence": "many",
+              "children": [
+                {
+                  "node": "field",
+                  "id": "mol-paper-known-gap-text",
+                  "key": "text",
+                  "required": true,
+                  "field": {
+                    "key": "text",
+                    "label": "Gap",
+                    "type": "text"
+                  }
+                },
+                {
+                  "node": "field",
+                  "id": "mol-paper-known-gap-field-path",
+                  "key": "field_path",
+                  "field": {
+                    "key": "field_path",
+                    "label": "Field path",
+                    "type": "text"
+                  }
+                }
+              ]
+            },
+            {
+              "node": "field",
+              "id": "mol-paper-known-gaps-reference-hint",
+              "key": "reference_hint",
+              "field": {
+                "key": "reference_hint",
+                "label": "Reference hint",
+                "type": "text"
+              }
+            }
+          ]
+        },
+        {
+          "node": "field",
+          "id": "mol-paper-extraction-notes",
+          "key": "extraction_notes",
+          "field": {
+            "key": "extraction_notes",
+            "label": "Extraction notes",
+            "type": "text"
+          }
+        }
+      ]
+    }
+  ]
+}

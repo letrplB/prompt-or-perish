@@ -1,0 +1,730 @@
+[
+  {
+    "key": "adsorptive",
+    "label": "Adsorptive",
+    "definition": "Gas or vapour adsorbed by a solid in a sorption measurement (IUPAC: the adsorptive; once adsorbed, the adsorbate).",
+    "aliases": [
+      "adsorbate",
+      "analysis gas"
+    ],
+    "role": "condition",
+    "quantityKind": "categorical",
+    "methodSensitive": false,
+    "allowedValueShapes": [
+      "qualitative"
+    ],
+    "categories": [
+      {
+        "value": "n2",
+        "aliases": [
+          "N₂",
+          "N2",
+          "nitrogen"
+        ]
+      },
+      {
+        "value": "ar",
+        "aliases": [
+          "Ar",
+          "argon"
+        ]
+      },
+      {
+        "value": "co2",
+        "aliases": [
+          "CO₂",
+          "CO2",
+          "carbon dioxide"
+        ]
+      },
+      {
+        "value": "kr",
+        "aliases": [
+          "Kr",
+          "krypton"
+        ]
+      },
+      {
+        "value": "h2o",
+        "aliases": [
+          "H₂O vapour",
+          "water vapour"
+        ]
+      },
+      {
+        "value": "h2",
+        "aliases": [
+          "H₂",
+          "H2",
+          "hydrogen"
+        ]
+      },
+      {
+        "value": "ch4",
+        "aliases": [
+          "CH₄",
+          "CH4",
+          "methane"
+        ]
+      },
+      {
+        "value": "n_butane",
+        "aliases": [
+          "n-C₄H₁₀",
+          "n-butane",
+          "butane"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "amount_concentration",
+    "label": "Amount concentration",
+    "definition": "Amount of a component divided by the volume of the mixture.",
+    "aliases": [
+      "molarity",
+      "molar concentration"
+    ],
+    "role": "amount",
+    "quantityKind": "amount_concentration",
+    "canonicalUnit": "mM",
+    "methodSensitive": false
+  },
+  {
+    "key": "amount_of_substance",
+    "label": "Amount of substance",
+    "definition": "Number of specified entities expressed in moles; the comparison basis for chemical quantities.",
+    "aliases": [
+      "moles",
+      "chemical amount"
+    ],
+    "role": "amount",
+    "quantityKind": "amount_of_substance",
+    "canonicalUnit": "mmol",
+    "methodSensitive": false
+  },
+  {
+    "key": "aspect_ratio",
+    "label": "Aspect ratio",
+    "definition": "Ratio of the longest to the shortest dimension of a particle, rod or sheet, measured on images; 1 for a sphere.",
+    "aliases": [
+      "length-to-width ratio",
+      "length-to-diameter ratio"
+    ],
+    "role": "characteristic",
+    "quantityKind": "pure_number",
+    "canonicalUnit": "1",
+    "methodSensitive": true
+  },
+  {
+    "key": "crystallite_size",
+    "label": "Crystallite size",
+    "definition": "Size of coherently diffracting crystalline domains, usually from diffraction peak broadening.",
+    "aliases": [
+      "crystallite diameter",
+      "coherent domain size"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": true
+  },
+  {
+    "key": "dls_polydispersity_index",
+    "label": "Polydispersity index (DLS)",
+    "definition": "Width of the DLS size distribution from cumulants analysis, 0 for monodisperse; a population spread, not an uncertainty.",
+    "aliases": [
+      "PDI",
+      "polydispersity index"
+    ],
+    "role": "characteristic",
+    "quantityKind": "dls_polydispersity_index",
+    "canonicalUnit": "PDI",
+    "methodSensitive": false,
+    "requiredFacets": [
+      "medium"
+    ]
+  },
+  {
+    "key": "duration",
+    "label": "Duration",
+    "definition": "Elapsed time of a step, process or exposure.",
+    "aliases": [
+      "elapsed time",
+      "reaction time"
+    ],
+    "role": "condition",
+    "quantityKind": "time",
+    "canonicalUnit": "min",
+    "methodSensitive": false
+  },
+  {
+    "key": "glass_transition_temperature",
+    "label": "Glass transition temperature",
+    "definition": "Temperature at which an amorphous polymer or glass passes between its glassy and its rubbery or liquid state (Tg).",
+    "aliases": [
+      "Tg",
+      "glass transition",
+      "glass temperature"
+    ],
+    "role": "characteristic",
+    "quantityKind": "temperature",
+    "canonicalUnit": "K",
+    "displayUnit": "°C",
+    "methodSensitive": true
+  },
+  {
+    "key": "hydrodynamic_diameter",
+    "label": "Hydrodynamic diameter (weighting not stated)",
+    "definition": "Diameter of a sphere diffusing like the particle, when the source does not state the distribution weighting.",
+    "aliases": [
+      "hydrodynamic size",
+      "Dh"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": true,
+    "requiredFacets": [
+      "medium"
+    ]
+  },
+  {
+    "key": "hydrodynamic_diameter_intensity_weighted",
+    "label": "Hydrodynamic diameter, intensity-weighted",
+    "parent": "hydrodynamic_diameter",
+    "definition": "Hydrodynamic diameter read from an intensity-weighted size distribution, e.g. a peak mean; the statistic says which.",
+    "aliases": [
+      "size by intensity",
+      "intensity mean diameter",
+      "intensity peak diameter"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": true,
+    "requiredFacets": [
+      "medium"
+    ]
+  },
+  {
+    "key": "hydrodynamic_diameter_number_weighted",
+    "label": "Hydrodynamic diameter, number-weighted",
+    "parent": "hydrodynamic_diameter",
+    "definition": "Hydrodynamic diameter read from a number-weighted size distribution (NTA, or DLS transformed); the statistic says which.",
+    "aliases": [
+      "size by number",
+      "number mean diameter",
+      "NTA diameter"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": true,
+    "requiredFacets": [
+      "medium"
+    ]
+  },
+  {
+    "key": "hydrodynamic_diameter_z_average",
+    "label": "Z-average hydrodynamic diameter",
+    "parent": "hydrodynamic_diameter",
+    "definition": "Harmonic intensity-weighted mean hydrodynamic diameter from cumulants analysis of the DLS correlation function.",
+    "aliases": [
+      "Z-average",
+      "Z-avg",
+      "x_DLS",
+      "cumulants mean diameter"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": false,
+    "requiredFacets": [
+      "medium"
+    ]
+  },
+  {
+    "key": "isoelectric_point",
+    "label": "Isoelectric point",
+    "definition": "pH at which a particle or molecule carries no net electric charge, or its zeta potential is zero.",
+    "aliases": [
+      "pI",
+      "IEP",
+      "isoelectric pH"
+    ],
+    "role": "characteristic",
+    "quantityKind": "dimensionless",
+    "canonicalUnit": "pH",
+    "methodSensitive": true
+  },
+  {
+    "key": "mass",
+    "label": "Mass",
+    "definition": "Mass of a substance, sample or object; which component it is the mass of is context, not part of the term.",
+    "aliases": [
+      "weight"
+    ],
+    "role": "amount",
+    "quantityKind": "mass",
+    "canonicalUnit": "g",
+    "methodSensitive": false
+  },
+  {
+    "key": "mass_average_molar_mass",
+    "label": "Mass-average molar mass",
+    "parent": "molar_mass",
+    "definition": "Molar mass of a polydisperse substance averaged over the mass of molecules (Mw).",
+    "aliases": [
+      "Mw",
+      "weight-average molar mass",
+      "weight-average molecular weight"
+    ],
+    "role": "characteristic",
+    "quantityKind": "molar_mass",
+    "canonicalUnit": "g/mol",
+    "methodSensitive": true
+  },
+  {
+    "key": "mass_concentration",
+    "label": "Mass concentration",
+    "definition": "Mass of a component divided by the volume of the mixture.",
+    "role": "amount",
+    "quantityKind": "mass_concentration",
+    "canonicalUnit": "mg/mL",
+    "methodSensitive": false
+  },
+  {
+    "key": "mass_fraction",
+    "label": "Mass fraction",
+    "definition": "Mass of a component divided by the total mass of the mixture or material.",
+    "aliases": [
+      "weight fraction",
+      "wt fraction",
+      "weight percent"
+    ],
+    "role": "amount",
+    "quantityKind": "mass_fraction",
+    "canonicalUnit": "fraction",
+    "methodSensitive": false
+  },
+  {
+    "key": "medium",
+    "label": "Medium",
+    "definition": "Liquid in which a sample is dispersed or dissolved while it is measured, such as water, a buffer or a salt solution.",
+    "aliases": [
+      "dispersion medium",
+      "dispersant"
+    ],
+    "role": "condition",
+    "quantityKind": "categorical",
+    "methodSensitive": false,
+    "allowedValueShapes": [
+      "qualitative"
+    ],
+    "categories": [
+      {
+        "value": "water",
+        "aliases": [
+          "H₂O",
+          "H2O",
+          "Wasser",
+          "deionised water"
+        ]
+      },
+      {
+        "value": "ethanol",
+        "aliases": [
+          "EtOH",
+          "Ethanol"
+        ]
+      },
+      {
+        "value": "pbs",
+        "aliases": [
+          "PBS",
+          "1x PBS",
+          "phosphate-buffered saline"
+        ]
+      },
+      {
+        "value": "kcl_1mm",
+        "aliases": [
+          "1 mM KCl"
+        ]
+      },
+      {
+        "value": "hepes",
+        "aliases": [
+          "HEPES",
+          "HEPES buffer"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "melting_point",
+    "label": "Melting point",
+    "definition": "Temperature at which a solid melts at atmospheric pressure; a melting range is recorded with the range shape.",
+    "aliases": [
+      "melting temperature",
+      "mp",
+      "Tm"
+    ],
+    "role": "characteristic",
+    "quantityKind": "temperature",
+    "canonicalUnit": "K",
+    "displayUnit": "°C",
+    "methodSensitive": true
+  },
+  {
+    "key": "micropore_volume",
+    "label": "Micropore volume",
+    "definition": "Volume of pores narrower than 2 nm per unit mass of solid.",
+    "aliases": [
+      "Vmicro"
+    ],
+    "role": "characteristic",
+    "quantityKind": "specific_pore_volume",
+    "canonicalUnit": "cm^3/g",
+    "methodSensitive": true
+  },
+  {
+    "key": "molar_equivalents",
+    "label": "Molar equivalents",
+    "definition": "Amount of a component relative to the amount of a stated reference component, usually the limiting reagent.",
+    "aliases": [
+      "equivalents",
+      "equiv",
+      "molar stoichiometry"
+    ],
+    "role": "amount",
+    "quantityKind": "dimensionless",
+    "canonicalUnit": "molar_equiv",
+    "methodSensitive": false
+  },
+  {
+    "key": "molar_mass",
+    "label": "Molar mass",
+    "definition": "Mass per amount of substance of a defined species, or of a polydisperse substance when the averaging is not stated.",
+    "aliases": [
+      "molecular weight",
+      "formula weight"
+    ],
+    "role": "characteristic",
+    "quantityKind": "molar_mass",
+    "canonicalUnit": "g/mol",
+    "methodSensitive": false
+  },
+  {
+    "key": "molar_mass_dispersity",
+    "label": "Dispersity (Đ)",
+    "definition": "Mass-average divided by number-average molar mass, 1 for uniform polymers; not the DLS polydispersity index.",
+    "aliases": [
+      "Đ",
+      "Mw/Mn",
+      "dispersity",
+      "polymer dispersity"
+    ],
+    "role": "characteristic",
+    "quantityKind": "dispersity",
+    "canonicalUnit": "Đ",
+    "methodSensitive": true
+  },
+  {
+    "key": "mole_fraction",
+    "label": "Mole fraction",
+    "definition": "Amount of a component divided by the total amount of all components (mol%, at%).",
+    "aliases": [
+      "molar fraction",
+      "amount fraction",
+      "atomic percent"
+    ],
+    "role": "amount",
+    "quantityKind": "mole_fraction",
+    "canonicalUnit": "mol/mol",
+    "methodSensitive": false
+  },
+  {
+    "key": "net_charge",
+    "label": "Net charge",
+    "definition": "Net charge number of a molecule or ion at a stated pH, in elementary charges.",
+    "aliases": [
+      "net charge number"
+    ],
+    "role": "characteristic",
+    "quantityKind": "dimensionless",
+    "canonicalUnit": "e",
+    "methodSensitive": true,
+    "requiredFacets": [
+      "ph"
+    ]
+  },
+  {
+    "key": "number_average_degree_of_polymerization",
+    "label": "Number-average degree of polymerization",
+    "definition": "Monomeric units per macromolecule averaged over the number of molecules (Xn); Mn divided by the molar mass of the repeat unit.",
+    "aliases": [
+      "DP",
+      "DPn",
+      "Xn",
+      "degree of polymerization",
+      "degree of polymerisation"
+    ],
+    "role": "characteristic",
+    "quantityKind": "pure_number",
+    "canonicalUnit": "1",
+    "methodSensitive": true
+  },
+  {
+    "key": "number_average_molar_mass",
+    "label": "Number-average molar mass",
+    "parent": "molar_mass",
+    "definition": "Molar mass of a polydisperse substance averaged over the number of molecules (Mn).",
+    "aliases": [
+      "Mn",
+      "number-average molecular weight"
+    ],
+    "role": "characteristic",
+    "quantityKind": "molar_mass",
+    "canonicalUnit": "g/mol",
+    "methodSensitive": true
+  },
+  {
+    "key": "number_concentration",
+    "label": "Number concentration",
+    "definition": "Number of specified entities (particles, cells) divided by the volume of the mixture.",
+    "aliases": [
+      "particle concentration",
+      "particle number concentration"
+    ],
+    "role": "amount",
+    "quantityKind": "number_concentration",
+    "canonicalUnit": "1/mL",
+    "methodSensitive": false
+  },
+  {
+    "key": "number_of_layers",
+    "label": "Number of layers",
+    "definition": "Number of stacked atomic or molecular layers in a sheet, film or flake of a two-dimensional material.",
+    "aliases": [
+      "layer number",
+      "layer count"
+    ],
+    "role": "characteristic",
+    "quantityKind": "count",
+    "canonicalUnit": "counts",
+    "methodSensitive": true
+  },
+  {
+    "key": "particle_diameter",
+    "label": "Particle diameter (imaging)",
+    "definition": "Diameter of individual particles measured on images (e.g. equivalent circle or Feret diameter); number-based.",
+    "aliases": [
+      "physical size",
+      "TEM diameter",
+      "SEM diameter",
+      "dry diameter"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": true
+  },
+  {
+    "key": "particle_diameter_sd",
+    "label": "Particle diameter standard deviation (imaging)",
+    "definition": "Standard deviation of the imaged particle diameter distribution; a population spread, not an uncertainty.",
+    "aliases": [
+      "size distribution width",
+      "particle size SD"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": true
+  },
+  {
+    "key": "particle_length",
+    "label": "Particle length (imaging)",
+    "definition": "Longest dimension of individual rods, wires, tubes or fibres measured on images; number-based.",
+    "aliases": [
+      "rod length",
+      "wire length",
+      "fibre length"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": true
+  },
+  {
+    "key": "ph",
+    "label": "pH",
+    "definition": "pH of a solution or dispersion in which a step or measurement takes place.",
+    "role": "condition",
+    "quantityKind": "dimensionless",
+    "canonicalUnit": "pH",
+    "methodSensitive": false
+  },
+  {
+    "key": "pore_diameter",
+    "label": "Pore diameter",
+    "definition": "Width of the pores of a solid (diameter for cylindrical pores), from a pore size distribution or from images.",
+    "aliases": [
+      "pore width",
+      "pore size"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": true
+  },
+  {
+    "key": "pressure",
+    "label": "Pressure",
+    "definition": "Pressure at which a step, storage or measurement takes place.",
+    "role": "condition",
+    "quantityKind": "pressure",
+    "canonicalUnit": "bar",
+    "methodSensitive": false
+  },
+  {
+    "key": "reaction_yield",
+    "label": "Yield",
+    "definition": "Amount of product obtained relative to the theoretical maximum from the limiting reagent.",
+    "aliases": [
+      "yield",
+      "product yield",
+      "chemical yield"
+    ],
+    "role": "characteristic",
+    "quantityKind": "relative_fraction",
+    "canonicalUnit": "fraction",
+    "displayUnit": "%",
+    "methodSensitive": true
+  },
+  {
+    "key": "relative_centrifugal_force",
+    "label": "Relative centrifugal force",
+    "definition": "Centrifugal acceleration as a multiple of standard gravity (× g); not interconvertible with rpm without the rotor radius.",
+    "aliases": [
+      "RCF",
+      "g-force",
+      "centrifugal acceleration"
+    ],
+    "role": "condition",
+    "quantityKind": "relative_centrifugal_force",
+    "canonicalUnit": "xg",
+    "methodSensitive": false
+  },
+  {
+    "key": "rotational_speed",
+    "label": "Rotational speed",
+    "definition": "Revolutions per unit time of a stirrer, rotor or spinning sample; a centrifuge speed in rpm does not give RCF without the rotor radius.",
+    "aliases": [
+      "rotation speed",
+      "stirring speed",
+      "spin speed"
+    ],
+    "role": "condition",
+    "quantityKind": "angular_velocity",
+    "canonicalUnit": "rpm",
+    "methodSensitive": false
+  },
+  {
+    "key": "shell_thickness",
+    "label": "Shell thickness",
+    "definition": "Thickness of the shell around the core of a core–shell particle, measured on images or by scattering.",
+    "aliases": [
+      "shell width"
+    ],
+    "role": "characteristic",
+    "quantityKind": "length",
+    "canonicalUnit": "nm",
+    "methodSensitive": true
+  },
+  {
+    "key": "specific_surface_area",
+    "label": "Specific surface area",
+    "definition": "Surface area of a solid per unit mass, including accessible internal pore walls.",
+    "aliases": [
+      "SSA",
+      "BET surface area",
+      "surface area"
+    ],
+    "role": "characteristic",
+    "quantityKind": "specific_surface_area",
+    "canonicalUnit": "m^2/g",
+    "methodSensitive": true
+  },
+  {
+    "key": "temperature",
+    "label": "Temperature",
+    "definition": "Thermodynamic temperature at which a step, storage or measurement takes place.",
+    "aliases": [
+      "temp"
+    ],
+    "role": "condition",
+    "quantityKind": "temperature",
+    "canonicalUnit": "K",
+    "displayUnit": "°C",
+    "methodSensitive": false
+  },
+  {
+    "key": "total_pore_volume",
+    "label": "Total pore volume",
+    "definition": "Volume of all accessible pores of a solid per unit mass.",
+    "aliases": [
+      "pore volume",
+      "Vp",
+      "Vtot"
+    ],
+    "role": "characteristic",
+    "quantityKind": "specific_pore_volume",
+    "canonicalUnit": "cm^3/g",
+    "methodSensitive": true
+  },
+  {
+    "key": "volume",
+    "label": "Volume",
+    "definition": "Volume of a substance, solution or object.",
+    "aliases": [
+      "vol"
+    ],
+    "role": "amount",
+    "quantityKind": "volume",
+    "canonicalUnit": "mL",
+    "methodSensitive": false
+  },
+  {
+    "key": "volume_fraction",
+    "label": "Volume fraction",
+    "definition": "Volume of a component divided by the sum of the component volumes before mixing.",
+    "aliases": [
+      "vol fraction",
+      "volume percent"
+    ],
+    "role": "amount",
+    "quantityKind": "volume_fraction",
+    "canonicalUnit": "v/v",
+    "methodSensitive": false
+  },
+  {
+    "key": "zeta_potential",
+    "label": "Zeta potential",
+    "definition": "Electric potential at the slipping plane of a particle relative to the bulk liquid, derived from electrokinetic mobility.",
+    "aliases": [
+      "ζ-potential",
+      "zeta",
+      "electrokinetic potential"
+    ],
+    "role": "characteristic",
+    "quantityKind": "electric_potential",
+    "canonicalUnit": "mV",
+    "methodSensitive": true,
+    "requiredFacets": [
+      "medium"
+    ]
+  }
+]

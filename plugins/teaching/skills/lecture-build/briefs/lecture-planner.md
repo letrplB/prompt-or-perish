@@ -14,7 +14,7 @@ Root: `{{COURSE_ROOT}}`. All paths are relative to it.
 3. `_rebuild/02a_case.md` (if the course has a running case): your lecture unlocks specific lines. **Never name the resolution before {{CASE_RESOLUTION_LECTURE}}.**
 4. The didactic review (`_analysis/03_didactic-review.md`) and the corrections list: known weaknesses and errors in the old slides. **Never carry an error forward.**
 5. The assessment material for your topics: {{SEMINAR_SHEETS}}, {{EXAM_CATALOGUE_OR_ITEMS}}.
-6. The old slide mirrors named in your prompt (`_analysis/02_topics/topic-NN-*.md`): verbatim transcriptions with visual descriptions. Open a render (`_analysis/00_ingest/pages/page-NNN.png`) only when the mirror leaves you unsure.
+6. The old slides named in your prompt: the transcript (`_analysis/course/01_slides/batch-*.md`, verbatim with visual descriptions) and the presentation notes (`_analysis/02_topics/topic-NN-*.md`: ⚠️ errors, build and split suggestions). Open a render (`_analysis/course/00_ingest/pages/page-NNN.full.png`) only when they leave you unsure.
 7. The model file `deck/sdk/{{MODEL_FILE}}`: compute numbers with it (`node -e` with `require`). A number that needs a function it lacks: mark it ⚠️ and list the function under open questions.
 8. The reference plan `_rebuild/02_lectures/{{REFERENCE_PLAN}}`: the level of detail expected.
 

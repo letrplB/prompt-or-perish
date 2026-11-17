@@ -14,13 +14,13 @@ Each phase names its input, its output, the prompt that starts it, what the lect
 
 ## 1 · Analyse the old lecture
 
-Run `/lecture-analysis` (the sibling skill; `--phase all`, `--language` of the slides) on the whole semester as one arc, not lecture by lecture:
+Run `/lecture-analysis` (the sibling skill; `--phase all`, `--language` of the slides) on the whole semester as one arc, not lecture by lecture. Its phase 0 runs `/lecture-ingest` first, which writes the verified slide transcript the rest of the course work cites:
 
 > Analyse `master.pdf` as ONE semester. Map every seminar task to the slides that prepare it.
 
-For several decks, first build one master PDF in date order in the course root, with a page map beside it (`page-map.json`: page range → lecture date → lecturer). lecture-analysis writes its sidecar next to the PDF, so the course's `_analysis/` is where every brief expects it. **A deck found later is appended, not inserted**: inserting shifts every page reference already written into mirrors, review, question banks and plans. The page map records the teaching position.
+For several decks, first build one master PDF in date order in the course root, with a page map beside it (`page-map.json`: page range → lecture date → lecturer). Ingest it as one chapter named `course`, so the transcript lands in `_analysis/course/` and the analysis next to it in `_analysis/`, where every brief expects them. **A deck found later is appended, not inserted**: inserting shifts every page reference already written into the transcript, review, question banks and plans. The page map records the teaching position.
 
-Outputs used later: page renders and text (`_analysis/00_ingest/`), one mirror per topic with every slide's text, visuals, annotations, ⚠️ errors and one-sentence message (`_analysis/02_topics/`), the didactic review (`_analysis/03_didactic-review.md`), question banks.
+Outputs used later: page renders (`_analysis/course/00_ingest/pages/page-NNN.full.png`), the verified transcript with every slide's printed text, handwriting, visuals and one-sentence message (`_analysis/course/01_slides/`), per-topic presentation notes with ⚠️ errors, build and split suggestions (`_analysis/02_topics/`), the didactic review (`_analysis/03_didactic-review.md`), question banks.
 
 **The lecturer reads the review.** It is the one document of this phase meant for them: scope problems (a lecture that overflowed into the next), errors (a missing factor, wrong dates, a law misapplied, invented quotes), missed chances (static curves where a dynamic would teach).
 
@@ -28,7 +28,7 @@ From scratch: skip, or analyse the closest existing material (a colleague's deck
 
 ## 2 · Storyboard the course
 
-> Read the didactic review, the topic mirrors and the seminar task index. Write `_rebuild/01_storyline.md`: audience and constraints, the spine of the course (one idea that carries all lectures), the recurring devices (references/patterns.md), a quantitative thread, one row per lecture day (guiding question, device and thread entries), reorder proposals from the review, and the per-lecture rhythm. Planning doc in English, slides in <language>.
+> Read the didactic review, the presentation notes, the transcript and the seminar task index. Write `_rebuild/01_storyline.md`: audience and constraints, the spine of the course (one idea that carries all lectures), the recurring devices (references/patterns.md), a quantitative thread, one row per lecture day (guiding question, device and thread entries), reorder proposals from the review, and the per-lecture rhythm. Planning doc in English, slides in <language>.
 
 Template and example: references/templates.md § Storyline.
 

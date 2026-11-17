@@ -1,0 +1,499 @@
+{
+  "label": "Illustrative record (invented values): calcination vs. solvent extraction of MSNs",
+  "data_origin": "literature",
+  "produced_by": "agent_extracted",
+  "verification": "unverified",
+  "paper": {
+    "summary": "Two MSN batches from one parent material, one calcined and one solvent-extracted.",
+    "research_focus": "How does the template-removal route (calcination vs. solvent extraction) change the pore diameter and specific surface area of mesoporous silica nanoparticles?",
+    "keywords": [
+      "mesoporous silica",
+      "template removal",
+      "calcination",
+      "solvent extraction"
+    ],
+    "claims": [
+      {
+        "statement": "Solvent extraction keeps a larger pore diameter and surface area than calcination.",
+        "kind": "comparative",
+        "quantitative": true,
+        "quote": "(illustrative; no source text)",
+        "location": "Table 1",
+        "about": [
+          "MSN-calc",
+          "MSN-extr"
+        ],
+        "values": [
+          "samples[].sorption.pore_diameter",
+          "samples[].sorption.specific_surface_area"
+        ]
+      }
+    ],
+    "known_gaps": {
+      "needed": true,
+      "items": [
+        {
+          "text": "Micropore volumes are discussed but not tabulated (Fig. S4 only).",
+          "field_path": "samples[].sorption.micropore_volume"
+        }
+      ],
+      "reference_hint": "Supporting Information, Fig. S4"
+    },
+    "extraction_notes": "ILLUSTRATIVE RECORD: every value in this record is invented to show the record shape. It is not data and is not taken from any paper."
+  },
+  "compares_routes": true,
+  "samples": [
+    {
+      "label": "MSN-calc",
+      "template_removal_step": "calcination",
+      "stages": [
+        {
+          "stage_label": "synthesis",
+          "stage_role": "base",
+          "inputs": [
+            {
+              "kind": "chemical",
+              "name": "TEOS",
+              "role": "precursor",
+              "mass": {
+                "measurand": "mass",
+                "value": 2.0,
+                "unit": "g",
+                "value_shape": "point",
+                "source": {
+                  "at": "literature",
+                  "page": 2
+                },
+                "status": "reported",
+                "location": "Experimental, p. 2"
+              }
+            },
+            {
+              "kind": "chemical",
+              "name": "CTAB",
+              "role": "template",
+              "mass": {
+                "measurand": "mass",
+                "value": 0.5,
+                "unit": "g",
+                "value_shape": "point",
+                "source": {
+                  "at": "literature",
+                  "page": 2
+                },
+                "status": "reported",
+                "location": "Experimental, p. 2"
+              }
+            }
+          ],
+          "conditions": {
+            "duration": {
+              "measurand": "duration",
+              "value": 2,
+              "unit": "h",
+              "value_shape": "point",
+              "status": "reported",
+              "location": "Experimental, p. 2"
+            },
+            "temperature": {
+              "measurand": "temperature",
+              "value": 80,
+              "unit": "°C",
+              "value_shape": "point",
+              "value_nature": "setpoint",
+              "status": "reported",
+              "location": "Experimental, p. 2"
+            }
+          }
+        },
+        {
+          "stage_label": "template removal",
+          "stage_role": "other",
+          "conditions": {
+            "duration": {
+              "measurand": "duration",
+              "value": 6,
+              "unit": "h",
+              "value_shape": "point",
+              "status": "reported",
+              "location": "Experimental, p. 2"
+            },
+            "atmosphere": "air",
+            "temperature": {
+              "measurand": "temperature",
+              "value": 550,
+              "unit": "°C",
+              "value_shape": "point",
+              "value_nature": "setpoint",
+              "status": "reported",
+              "location": "Experimental, p. 2"
+            }
+          }
+        }
+      ],
+      "sorption": {
+        "specific_surface_area": {
+          "measurand": "specific_surface_area",
+          "method": "bet",
+          "value": 980,
+          "unit": "m²/g",
+          "value_shape": "point",
+          "raw": "980",
+          "source": {
+            "at": "literature",
+            "page": 4,
+            "table": "Table 1"
+          },
+          "status": "reported",
+          "location": "Table 1"
+        },
+        "pore_diameter": {
+          "measurand": "pore_diameter",
+          "method": "bjh_desorption",
+          "value": 2.8,
+          "unit": "nm",
+          "value_shape": "point",
+          "statistic": "mode",
+          "source": {
+            "at": "literature",
+            "page": 4,
+            "table": "Table 1"
+          },
+          "status": "reported",
+          "location": "Table 1"
+        },
+        "pore_diameter_range": {
+          "measurand": "pore_diameter",
+          "method": "bjh_desorption",
+          "value_min": 2.2,
+          "value_max": 3.6,
+          "unit": "nm",
+          "value_shape": "range",
+          "raw": "2.2–3.6",
+          "source": {
+            "at": "literature",
+            "page": 4,
+            "table": "Table 1"
+          },
+          "status": "reported",
+          "location": "Table 1"
+        },
+        "total_pore_volume": {
+          "measurand": "total_pore_volume",
+          "method": "gas_physisorption",
+          "value": 0.92,
+          "unit": "cm3/g",
+          "value_shape": "point",
+          "source": {
+            "at": "literature",
+            "page": 4,
+            "table": "Table 1"
+          },
+          "status": "reported",
+          "location": "Table 1"
+        },
+        "micropore_volume": {
+          "measurand": "micropore_volume",
+          "status": "not_reported",
+          "location": "Table 1"
+        },
+        "conditions": {
+          "adsorptive": {
+            "measurand": "adsorptive",
+            "category": "n2",
+            "value_shape": "qualitative",
+            "quote": "N2 physisorption isotherms were recorded at 77 K.",
+            "status": "reported",
+            "location": "Experimental, p. 3"
+          }
+        },
+        "bet_c_constant": 110
+      },
+      "colloid": {
+        "hydrodynamic_diameter_z_average": {
+          "measurand": "hydrodynamic_diameter_z_average",
+          "method": "dls_cumulants",
+          "value": 150,
+          "unit": "nm",
+          "value_shape": "point",
+          "statistic": "mean",
+          "uncertainty": 6,
+          "uncertainty_mode": "absolute",
+          "uncertainty_type": "std",
+          "n": 3,
+          "replicate_level": "technical_run",
+          "source": {
+            "at": "literature",
+            "page": 5,
+            "table": "Table 2"
+          },
+          "status": "reported",
+          "location": "Table 2"
+        },
+        "dls_polydispersity_index": {
+          "measurand": "dls_polydispersity_index",
+          "value": 0.12,
+          "unit": "PDI",
+          "value_shape": "point",
+          "status": "reported",
+          "location": "Table 2"
+        },
+        "zeta_potential": {
+          "measurand": "zeta_potential",
+          "method": "els_smoluchowski",
+          "value": -27.5,
+          "unit": "mV",
+          "value_shape": "point",
+          "status": "reported",
+          "location": "Table 2"
+        },
+        "conditions": {
+          "medium": {
+            "measurand": "medium",
+            "category": "water",
+            "value_shape": "qualitative",
+            "status": "reported",
+            "location": "Table 2, footnote"
+          },
+          "ph": {
+            "measurand": "ph",
+            "value": 7,
+            "unit": "pH",
+            "value_shape": "point",
+            "status": "reported",
+            "location": "Table 2, footnote"
+          }
+        }
+      }
+    },
+    {
+      "label": "MSN-extr",
+      "template_removal_step": "solvent_extraction",
+      "stages": [
+        {
+          "stage_label": "synthesis",
+          "stage_role": "base",
+          "inputs": [
+            {
+              "kind": "chemical",
+              "name": "TEOS",
+              "role": "precursor",
+              "mass": {
+                "measurand": "mass",
+                "value": 2.0,
+                "unit": "g",
+                "value_shape": "point",
+                "source": {
+                  "at": "literature",
+                  "page": 2
+                },
+                "status": "reported",
+                "location": "Experimental, p. 2"
+              }
+            },
+            {
+              "kind": "chemical",
+              "name": "CTAB",
+              "role": "template",
+              "mass": {
+                "measurand": "mass",
+                "value": 0.5,
+                "unit": "g",
+                "value_shape": "point",
+                "source": {
+                  "at": "literature",
+                  "page": 2
+                },
+                "status": "reported",
+                "location": "Experimental, p. 2"
+              }
+            }
+          ],
+          "conditions": {
+            "duration": {
+              "measurand": "duration",
+              "value": 2,
+              "unit": "h",
+              "value_shape": "point",
+              "status": "reported",
+              "location": "Experimental, p. 2"
+            },
+            "temperature": {
+              "measurand": "temperature",
+              "value": 80,
+              "unit": "°C",
+              "value_shape": "point",
+              "value_nature": "setpoint",
+              "status": "reported",
+              "location": "Experimental, p. 2"
+            }
+          }
+        },
+        {
+          "stage_label": "template removal",
+          "stage_role": "other",
+          "inputs": [
+            {
+              "kind": "solution",
+              "name": "HCl in ethanol",
+              "role": "solvent"
+            }
+          ],
+          "conditions": {
+            "duration": {
+              "measurand": "duration",
+              "value": 12,
+              "unit": "h",
+              "value_shape": "point",
+              "status": "reported",
+              "location": "Experimental, p. 2"
+            },
+            "temperature": {
+              "measurand": "temperature",
+              "value": 78,
+              "unit": "°C",
+              "value_shape": "point",
+              "value_nature": "setpoint",
+              "status": "reported",
+              "location": "Experimental, p. 2"
+            }
+          }
+        }
+      ],
+      "sorption": {
+        "specific_surface_area": {
+          "measurand": "specific_surface_area",
+          "method": "bet",
+          "value": 1110,
+          "unit": "m²/g",
+          "value_shape": "point",
+          "raw": "1110",
+          "source": {
+            "at": "literature",
+            "page": 4,
+            "table": "Table 1"
+          },
+          "status": "reported",
+          "location": "Table 1"
+        },
+        "pore_diameter": {
+          "measurand": "pore_diameter",
+          "method": "bjh_desorption",
+          "value": 3.1,
+          "unit": "nm",
+          "value_shape": "point",
+          "statistic": "mode",
+          "source": {
+            "at": "literature",
+            "page": 4,
+            "table": "Table 1"
+          },
+          "status": "reported",
+          "location": "Table 1"
+        },
+        "pore_diameter_range": {
+          "measurand": "pore_diameter",
+          "method": "bjh_desorption",
+          "value_min": 2.4,
+          "value_max": 3.9,
+          "unit": "nm",
+          "value_shape": "range",
+          "raw": "2.4–3.9",
+          "source": {
+            "at": "literature",
+            "page": 4,
+            "table": "Table 1"
+          },
+          "status": "reported",
+          "location": "Table 1"
+        },
+        "total_pore_volume": {
+          "measurand": "total_pore_volume",
+          "method": "gas_physisorption",
+          "value": 1.05,
+          "unit": "cm3/g",
+          "value_shape": "point",
+          "source": {
+            "at": "literature",
+            "page": 4,
+            "table": "Table 1"
+          },
+          "status": "reported",
+          "location": "Table 1"
+        },
+        "micropore_volume": {
+          "measurand": "micropore_volume",
+          "status": "not_reported",
+          "location": "Table 1"
+        },
+        "conditions": {
+          "adsorptive": {
+            "measurand": "adsorptive",
+            "category": "n2",
+            "value_shape": "qualitative",
+            "quote": "N2 physisorption isotherms were recorded at 77 K.",
+            "status": "reported",
+            "location": "Experimental, p. 3"
+          }
+        },
+        "bet_c_constant": 110
+      },
+      "colloid": {
+        "hydrodynamic_diameter_z_average": {
+          "measurand": "hydrodynamic_diameter_z_average",
+          "method": "dls_cumulants",
+          "value": 150,
+          "unit": "nm",
+          "value_shape": "point",
+          "statistic": "mean",
+          "uncertainty": 6,
+          "uncertainty_mode": "absolute",
+          "uncertainty_type": "std",
+          "n": 3,
+          "replicate_level": "technical_run",
+          "source": {
+            "at": "literature",
+            "page": 5,
+            "table": "Table 2"
+          },
+          "status": "reported",
+          "location": "Table 2"
+        },
+        "dls_polydispersity_index": {
+          "measurand": "dls_polydispersity_index",
+          "value": 0.12,
+          "unit": "PDI",
+          "value_shape": "point",
+          "status": "reported",
+          "location": "Table 2"
+        },
+        "zeta_potential": {
+          "measurand": "zeta_potential",
+          "method": "els_smoluchowski",
+          "value": -27.5,
+          "unit": "mV",
+          "value_shape": "point",
+          "status": "reported",
+          "location": "Table 2"
+        },
+        "conditions": {
+          "medium": {
+            "measurand": "medium",
+            "category": "water",
+            "value_shape": "qualitative",
+            "status": "reported",
+            "location": "Table 2, footnote"
+          },
+          "ph": {
+            "measurand": "ph",
+            "value": 7,
+            "unit": "pH",
+            "value_shape": "point",
+            "status": "reported",
+            "location": "Table 2, footnote"
+          }
+        }
+      }
+    }
+  ]
+}

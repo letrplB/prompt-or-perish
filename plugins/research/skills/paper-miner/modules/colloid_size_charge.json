@@ -1,0 +1,66 @@
+{
+  "format": "mining-module/1",
+  "moduleId": "colloid_size_charge",
+  "version": 1,
+  "label": "Colloid size and charge",
+  "description": "Hydrodynamic size (z-average), DLS polydispersity index and zeta potential; conditions: the medium and the pH.",
+  "body": [
+    {
+      "node": "group",
+      "id": "mol-colloid-size-charge",
+      "key": "colloid_size_charge",
+      "label": "Colloid size and charge",
+      "description": "Hydrodynamic size, polydispersity and zeta potential of colloids, with the medium and pH they were measured in.",
+      "children": [
+        {
+          "node": "measurement",
+          "id": "mol-colloid-z-average",
+          "key": "hydrodynamic_diameter_z_average",
+          "label": "Z-average hydrodynamic diameter",
+          "description": "The cumulants z-average of dynamic light scattering. An intensity- or number-weighted peak is a different measurand.",
+          "measurand": "hydrodynamic_diameter_z_average"
+        },
+        {
+          "node": "measurement",
+          "id": "mol-colloid-pdi",
+          "key": "dls_polydispersity_index",
+          "label": "Polydispersity index (DLS)",
+          "description": "The cumulants PDI. A spread, not an uncertainty of the size.",
+          "measurand": "dls_polydispersity_index"
+        },
+        {
+          "node": "measurement",
+          "id": "mol-colloid-zeta-potential",
+          "key": "zeta_potential",
+          "label": "Zeta potential",
+          "description": "Name the model in method where the paper says it (els_smoluchowski, els_huckel).",
+          "measurand": "zeta_potential"
+        },
+        {
+          "node": "group",
+          "id": "mol-colloid-conditions",
+          "key": "conditions",
+          "label": "Conditions",
+          "children": [
+            {
+              "node": "measurement",
+              "id": "mol-colloid-medium",
+              "key": "medium",
+              "label": "Medium",
+              "description": "The dispersion medium (category). Size and zeta potential cannot be read without it.",
+              "measurand": "medium"
+            },
+            {
+              "node": "measurement",
+              "id": "mol-colloid-ph",
+              "key": "ph",
+              "label": "pH",
+              "description": "The pH of the dispersion, where stated.",
+              "measurand": "ph"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

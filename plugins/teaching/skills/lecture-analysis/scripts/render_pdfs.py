@@ -8,7 +8,7 @@ CSS templates bundled with this skill.
 
 Usage:
     render_pdfs.py <sidecar-dir>
-    render_pdfs.py <sidecar-dir> --include-topics      # also render mirror docs
+    render_pdfs.py <sidecar-dir> --include-topics      # also render the presentation notes
     render_pdfs.py <sidecar-dir> --review-only
     render_pdfs.py <sidecar-dir> --questions-only
     render_pdfs.py <sidecar-dir> --prefix "CHEM301"    # override file-name prefix
@@ -177,7 +177,7 @@ def main() -> int:
     ap.add_argument("--questions-only", action="store_true",
                     help="Only render question banks (skip review)")
     ap.add_argument("--include-topics", action="store_true",
-                    help="Also render per-topic mirror docs (rare; usually agent-context only)")
+                    help="Also render the per-topic presentation notes (02_topics)")
     ap.add_argument("--chrome", help="Path to Chrome / Chromium / Edge / Brave")
     args = ap.parse_args()
 
@@ -243,12 +243,12 @@ def main() -> int:
                     pandoc, chrome,
                 )
 
-    # 3. Topic mirror docs (optional)
+    # 3. Topic presentation notes (optional)
     if args.include_topics:
         tdir = sidecar / "02_topics"
         if tdir.is_dir():
             tfiles = sorted(tdir.glob("topic-*.md"))
-            print(f"Topic mirrors: {len(tfiles)} doc(s)")
+            print(f"Topic presentation notes: {len(tfiles)} doc(s)")
             for tmd in tfiles:
                 parsed = parse_topic_filename(tmd.stem)
                 if not parsed:
@@ -258,7 +258,7 @@ def main() -> int:
                 pretty_title = slug_to_label(slug, topics)
                 pdf_name = f"{prefix}-Topic-{topic_id:02d}-{label_token}.pdf"
                 print(f"  → {pdf_name}")
-                # Topic mirror docs use the questions stylesheet (similar
+                # Topic notes use the questions stylesheet (similar
                 # structure: per-slide H2/H3 sections); could swap to a
                 # dedicated style later.
                 render(

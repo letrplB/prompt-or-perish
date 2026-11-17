@@ -15,7 +15,7 @@ Root: `{{COURSE_ROOT}}`. All paths are relative to it.
 4. `_rebuild/02a_case.md` (if the course has a running case): show exactly your lecture's unlock plus earlier ones; never the resolution before {{CASE_RESOLUTION_LECTURE}}.
 5. The engine and theme: the html-presentations skill's `references/authoring.md` and `references/didactics.md`; `deck/sdk/lecture.css` (every component class is there); `deck/sdk/plot.js`; the model file `deck/sdk/{{MODEL_FILE}}`.
 6. **Reference lecture, the quality bar:** `deck/lectures/{{REFERENCE_LECTURE}}.html`, its scenes and its build log. Copy its idioms: {{REFERENCE_IDIOMS}}.
-7. Old material when your plan says adapt / rebuild / replace p. NNN: the mirror `_analysis/02_topics/topic-NN-*.md` (with ⚠️ errors) and the render `_analysis/00_ingest/pages/page-NNN.png`. **Never carry an error from the old deck forward**; list what you corrected.
+7. Old material when your plan says adapt / rebuild / replace p. NNN: the transcript `_analysis/course/01_slides/batch-*.md`, the presentation notes `_analysis/02_topics/topic-NN-*.md` (with ⚠️ errors) and the render `_analysis/course/00_ingest/pages/page-NNN.full.png`. **Never carry an error from the old deck forward**; list what you corrected.
 
 ## 2 · What you may write
 

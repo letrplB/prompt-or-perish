@@ -1,0 +1,85 @@
+{
+  "format": "mining-module/1",
+  "moduleId": "gas_physisorption",
+  "version": 1,
+  "label": "Gas physisorption",
+  "description": "Specific surface area, pore diameter (peak, plus a separate range), total pore volume and micropore volume from a gas physisorption isotherm; condition: the adsorptive; kept field: the BET C constant.",
+  "body": [
+    {
+      "node": "group",
+      "id": "mol-gas-physisorption",
+      "key": "gas_physisorption",
+      "label": "Gas physisorption",
+      "description": "Surface area, pore size and pore volume from a gas physisorption isotherm, with the adsorptive the isotherm was measured with.",
+      "children": [
+        {
+          "node": "measurement",
+          "id": "mol-gasphys-specific-surface-area",
+          "key": "specific_surface_area",
+          "label": "Specific surface area",
+          "description": "Name the evaluation in method (bet, langmuir, t_plot, …), not just gas_physisorption.",
+          "measurand": "specific_surface_area"
+        },
+        {
+          "node": "measurement",
+          "id": "mol-gasphys-pore-diameter",
+          "key": "pore_diameter",
+          "label": "Pore diameter (peak)",
+          "description": "The peak of the pore size distribution (statistic mode), or a single stated pore size. One evaluation per value: the method names the kernel (bjh_desorption, nldft_equilibrium_kernel, …).",
+          "measurand": "pore_diameter"
+        },
+        {
+          "node": "measurement",
+          "id": "mol-gasphys-pore-diameter-range",
+          "key": "pore_diameter_range",
+          "label": "Pore diameter (range)",
+          "description": "The span of the distribution as the paper states it (value_shape range), kept apart from the peak: a range is never turned into a midpoint.",
+          "measurand": "pore_diameter"
+        },
+        {
+          "node": "measurement",
+          "id": "mol-gasphys-total-pore-volume",
+          "key": "total_pore_volume",
+          "label": "Total pore volume",
+          "description": "State the relative pressure it was read at in the location or quote; it is not a second pore volume.",
+          "measurand": "total_pore_volume"
+        },
+        {
+          "node": "measurement",
+          "id": "mol-gasphys-micropore-volume",
+          "key": "micropore_volume",
+          "label": "Micropore volume",
+          "description": "Name the evaluation in method (t_plot, dubinin_radushkevich, nldft, …).",
+          "measurand": "micropore_volume"
+        },
+        {
+          "node": "group",
+          "id": "mol-gasphys-conditions",
+          "key": "conditions",
+          "label": "Conditions",
+          "children": [
+            {
+              "node": "measurement",
+              "id": "mol-gasphys-adsorptive",
+              "key": "adsorptive",
+              "label": "Adsorptive",
+              "description": "The gas of the isotherm (category n2, ar, co2, kr, …). Every gas physisorption method requires it.",
+              "measurand": "adsorptive"
+            }
+          ]
+        },
+        {
+          "node": "field",
+          "id": "mol-gasphys-bet-c-constant",
+          "key": "bet_c_constant",
+          "field": {
+            "key": "bet_c_constant",
+            "label": "BET C constant",
+            "type": "number",
+            "description": "The C constant of the BET fit, as reported."
+          }
+        }
+      ]
+    }
+  ]
+}

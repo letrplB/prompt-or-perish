@@ -1,0 +1,792 @@
+[
+  {
+    "key": "atomic_absorption_spectroscopy",
+    "label": "Atomic absorption spectroscopy",
+    "parent": "elemental_analysis",
+    "definition": "Element contents from absorption of element-specific light by free atoms.",
+    "aliases": [
+      "AAS"
+    ]
+  },
+  {
+    "key": "atomic_force_microscopy",
+    "label": "Atomic force microscopy",
+    "parent": "microscopy",
+    "definition": "Topography and surface forces from a sharp tip scanned over the surface.",
+    "aliases": [
+      "AFM",
+      "scanning force microscopy"
+    ]
+  },
+  {
+    "key": "bet",
+    "label": "BET method",
+    "parent": "gas_physisorption",
+    "definition": "Surface area from the monolayer capacity fitted with the Brunauer–Emmett–Teller equation in its linear range.",
+    "aliases": [
+      "Brunauer–Emmett–Teller",
+      "BET analysis"
+    ]
+  },
+  {
+    "key": "bjh",
+    "label": "BJH method",
+    "parent": "gas_physisorption",
+    "definition": "Mesopore size distribution from the Kelvin equation with a film-thickness correction (Barrett–Joyner–Halenda).",
+    "aliases": [
+      "Barrett–Joyner–Halenda",
+      "BJH analysis"
+    ]
+  },
+  {
+    "key": "bjh_adsorption",
+    "label": "BJH, adsorption branch",
+    "parent": "bjh",
+    "definition": "BJH evaluation applied to the adsorption branch of the isotherm."
+  },
+  {
+    "key": "bjh_desorption",
+    "label": "BJH, desorption branch",
+    "parent": "bjh",
+    "definition": "BJH evaluation applied to the desorption branch of the isotherm."
+  },
+  {
+    "key": "calculation",
+    "label": "Calculation",
+    "definition": "Value computed by the source from other data, a formula or a model instead of measured; inputs keep their own methods.",
+    "aliases": [
+      "calculated"
+    ]
+  },
+  {
+    "key": "calculation_from_formula",
+    "label": "Calculated from formula or sequence",
+    "parent": "calculation",
+    "definition": "Computed from a chemical formula, structure or sequence with tabulated constants (molar mass, sequence-based pI).",
+    "aliases": [
+      "calculated from formula",
+      "calculated from sequence"
+    ]
+  },
+  {
+    "key": "capillary_melting_point",
+    "label": "Capillary melting point",
+    "parent": "thermal_analysis",
+    "definition": "Melting observed visually in a sample packed in a heated capillary tube.",
+    "aliases": [
+      "capillary method",
+      "melting point apparatus"
+    ]
+  },
+  {
+    "key": "chromatography",
+    "label": "Chromatography",
+    "definition": "Analysis of mixture components separated by partition between a stationary and a mobile phase."
+  },
+  {
+    "key": "classical_analysis",
+    "label": "Classical chemical analysis",
+    "definition": "Quantitative analysis by weighing or titration, without instrumental detection.",
+    "aliases": [
+      "wet-chemical analysis"
+    ]
+  },
+  {
+    "key": "combustion_elemental_analysis",
+    "label": "Combustion analysis (CHNS)",
+    "parent": "elemental_analysis",
+    "definition": "C, H, N, S (and O) contents from the gases produced by complete combustion.",
+    "aliases": [
+      "CHN analysis",
+      "CHNS analysis",
+      "microanalysis"
+    ]
+  },
+  {
+    "key": "confocal_microscopy",
+    "label": "Confocal microscopy",
+    "parent": "fluorescence_microscopy",
+    "definition": "Fluorescence microscopy that rejects out-of-focus light with a pinhole to record optical sections.",
+    "aliases": [
+      "CLSM",
+      "confocal laser scanning microscopy",
+      "LSCM"
+    ]
+  },
+  {
+    "key": "cyclic_voltammetry",
+    "label": "Cyclic voltammetry",
+    "parent": "electrochemistry",
+    "definition": "Current measured while the electrode potential is swept linearly back and forth.",
+    "aliases": [
+      "CV"
+    ]
+  },
+  {
+    "key": "differential_scanning_calorimetry",
+    "label": "Differential scanning calorimetry",
+    "parent": "thermal_analysis",
+    "definition": "Heat flow into a sample relative to a reference during a controlled temperature programme.",
+    "aliases": [
+      "DSC"
+    ]
+  },
+  {
+    "key": "diffraction",
+    "label": "Diffraction",
+    "definition": "Techniques that infer structure from coherent scattering by periodic order."
+  },
+  {
+    "key": "dls_contin",
+    "label": "CONTIN (DLS)",
+    "parent": "dynamic_light_scattering",
+    "definition": "Regularised inversion of the correlation function into a size distribution (CONTIN algorithm).",
+    "aliases": [
+      "CONTIN"
+    ]
+  },
+  {
+    "key": "dls_cumulants",
+    "label": "Cumulants analysis (DLS)",
+    "parent": "dynamic_light_scattering",
+    "definition": "Fit of a cumulant expansion to the correlation function, giving the z-average and polydispersity index.",
+    "aliases": [
+      "cumulants analysis",
+      "cumulant method"
+    ]
+  },
+  {
+    "key": "dubinin_radushkevich",
+    "label": "Dubinin–Radushkevich method",
+    "parent": "gas_physisorption",
+    "definition": "Micropore volume from the Dubinin–Radushkevich equation for micropore filling.",
+    "aliases": [
+      "DR method"
+    ]
+  },
+  {
+    "key": "dynamic_light_scattering",
+    "label": "Dynamic light scattering",
+    "parent": "scattering",
+    "definition": "Size from the time correlation of scattered-light intensity fluctuations caused by Brownian motion.",
+    "aliases": [
+      "DLS",
+      "photon correlation spectroscopy",
+      "PCS",
+      "quasi-elastic light scattering"
+    ]
+  },
+  {
+    "key": "electrochemical_impedance_spectroscopy",
+    "label": "Electrochemical impedance spectroscopy",
+    "parent": "electrochemistry",
+    "definition": "Complex impedance measured over a range of AC frequencies.",
+    "aliases": [
+      "EIS",
+      "impedance spectroscopy"
+    ]
+  },
+  {
+    "key": "electrochemistry",
+    "label": "Electrochemical methods",
+    "definition": "Techniques that measure potentials, currents or charge at electrodes in contact with the sample."
+  },
+  {
+    "key": "electron_tomography",
+    "label": "Electron tomography",
+    "parent": "transmission_electron_microscopy",
+    "definition": "3D reconstruction from a tilt series of TEM or STEM projections.",
+    "aliases": [
+      "TEM tomography",
+      "STEM tomography"
+    ]
+  },
+  {
+    "key": "electrophoresis",
+    "label": "Electrophoresis",
+    "definition": "Techniques that separate or characterise species by migration in an electric field."
+  },
+  {
+    "key": "electrophoretic_light_scattering",
+    "label": "Electrophoretic light scattering",
+    "parent": "scattering",
+    "definition": "Electrophoretic mobility from the Doppler shift or phase change of light scattered by particles in an applied field.",
+    "aliases": [
+      "ELS",
+      "laser Doppler electrophoresis",
+      "LDE",
+      "phase analysis light scattering",
+      "PALS"
+    ]
+  },
+  {
+    "key": "elemental_analysis",
+    "label": "Elemental analysis",
+    "definition": "Techniques that determine which elements a sample contains and in what amounts."
+  },
+  {
+    "key": "els_huckel",
+    "label": "Hückel model (ELS)",
+    "parent": "electrophoretic_light_scattering",
+    "definition": "Mobility converted to zeta potential with the Hückel limit (thick double layer, κa ≪ 1); 1.5× the Smoluchowski value.",
+    "aliases": [
+      "Hückel approximation",
+      "Huckel approximation",
+      "Hückel equation"
+    ]
+  },
+  {
+    "key": "els_smoluchowski",
+    "label": "Smoluchowski model (ELS)",
+    "parent": "electrophoretic_light_scattering",
+    "definition": "Mobility converted to zeta potential with the Smoluchowski limit (thin double layer, κa ≫ 1).",
+    "aliases": [
+      "Smoluchowski approximation",
+      "Smoluchowski equation"
+    ]
+  },
+  {
+    "key": "energy_dispersive_x_ray_spectroscopy",
+    "label": "Energy-dispersive X-ray spectroscopy",
+    "parent": "spectroscopy",
+    "definition": "Elemental composition from characteristic X-rays excited by an electron beam, usually in an SEM or TEM.",
+    "aliases": [
+      "EDX",
+      "EDS",
+      "EDXS"
+    ]
+  },
+  {
+    "key": "esi_mass_spectrometry",
+    "label": "ESI mass spectrometry",
+    "parent": "mass_spectrometry",
+    "definition": "Ions formed from solution by electrospray ionisation.",
+    "aliases": [
+      "ESI-MS",
+      "electrospray mass spectrometry"
+    ]
+  },
+  {
+    "key": "fib_sem_tomography",
+    "label": "FIB-SEM tomography",
+    "parent": "scanning_electron_microscopy",
+    "definition": "3D reconstruction from alternating focused-ion-beam milling and SEM imaging of the exposed face.",
+    "aliases": [
+      "FIB-SEM",
+      "slice and view"
+    ]
+  },
+  {
+    "key": "fluorescence_microscopy",
+    "label": "Fluorescence microscopy",
+    "parent": "light_microscopy",
+    "definition": "Light microscopy that images fluorescence emitted by the sample under excitation.",
+    "aliases": [
+      "epifluorescence microscopy",
+      "widefield fluorescence microscopy"
+    ]
+  },
+  {
+    "key": "fluorescence_spectroscopy",
+    "label": "Fluorescence spectroscopy",
+    "parent": "spectroscopy",
+    "definition": "Spectra and intensities of light emitted after electronic excitation.",
+    "aliases": [
+      "fluorimetry",
+      "fluorometry",
+      "photoluminescence spectroscopy"
+    ]
+  },
+  {
+    "key": "gas_chromatography",
+    "label": "Gas chromatography",
+    "parent": "chromatography",
+    "definition": "Chromatography with a gaseous mobile phase, for volatile components.",
+    "aliases": [
+      "GC"
+    ]
+  },
+  {
+    "key": "gas_physisorption",
+    "label": "Gas physisorption",
+    "parent": "sorption",
+    "methodRequiredFacets": [
+      "adsorptive"
+    ],
+    "definition": "Surface area and pore structure from adsorption–desorption isotherms of a gas; the gas and temperature are conditions.",
+    "aliases": [
+      "gas adsorption",
+      "physisorption",
+      "gas sorption",
+      "nitrogen physisorption",
+      "N2 sorption",
+      "argon physisorption"
+    ]
+  },
+  {
+    "key": "gel_electrophoresis",
+    "label": "Gel electrophoresis",
+    "parent": "electrophoresis",
+    "definition": "Separation of macromolecules by migration through a gel matrix.",
+    "aliases": [
+      "PAGE",
+      "polyacrylamide gel electrophoresis",
+      "agarose gel electrophoresis"
+    ]
+  },
+  {
+    "key": "geometric_calculation",
+    "label": "Geometric calculation",
+    "parent": "calculation",
+    "definition": "Computed from measured dimensions under a stated shape model, e.g. surface area of spheres from diameter and density.",
+    "aliases": [
+      "geometric estimate"
+    ]
+  },
+  {
+    "key": "gravimetry",
+    "label": "Gravimetry",
+    "parent": "classical_analysis",
+    "definition": "Quantity determined by weighing a sample or a separated product of defined composition.",
+    "aliases": [
+      "gravimetric analysis",
+      "weighing"
+    ]
+  },
+  {
+    "key": "gurvich_rule",
+    "label": "Gurvich rule (single point)",
+    "parent": "gas_physisorption",
+    "definition": "Total pore volume from the amount adsorbed near saturation, read as liquid adsorptive.",
+    "aliases": [
+      "single-point pore volume",
+      "Gurvich"
+    ]
+  },
+  {
+    "key": "high_performance_liquid_chromatography",
+    "label": "HPLC",
+    "parent": "chromatography",
+    "definition": "Liquid chromatography on packed columns at high pressure, with on-line detection.",
+    "aliases": [
+      "HPLC",
+      "UHPLC",
+      "high-pressure liquid chromatography"
+    ]
+  },
+  {
+    "key": "icp_mass_spectrometry",
+    "label": "ICP-MS",
+    "parent": "elemental_analysis",
+    "definition": "Element and isotope contents from ions formed in an inductively coupled plasma.",
+    "aliases": [
+      "ICP-MS"
+    ]
+  },
+  {
+    "key": "icp_optical_emission_spectroscopy",
+    "label": "ICP-OES",
+    "parent": "elemental_analysis",
+    "definition": "Element contents from optical emission of atoms and ions excited in an inductively coupled plasma.",
+    "aliases": [
+      "ICP-OES",
+      "ICP-AES"
+    ]
+  },
+  {
+    "key": "infrared_spectroscopy",
+    "label": "Infrared spectroscopy",
+    "parent": "spectroscopy",
+    "definition": "Absorption of infrared radiation by molecular vibrations.",
+    "aliases": [
+      "IR",
+      "FTIR",
+      "FT-IR",
+      "ATR-FTIR"
+    ]
+  },
+  {
+    "key": "isoelectric_focusing",
+    "label": "Isoelectric focusing",
+    "parent": "electrophoresis",
+    "definition": "Migration of amphoteric species in a pH gradient to the pH where they carry no net charge.",
+    "aliases": [
+      "IEF",
+      "capillary isoelectric focusing"
+    ]
+  },
+  {
+    "key": "karl_fischer_titration",
+    "label": "Karl Fischer titration",
+    "parent": "titration",
+    "definition": "Water content by titration based on the Karl Fischer reaction (volumetric or coulometric).",
+    "aliases": [
+      "KF titration",
+      "Karl Fischer"
+    ]
+  },
+  {
+    "key": "langmuir",
+    "label": "Langmuir method",
+    "parent": "gas_physisorption",
+    "definition": "Surface area from the monolayer capacity of a Langmuir isotherm fit.",
+    "aliases": [
+      "Langmuir analysis"
+    ]
+  },
+  {
+    "key": "laser_diffraction",
+    "label": "Laser diffraction",
+    "parent": "scattering",
+    "definition": "Volume-based particle size distribution from the angular pattern of light scattered by a particle ensemble.",
+    "aliases": [
+      "laser diffraction particle sizing",
+      "LALLS"
+    ]
+  },
+  {
+    "key": "light_microscopy",
+    "label": "Light microscopy",
+    "parent": "microscopy",
+    "definition": "Imaging with visible or near-visible light through optical lenses.",
+    "aliases": [
+      "optical microscopy",
+      "bright-field microscopy"
+    ]
+  },
+  {
+    "key": "maldi_tof_mass_spectrometry",
+    "label": "MALDI-TOF mass spectrometry",
+    "parent": "mass_spectrometry",
+    "definition": "Ions formed by matrix-assisted laser desorption/ionisation and analysed by time of flight.",
+    "aliases": [
+      "MALDI-TOF",
+      "MALDI-TOF MS",
+      "MALDI-MS"
+    ]
+  },
+  {
+    "key": "mass_spectrometry",
+    "label": "Mass spectrometry",
+    "definition": "Techniques that separate gas-phase ions by their mass-to-charge ratio.",
+    "aliases": [
+      "MS"
+    ]
+  },
+  {
+    "key": "mercury_intrusion_porosimetry",
+    "label": "Mercury intrusion porosimetry",
+    "parent": "sorption",
+    "definition": "Pore size distribution from the pressure needed to force mercury into pores (Washburn equation).",
+    "aliases": [
+      "MIP",
+      "mercury porosimetry"
+    ]
+  },
+  {
+    "key": "microscopy",
+    "label": "Microscopy",
+    "definition": "Techniques that form spatially resolved images of a sample."
+  },
+  {
+    "key": "nanoparticle_tracking_analysis",
+    "label": "Nanoparticle tracking analysis",
+    "parent": "scattering",
+    "definition": "Size and number concentration from the tracked Brownian motion of individual particles imaged by scattered light.",
+    "aliases": [
+      "NTA",
+      "particle tracking analysis",
+      "PTA"
+    ]
+  },
+  {
+    "key": "nldft",
+    "label": "NLDFT",
+    "parent": "gas_physisorption",
+    "definition": "Pore size distribution from fitting the isotherm with a non-local density functional theory kernel.",
+    "aliases": [
+      "non-local density functional theory",
+      "NLDFT analysis"
+    ]
+  },
+  {
+    "key": "nldft_adsorption_kernel",
+    "label": "NLDFT, adsorption-branch kernel",
+    "parent": "nldft",
+    "definition": "NLDFT with the metastable adsorption-branch kernel, applied to the adsorption branch.",
+    "aliases": [
+      "NLDFT adsorption model"
+    ]
+  },
+  {
+    "key": "nldft_equilibrium_kernel",
+    "label": "NLDFT, equilibrium kernel",
+    "parent": "nldft",
+    "definition": "NLDFT with the equilibrium phase-transition kernel, applied to the desorption branch.",
+    "aliases": [
+      "NLDFT equilibrium model"
+    ]
+  },
+  {
+    "key": "nmr_spectroscopy",
+    "label": "NMR spectroscopy",
+    "parent": "spectroscopy",
+    "definition": "Resonant absorption of radio waves by nuclear spins in a magnetic field.",
+    "aliases": [
+      "NMR",
+      "nuclear magnetic resonance spectroscopy"
+    ]
+  },
+  {
+    "key": "potentiometry",
+    "label": "Potentiometry",
+    "parent": "electrochemistry",
+    "definition": "Electrode potential at zero current, e.g. pH with a glass electrode or ion activity with an ion-selective electrode.",
+    "aliases": [
+      "potentiometric measurement",
+      "glass-electrode pH measurement"
+    ]
+  },
+  {
+    "key": "raman_spectroscopy",
+    "label": "Raman spectroscopy",
+    "parent": "spectroscopy",
+    "definition": "Inelastic scattering of monochromatic light by molecular or lattice vibrations.",
+    "aliases": [
+      "Raman"
+    ]
+  },
+  {
+    "key": "rietveld_refinement",
+    "label": "Rietveld refinement",
+    "parent": "x_ray_diffraction",
+    "definition": "Whole-pattern least-squares refinement of a structural model against the diffraction pattern.",
+    "aliases": [
+      "Rietveld",
+      "Rietveld analysis"
+    ]
+  },
+  {
+    "key": "scanning_electron_microscopy",
+    "label": "Scanning electron microscopy",
+    "parent": "microscopy",
+    "definition": "Imaging by scanning a focused electron beam over a surface and detecting the emitted electrons.",
+    "aliases": [
+      "SEM",
+      "FE-SEM",
+      "FESEM"
+    ]
+  },
+  {
+    "key": "scanning_transmission_electron_microscopy",
+    "label": "Scanning transmission electron microscopy",
+    "parent": "transmission_electron_microscopy",
+    "definition": "TEM mode that scans a focused probe and collects transmitted or scattered electrons point by point.",
+    "aliases": [
+      "STEM",
+      "HAADF-STEM"
+    ]
+  },
+  {
+    "key": "scattering",
+    "label": "Scattering",
+    "definition": "Techniques that infer sample properties from radiation scattered by the sample (light, X-rays, neutrons)."
+  },
+  {
+    "key": "scherrer",
+    "label": "Scherrer equation",
+    "parent": "x_ray_diffraction",
+    "definition": "Crystallite size from peak broadening with the Scherrer equation, neglecting strain.",
+    "aliases": [
+      "Scherrer analysis",
+      "Debye–Scherrer"
+    ]
+  },
+  {
+    "key": "sds_page",
+    "label": "SDS-PAGE",
+    "parent": "gel_electrophoresis",
+    "definition": "Gel electrophoresis of SDS-denatured proteins, giving an apparent molar mass against standards."
+  },
+  {
+    "key": "sec_conventional_calibration",
+    "label": "SEC, conventional calibration",
+    "parent": "size_exclusion_chromatography",
+    "definition": "Molar mass from elution volume via narrow standards of another polymer, giving relative values.",
+    "aliases": [
+      "relative calibration",
+      "polystyrene-equivalent molar mass"
+    ]
+  },
+  {
+    "key": "sec_light_scattering_detection",
+    "label": "SEC with light-scattering detection",
+    "parent": "size_exclusion_chromatography",
+    "definition": "Absolute molar mass from an on-line static light-scattering detector after SEC.",
+    "aliases": [
+      "SEC-MALS",
+      "GPC-MALS",
+      "SEC-LS"
+    ]
+  },
+  {
+    "key": "sec_universal_calibration",
+    "label": "SEC, universal calibration",
+    "parent": "size_exclusion_chromatography",
+    "definition": "Molar mass via universal calibration with the intrinsic viscosity of the sample.",
+    "aliases": [
+      "universal calibration"
+    ]
+  },
+  {
+    "key": "single_crystal_x_ray_diffraction",
+    "label": "Single-crystal X-ray diffraction",
+    "parent": "diffraction",
+    "definition": "Full crystal structure from X-ray diffraction by a single crystal.",
+    "aliases": [
+      "SCXRD",
+      "single-crystal XRD",
+      "X-ray crystallography"
+    ]
+  },
+  {
+    "key": "size_exclusion_chromatography",
+    "label": "Size-exclusion chromatography",
+    "parent": "chromatography",
+    "definition": "Separation by hydrodynamic volume through a porous packing; used for molar-mass distributions.",
+    "aliases": [
+      "SEC",
+      "GPC",
+      "gel permeation chromatography"
+    ]
+  },
+  {
+    "key": "small_angle_x_ray_scattering",
+    "label": "Small-angle X-ray scattering",
+    "parent": "scattering",
+    "definition": "Size, shape and mesoscale order from X-ray intensity scattered at small angles.",
+    "aliases": [
+      "SAXS"
+    ]
+  },
+  {
+    "key": "sorption",
+    "label": "Sorption and porosimetry",
+    "definition": "Techniques that characterise surface area and pores from gas uptake or liquid intrusion."
+  },
+  {
+    "key": "spectroscopy",
+    "label": "Spectroscopy",
+    "definition": "Techniques that measure how a sample absorbs, emits or inelastically scatters radiation versus energy."
+  },
+  {
+    "key": "static_light_scattering",
+    "label": "Static light scattering",
+    "parent": "scattering",
+    "definition": "Molar mass and size from the angle and concentration dependence of time-averaged scattered intensity.",
+    "aliases": [
+      "SLS",
+      "MALS",
+      "multi-angle light scattering",
+      "MALLS"
+    ]
+  },
+  {
+    "key": "t_plot",
+    "label": "t-plot method",
+    "parent": "gas_physisorption",
+    "definition": "Micropore volume and external surface area from adsorbed amount versus statistical film thickness.",
+    "aliases": [
+      "de Boer t-plot",
+      "t-method"
+    ]
+  },
+  {
+    "key": "thermal_analysis",
+    "label": "Thermal analysis",
+    "definition": "Techniques that measure a sample property while its temperature is changed or held under control."
+  },
+  {
+    "key": "thermogravimetric_analysis",
+    "label": "Thermogravimetric analysis",
+    "parent": "thermal_analysis",
+    "definition": "Sample mass recorded against temperature or time under a controlled atmosphere.",
+    "aliases": [
+      "TGA",
+      "thermogravimetry"
+    ]
+  },
+  {
+    "key": "titration",
+    "label": "Titration",
+    "parent": "classical_analysis",
+    "definition": "Amount determined from the quantity of a titrant of known concentration needed to reach an end point.",
+    "aliases": [
+      "titrimetry",
+      "volumetric analysis"
+    ]
+  },
+  {
+    "key": "transmission_electron_microscopy",
+    "label": "Transmission electron microscopy",
+    "parent": "microscopy",
+    "definition": "Imaging with electrons transmitted through a thin sample.",
+    "aliases": [
+      "TEM",
+      "HRTEM",
+      "high-resolution TEM"
+    ]
+  },
+  {
+    "key": "uv_vis_spectroscopy",
+    "label": "UV-Vis absorption spectroscopy",
+    "parent": "spectroscopy",
+    "definition": "Absorption of ultraviolet and visible light, used for concentration (Beer–Lambert) and electronic structure.",
+    "aliases": [
+      "UV-Vis",
+      "UV/Vis",
+      "UV-Vis spectrophotometry"
+    ]
+  },
+  {
+    "key": "williamson_hall",
+    "label": "Williamson–Hall analysis",
+    "parent": "x_ray_diffraction",
+    "definition": "Crystallite size and microstrain separated by plotting peak breadth against diffraction angle.",
+    "aliases": [
+      "W-H plot"
+    ]
+  },
+  {
+    "key": "x_ray_diffraction",
+    "label": "X-ray powder diffraction",
+    "parent": "diffraction",
+    "definition": "Crystalline phases and structure from Bragg diffraction of X-rays by a powder or polycrystalline sample.",
+    "aliases": [
+      "XRD",
+      "PXRD",
+      "powder XRD"
+    ]
+  },
+  {
+    "key": "x_ray_fluorescence",
+    "label": "X-ray fluorescence",
+    "parent": "elemental_analysis",
+    "definition": "Element contents from characteristic X-rays emitted after X-ray excitation.",
+    "aliases": [
+      "XRF",
+      "EDXRF",
+      "WDXRF"
+    ]
+  },
+  {
+    "key": "x_ray_photoelectron_spectroscopy",
+    "label": "X-ray photoelectron spectroscopy",
+    "parent": "spectroscopy",
+    "definition": "Surface composition and chemical state from the energies of photoelectrons emitted under X-ray irradiation.",
+    "aliases": [
+      "XPS",
+      "ESCA"
+    ]
+  }
+]
