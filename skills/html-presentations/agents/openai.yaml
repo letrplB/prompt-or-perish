@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML presentations"
+  short_description: "Portable animated HTML decks with bring-your-own themes"
+  default_prompt: "Use $html-presentations to create a presentation with the shared engine."

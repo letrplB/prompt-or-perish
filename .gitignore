@@ -2,3 +2,4 @@
 NAMES.md
 _drafts/
 .DS_Store
+__pycache__/

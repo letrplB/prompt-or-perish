@@ -1,0 +1,24 @@
+/* Minimal stage for preserved custom decks; theme component styles are optional. */
+:root { --s: 1; }
+html, body { height: 100%; margin: 0; }
+body { overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--s)); }
+#stage > .slide { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; opacity: 0; visibility: hidden; transition: opacity .35s; }
+#stage > .slide.active { opacity: 1; visibility: visible; }
+[data-step] { opacity: 0; visibility: hidden; }
+[data-step].on { opacity: 1; visibility: visible; }
+#overview { position: fixed; inset: 0; z-index: 90; display: none; overflow: auto; padding: 40px; background: var(--deck-ui-bg, #171a18); color: var(--deck-ui-fg, #fff); font: 17px/1.5 var(--sans, sans-serif); }
+#overview.show { display: block; }
+#overview .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+#overview h3 { font-size: 18px; }
+#overview a { color: inherit; text-decoration: none; display: block; padding: 14px; border: 1px solid var(--deck-ui-line, #555); border-radius: 8px; cursor: pointer; }
+#overview a.now, #overview a:hover { border-color: var(--deck-ui-accent, #d29c3e); }
+#overview .home { display: inline; border: 0; padding: 0; margin-right: 20px; }
+#overview .n { margin-right: 12px; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; }
+  #stage { position: static; transform: none; }
+  #stage > .slide { position: relative; opacity: 1; visibility: visible; break-after: page; }
+  #overview { display: none !important; }
+}

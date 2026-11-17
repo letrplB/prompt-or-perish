@@ -1,0 +1,223 @@
+/* lecture.css — neutral theme: a calm light teaching design, derived from a lecturer's existing handouts.
+ * White, calm, centred; colour carries meaning and never decorates:
+ *   ink = text and arrows · green = question · red = result / ψ / falsified · amber = wave / classical · grey = particle · blue = measured data
+ */
+@import url("fonts/fonts.css");
+/* Greek letters in running text come from STIX: in Source Sans ν looks like v, which is fatal in a physics lecture */
+@font-face { font-family: "Greek STIX"; font-style: normal; font-weight: 400 700; src: url(fonts/stix-two-text-normal-greek.woff2) format("woff2"); unicode-range: U+0370-03FF, U+1F00-1FFF; }
+@font-face { font-family: "Greek STIX"; font-style: italic; font-weight: 400 700; src: url(fonts/stix-two-text-italic-greek.woff2) format("woff2"); unicode-range: U+0370-03FF, U+1F00-1FFF; }
+
+:root {
+  --ink: #14325a;      --ink-2: #2b4262;   --mut: #66768a;    --mut-2: #97a3b1;
+  --line: #d9e0e8;     --line-2: #c3ccd7;  --hell: #f3f6f9;   --paper: #ffffff;
+  --frage: #4f8a10;    --frage-bg: #eef5e3;
+  --ergebnis: #c3272f; --ergebnis-bg: #fbeceb;
+  --welle: #e9a300;    --welle-text: #a86f00; --welle-bg: #fdf3da;
+  --teilchen: #7c858f; --teilchen-bg: #eceef0;
+  --blau: #1f63b5;     --blau-bg: #e7eff9;
+  --sans: "Greek STIX", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --s: 1;
+}
+
+html, body { height: 100%; margin: 0; background: #e8ecf0; color: var(--ink); font-family: var(--sans); overflow: hidden;
+  font-feature-settings: "tnum" 0; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--s)); background: var(--paper); box-shadow: 0 2px 30px rgba(20, 50, 90, .12); }
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; background: var(--paper); }
+.slide.active { opacity: 1; visibility: visible; transition: opacity .4s ease; }
+.frame { position: absolute; inset: 50px 100px 80px; }
+
+/* chrome: slide number bottom right, course line bottom left, small and quiet */
+.chrome { position: absolute; left: 100px; right: 100px; bottom: 26px; display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--mono); font-size: 16px; letter-spacing: .04em; color: var(--mut-2); pointer-events: none; }
+.chrome .n { font-size: 18px; font-weight: 600; color: var(--mut); font-variant-numeric: tabular-nums; }
+.chrome .opt { color: var(--welle-text); }
+
+/* type */
+.kicker { width: fit-content; font-family: var(--mono); font-size: 19px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--frage); margin: 0 0 8px; }
+h2.title { margin: 0; text-align: left; font-size: 54px; line-height: 1.08; font-weight: 650; color: var(--ink); letter-spacing: -.015em; max-width: 1560px; text-wrap: balance; }
+.leit { font-size: 30px; color: var(--frage); margin-top: 10px; font-weight: 500; }
+.tag { display: inline-block; font-family: var(--mono); font-size: 17px; font-weight: 500; letter-spacing: .05em; padding: 4px 12px; border-radius: 6px; border: 1.5px solid currentColor; color: var(--mut); }
+.tag.fehler { color: var(--ergebnis); } .tag.bio { color: var(--frage); } .tag.tafel-t { color: var(--ink); }
+.body { font-size: 32px; line-height: 1.45; color: var(--ink-2); }
+.body.gross { font-size: 34px; }
+.body b, .pts b { color: var(--ink); font-weight: 700; }
+.small { font-size: 22px; line-height: 1.4; color: var(--mut); }
+.lbl sub, .lbl sup, .lbl i, .kicker sub, .kicker sup, .kicker i, .pruef > .k sub { text-transform: none; }
+.lbl { font-family: var(--mono); font-size: 17px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--mut); margin-bottom: 8px; }
+/* image credit: in the band between the frame (ends 80px above the slide edge) and the footer, never under it */
+.quelle { position: absolute; left: 0; bottom: -24px; font-size: 18px; line-height: 1.2; color: var(--mut-2); }
+.frage { color: var(--frage); font-weight: 600; }
+.ergebnis { color: var(--ergebnis); font-weight: 700; }
+.welle-t { color: var(--welle-text); font-weight: 600; }
+.teilchen-t { color: var(--teilchen); font-weight: 600; }
+.blau-t { color: var(--blau); font-weight: 600; }
+.center { text-align: center; }
+.row { display: flex; gap: 48px; }
+.col { flex: 1; min-width: 0; }
+.abs { position: absolute; }
+.pts { margin: 0; padding: 0; list-style: none; font-size: 32px; line-height: 1.42; color: var(--ink-2); }
+.pts > li { position: relative; padding-left: 34px; margin-bottom: 18px; }
+.pts > li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+
+/* formulas: variables italic in STIX, like the textbook */
+.m { font-family: var(--math); font-style: normal; white-space: nowrap; }
+.m i { font-style: italic; }
+.formel { font-family: var(--math); font-size: 50px; text-align: center; color: var(--ink); line-height: 1.3; }
+.formel i { font-style: italic; }
+.formel.box { display: inline-block; padding: 14px 34px; border: 3px solid var(--ergebnis); border-radius: 12px; }
+
+/* cards and panels */
+.card { background: var(--hell); border: 1px solid var(--line); border-radius: 12px; padding: 24px 30px; }
+.card.frage-c { background: var(--frage-bg); border-color: #cfe3b5; }
+.card.erg-c { background: var(--ergebnis-bg); border-color: #efc4c2; }
+.card h4 { margin: 0 0 10px; font-size: 28px; font-weight: 700; color: var(--ink); }
+
+/* Teilchen / Welle / Elektron boxes (particle / wave / electron) */
+.tw { display: inline-flex; align-items: center; justify-content: center; padding: 12px 34px; border-radius: 10px; font-size: 32px; font-weight: 700; }
+.tw.teilchen { background: var(--teilchen-bg); color: #4d555e; border: 2px solid var(--teilchen); }
+.tw.welle { background: var(--welle-bg); color: var(--welle-text); border: 2px solid var(--welle); }
+.tw.elektron { background: var(--frage); color: #fff; }
+.pfeil { color: var(--ink); font-size: 44px; line-height: 1; }
+
+/* ✎ Herleitung: derivation built line by line; the lecturer writes it on the board, the handout keeps the result */
+.tafel { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 17px; letter-spacing: .04em; color: var(--ink); }
+.tafel::before { content: "✎"; display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--ink); border-radius: 50%; font-size: 22px; }
+.herleitung { display: grid; grid-template-columns: 300px 1fr; column-gap: 32px; row-gap: 22px; align-items: baseline; }
+.herleitung > .z { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+.herleitung .was { font-family: var(--mono); font-size: 18px; letter-spacing: .05em; text-transform: uppercase; color: var(--mut); text-align: right; }
+.herleitung .wie { font-family: var(--math); font-size: 44px; color: var(--ink); }
+.herleitung .wie i { font-style: italic; }
+.herleitung .wie.erg { color: var(--ergebnis); }
+.herleitung .wie.erg span.rahmen { border: 3px solid var(--ergebnis); border-radius: 10px; padding: 2px 16px; }
+
+/* Prüfstand: model · prediction · experiment · verdict */
+.pruef { display: grid; grid-template-columns: 250px 1fr; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--paper); }
+.pruef > .k { background: var(--ink); color: #fff; font-family: var(--mono); font-size: 17px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,.18); display: flex; align-items: center; }
+.pruef > .v { font-size: 30px; line-height: 1.38; color: var(--ink-2); padding: 20px 28px; border-bottom: 1px solid var(--line); display: block; align-self: stretch; }   /* block, not flex: inline formulas stay in one line box */
+.pruef > .k:nth-last-child(2), .pruef > .v:last-child { border-bottom: 0; }
+.pruef > .v:has(.stempel) { line-height: 2.3; padding-block: 14px; }
+.stempel { display: inline-block; line-height: 1.2; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 20px; border: 4px solid currentColor; border-radius: 8px; transform: rotate(-4deg); }
+.stempel.falsch { color: var(--ergebnis); }
+.stempel.ok { color: var(--blau); }
+.stempel.teil { color: var(--welle-text); }
+.stempel[data-step] { transition: opacity .3s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.stempel[data-step]:not(.on) { transform: rotate(-4deg) scale(1.6); }
+
+/* quiz, votes */
+.quiz { display: grid; grid-template-columns: 1fr; gap: 40px; }
+.quiz .q { display: grid; grid-template-columns: 56px 1fr; gap: 6px 20px; align-items: baseline; }
+.quiz .q .nr { font-family: var(--mono); font-size: 30px; font-weight: 600; color: var(--frage); text-align: right; }
+.quiz .q .f { font-size: 36px; line-height: 1.3; color: var(--ink); }
+.quiz .q .a { grid-column: 2; font-size: 31px; color: var(--ergebnis); }
+.vote { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; }
+.vote > div { display: grid; grid-template-columns: 58px 1fr; gap: 18px; align-items: center; font-size: 31px; color: var(--ink-2); padding: 18px 22px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); transition: border-color .3s, background .3s, opacity .3s; }
+.vote > div > .b { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 26px; }
+.vote > div.richtig { border-color: var(--ergebnis); background: var(--ergebnis-bg); }
+.vote > div.richtig > .b { background: var(--ergebnis); }
+.vote > div.falsch { opacity: .55; }
+.vote .grund { display: none; font-size: 24px; color: var(--mut); margin-top: 4px; }
+.vote > div.falsch .grund, .vote > div.richtig .grund { display: block; }
+
+/* data tables */
+.tab { border-collapse: collapse; font-size: 30px; color: var(--ink-2); width: 100%; }
+.tab th { text-align: left; font-family: var(--mono); font-size: 18px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--mut); padding: 12px 22px; border-bottom: 2px solid var(--ink); }
+.tab td { padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.tab td.r, .tab th.r { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* dividers: green section titles on white */
+.divider .frame { display: flex; flex-direction: column; justify-content: center; }
+.divider .teil { font-family: var(--mono); font-size: 24px; font-weight: 500; color: var(--mut); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; }
+.divider h2 { margin: 0; font-size: 112px; line-height: 1; font-weight: 700; letter-spacing: -.025em; color: var(--frage); }
+.divider .frage-gross { margin-top: 36px; padding-top: 28px; border-top: 3px solid var(--line); font-size: 38px; color: var(--ink-2); max-width: 1300px; }
+.titelfolie .frame { display: flex; flex-direction: column; justify-content: center; }
+.titelfolie .kicker { font-size: 22px; margin-bottom: 20px; }
+.titelfolie h1, .titelfolie .unter, .titelfolie .kicker { width: fit-content; }
+.titelfolie h1 { margin: 0; font-size: 124px; line-height: .98; font-weight: 700; letter-spacing: -.03em; color: var(--ink); }
+.titelfolie .unter { margin-top: 26px; font-size: 42px; color: var(--frage); font-weight: 500; }
+.titelfolie .meta { max-width: 820px; margin-top: 46px; font-family: var(--mono); font-size: 20px; letter-spacing: .05em; color: var(--mut); }
+
+/* summary */
+.takeaways { position: absolute; left: 0; right: 0; top: 140px; bottom: 96px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 18px 24px; }
+.takeaways > div { display: grid; grid-template-columns: 48px 1fr; column-gap: 18px; align-items: center; background: var(--hell); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px 26px 20px; }
+.takeaways > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.takeaways .n { font-family: var(--mono); font-size: 30px; font-weight: 600; line-height: 1; color: var(--frage); text-align: right; }
+.takeaways .t { font-size: 31px; color: var(--ink-2); line-height: 1.38; }
+.takeaways .t b { color: var(--ink); }
+.next { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 22px; align-items: baseline; padding-top: 16px; border-top: 2px solid var(--line); font-size: 28px; color: var(--ink-2); }
+.next .k { flex: none; font-family: var(--mono); font-size: 18px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--frage); }
+
+/* steps */
+[data-step] { transition: opacity .45s var(--ease), transform .45s var(--ease); }
+[data-step]:not(.on) { opacity: 0; transform: translateY(10px); pointer-events: none; }
+
+/* live controls and readouts */
+.ctl { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: 17px; letter-spacing: .03em; color: var(--mut); margin-bottom: 14px; }
+.ctl button { font-family: var(--sans); font-size: 22px; font-weight: 600; color: var(--ink); background: var(--paper); border: 2px solid var(--line-2); border-radius: 10px; padding: 7px 18px; cursor: pointer; }
+.ctl button:hover { border-color: var(--ink); }
+.ctl button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.ctl input[type=range] { accent-color: var(--ink); width: 300px; height: 26px; }
+.ctl .val { font-size: 22px; font-weight: 600; color: var(--ink); min-width: 120px; font-variant-numeric: tabular-nums; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 16px; }
+.tile { background: var(--hell); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+.tile .lbl { margin-bottom: 4px; }
+.tile .v { font-size: 40px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.tile.erg .v { color: var(--ergebnis); }
+.readout { font-size: 26px; color: var(--ink-2); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.readout b { color: var(--ink); }
+.readout .gross { font-size: 40px; font-weight: 700; color: var(--ink); }
+
+/* charts (plot.js + scenes); SVG attributes win over these defaults */
+svg.chart, svg.fig { overflow: visible; font-family: var(--sans); }
+svg.chart text:not([fill]), svg.fig text:not([fill]) { fill: var(--ink-2); }
+svg.chart text:not([font-size]), svg.fig text:not([font-size]) { font-size: 22px; }
+svg .grid { stroke: #e4e9ef; stroke-width: 1.5; }
+svg .ax { stroke: var(--ink); stroke-width: 2; }
+svg .curve { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+svg .curve:not([stroke]) { stroke: var(--ink); }   /* a stroke attribute set by a scene wins */
+svg .curve.c-welle { stroke: var(--welle); } svg .curve.c-teilchen { stroke: var(--teilchen); } svg .curve.c-mess { stroke: var(--blau); }
+svg .curve.c-erg { stroke: var(--ergebnis); } svg .dash { stroke-dasharray: 12 9; }
+
+/* global UI */
+#bar { position: fixed; left: 0; bottom: 0; height: 4px; width: 0; background: var(--ink); z-index: 60; transition: width .3s; }
+#help { position: fixed; right: 18px; bottom: 14px; z-index: 65; font-size: 14px; color: var(--mut); opacity: 0; transition: opacity .3s; }
+body:hover #help { opacity: 1; }
+#overview { position: fixed; inset: 0; z-index: 70; background: rgba(243, 246, 249, .98); display: none; overflow: auto; padding: 40px 56px; }
+#overview.show { display: block; }
+#overview h3 { font-weight: 500; color: var(--mut); font-size: 17px; margin: 0 0 18px; }
+#overview h3 a.home { display: inline; border: 0; padding: 0; margin-right: 22px; color: var(--frage); }
+#overview .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#overview a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink-2); background: #fff; text-decoration: none; font-size: 16px; line-height: 1.4; cursor: pointer; }
+#overview a:hover, #overview a.now { border-color: var(--ink); }
+#overview a .n { color: var(--frage); font-weight: 700; margin-right: 8px; }
+#overview a.opt { opacity: .6; }
+
+/* presenter */
+#presenter { display: none; }
+body.presenter { background: #1b2433; }
+body.presenter #stage { left: 28px; top: 120px; transform: scale(var(--s)); transform-origin: top left; border-radius: 8px; overflow: hidden; }
+body.presenter #presenter { display: block; }
+#presenter .p-head { position: fixed; left: 28px; right: 28px; top: 18px; height: 84px; display: flex; gap: 32px; align-items: center; z-index: 80; color: #fff; }
+#presenter .clock { font-size: 52px; font-weight: 700; color: #b9dc7a; min-width: 170px; font-variant-numeric: tabular-nums; }
+#presenter .now { font-size: 26px; font-weight: 600; }
+#presenter .meta { font-size: 16px; color: #a9b6c7; margin-top: 6px; }
+#presenter #p-exit { margin-left: auto; font-family: var(--sans); font-size: 17px; color: #fff; background: transparent; border: 1px solid #5d6d84; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+#presenter .p-side { position: fixed; top: 120px; right: 28px; bottom: 24px; width: calc(40vw - 40px); display: flex; flex-direction: column; gap: 18px; z-index: 80; }
+#presenter .next { font-size: 17px; color: #a9b6c7; border-bottom: 1px solid #3a475b; padding-bottom: 12px; }
+#presenter .notes { flex: 1; overflow: auto; font-size: 23px; line-height: 1.5; color: #e8edf4; white-space: pre-wrap; }
+#presenter .keys { font-size: 14px; color: #8190a5; }
+body.presenter #help, body.presenter #bar { display: none; }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: #fff; }
+  #bar, #help, #overview, .ctl { display: none !important; }
+  #stage { position: static; transform: none; box-shadow: none; }
+  .slide { position: relative; opacity: 1 !important; visibility: visible !important; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
+  [data-step] { opacity: 1 !important; transform: none !important; }
+  .stempel[data-step] { transform: rotate(-4deg) !important; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; } }
+body.static *, body.static *::before, body.static *::after { transition: none !important; animation: none !important; }

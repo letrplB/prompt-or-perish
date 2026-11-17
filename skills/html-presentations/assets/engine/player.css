@@ -1,0 +1,90 @@
+/* Shared navigation and presenter UI, independent of the slide design. */
+:root {
+  --deck-ui-bg: #171a18;
+  --deck-ui-fg: #f2ede2;
+  --deck-ui-muted: #b8b7af;
+  --deck-ui-line: #414741;
+  --deck-ui-accent: #d29c3e;
+}
+html[data-deck-theme="neutral"] {
+  --deck-ui-bg: #fff;
+  --deck-ui-fg: #14325a;
+  --deck-ui-muted: #66768a;
+  --deck-ui-line: #ccd5df;
+  --deck-ui-accent: #4f8a10;
+}
+#deck-controls {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  z-index: 100; display: flex; align-items: center; gap: 3px; padding: 4px;
+  background: var(--deck-ui-bg); color: var(--deck-ui-fg); border: 1px solid var(--deck-ui-line);
+  border-radius: 999px; box-shadow: 0 3px 18px #0002;
+  font: 12px/1.2 var(--mono, monospace); transition: opacity .2s;
+}
+#deck-controls.quiet { opacity: .14; }
+#deck-controls:hover, #deck-controls:focus-within { opacity: 1; }
+#deck-controls button {
+  width: 30px; height: 28px; border: 0; border-radius: 50%;
+  background: transparent; color: inherit; font: 19px/1 var(--sans, sans-serif); cursor: pointer;
+}
+#deck-controls button:hover { background: color-mix(in srgb, var(--deck-ui-fg) 10%, transparent); }
+#deck-controls button:focus-visible, #presenter button:focus-visible {
+  outline: 2px solid var(--deck-ui-accent); outline-offset: 2px;
+}
+#deck-controls .deck-counter { min-width: 65px; text-align: center; font-variant-numeric: tabular-nums; }
+#deck-shortcuts {
+  display: none; position: fixed; z-index: 110; bottom: 65px; left: 50%;
+  transform: translateX(-50%); width: min(420px, calc(100vw - 32px)); padding: 22px;
+  background: var(--deck-ui-bg); color: var(--deck-ui-fg); border: 1px solid var(--deck-ui-line);
+  box-shadow: 0 8px 40px #0003; border-radius: 14px; font: 14px/1.5 var(--sans, sans-serif);
+}
+#deck-shortcuts.show { display: block; }
+#deck-shortcuts h3 { margin: 0 0 14px; font-size: 17px; color: inherit; }
+#deck-shortcuts dl { margin: 0; }
+#deck-shortcuts dl > div { display: flex; gap: 18px; justify-content: space-between; padding: 5px 0; }
+#deck-shortcuts dt, #deck-shortcuts dd { margin: 0; }
+#deck-shortcuts dd { color: var(--deck-ui-muted); text-align: right; }
+#deck-shortcuts kbd { font: 12px var(--mono, monospace); }
+body.presenter { background: #101510; }
+body.presenter #stage {
+  left: 28px; top: 120px; transform: scale(var(--s)); transform-origin: top left;
+  border-radius: 8px; box-shadow: 0 0 0 1px #414741; overflow: hidden;
+}
+#presenter { display: none; color: #f2ede2; }
+body.presenter #presenter { display: block; }
+#presenter .p-head { position: fixed; left: 28px; right: 28px; top: 18px; height: 84px; display: flex; gap: 32px; align-items: center; z-index: 80; color: #f2ede2; }
+#presenter .clock { font: 48px var(--mono, monospace); color: #d29c3e; min-width: 155px; }
+#presenter .now { font: 600 24px var(--sans, sans-serif); }
+#presenter .meta { font: 14px var(--mono, monospace); color: #b8b7af; margin-top: 6px; }
+#presenter button { cursor: pointer; color: #f2ede2; background: #1e2320; border: 1px solid #414741; border-radius: 7px; padding: 8px 12px; font: 13px var(--sans, sans-serif); }
+#presenter button:disabled { opacity: .35; cursor: default; }
+#presenter #p-exit { margin-left: auto; color: #f2ede2; font: 14px var(--mono, monospace); }
+#presenter .notes { overflow: auto; font: 21px/1.5 var(--sans, sans-serif); color: #e6e4dc; white-space: pre-wrap; }
+#presenter .p-below { position: fixed; left: 28px; top: var(--pn-top, 70vh); width: var(--pn-w, 58vw); bottom: 24px; overflow: auto; border-top: 1px solid #414741; padding-top: 12px; z-index: 80; }
+#presenter .bridge { font: 600 26px/1.35 var(--sans, sans-serif); color: #d29c3e; }
+#presenter .p-notes { margin-top: 14px; }
+#presenter .p-notes summary { cursor: pointer; font: 13px var(--mono, monospace); color: #b8b7af; }
+#presenter .p-notes .notes { margin-top: 8px; font-size: 18px; }
+/* next-click ghost (presenter window only): faint preview inside the current slide */
+.deck-ghost { position: absolute; pointer-events: none; opacity: .36; z-index: 5; }
+.deck-ghost[hidden] { display: none; }
+.deck-ghost .ctl { visibility: hidden; }
+body.presenter [data-step].ghost-in:not(.on) { opacity: .36 !important; visibility: visible !important; transform: none !important; outline: 2px dashed #d29c3e; outline-offset: 6px; }
+body.presenter [data-step].ghost-out.on { opacity: .5 !important; outline: 2px dashed #c4553f; outline-offset: 6px; }
+#presenter .p-side { position: fixed; top: 120px; right: 28px; bottom: 24px; width: calc(40vw - 52px); display: flex; flex-direction: column; gap: 10px; z-index: 80; }
+#presenter .p-ntitle { font: 15px var(--mono, monospace); color: #b8b7af; }
+#presenter #p-prev { width: 100%; aspect-ratio: 16/9; flex: none; border: 0; border-radius: 8px; box-shadow: 0 0 0 1px #414741; pointer-events: none; background: #0e100f; }
+#presenter .preview-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#presenter #p-preview-state { font: 12px var(--mono, monospace); color: #b8b7af; }
+#presenter .pending { font: 13px var(--mono, monospace); color: #d29c3e; }
+#presenter .keys { display: none; }
+body.presenter #deck-controls, body.presenter #deck-shortcuts,
+body.preview #deck-controls, body.preview #deck-shortcuts { display: none; }
+body.embedded #deck-controls { display: none; }
+body.preview { background: transparent; }
+body.preview #stage { border-radius: 0; }
+@media print {
+  #deck-controls, #deck-shortcuts, #presenter { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #deck-controls { transition: none; }
+}

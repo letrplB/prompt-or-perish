@@ -11,6 +11,7 @@ These skills were built and used in real research and teaching workflows, then s
 | **`paper-review`** | Multi-agent paper review — claim extraction, vision analysis of every figure, independent literature survey, datapoint-level claim/evidence alignment, deep reference verification with cache. |
 | **`abstract-review`** | Reviews a `.docx` conference abstract like a senior co-author. Adds Word-compatible comments + tracked changes attributed to a named reviewer, then appends a corrected version below the original. |
 | **`presentation-review`** | 4-pass deck refinement (diagnose → manifest → execute → integrate). Grounded in Doumont's three laws with additions from Duarte and Reynolds. Focuses on content and structure, not visual style. |
+| **`html-presentations`** | A small engine for animated HTML slide decks: click builds, state-driven scenes, a presenter view with a faint preview of the next click, offline student exports (incl. SCORM) and screenshot QA of every slide and step. Ships a neutral theme; bring your own themes and add-ons as folders. |
 | **`lecture-analysis`** | End-to-end lecture-PDF analysis through 5 stackable phases: overview → ingestion (text + page renders) → parallel topical detail extraction with vision → didactic review → per-topic question banks. Optional Phase 6 renders artifacts to PDFs. |
 | **`session-host`** | Deep background research on every talk in a conference session. Finds the group leader, recent publications, and drafts 10 questions on a SAFE → HIGH-RISK spectrum the host can use if the audience goes quiet. |
 | **`exam-solutions`** | Generates correction templates / solution keys for `.docx` exams. Parses questions and points, dispatches parallel subagents (one per question), and produces per-question markdown with model answers and grading rubrics. Auto-detects exam language. |
@@ -52,6 +53,7 @@ Each `SKILL.md` documents its arguments, phases, and output structure.
 - **Claude Code** — these are Claude Code skills.
 - **Python 3.10+** with a project-local `.venv` for skills that ship Python scripts (`paper-review`, `lecture-analysis`, `abstract-review`, `docx-forensics`). Per-skill dependencies are listed in their `SKILL.md` or `scripts/requirements.txt`.
 - **Pandoc + a Chromium-based browser** for `lecture-analysis` Phase 6 (PDF export only).
+- **Node 22+ and Chrome/Chromium** for `html-presentations` QA and export tools.
 
 ### Optional: paper-retrieval MCP
 
