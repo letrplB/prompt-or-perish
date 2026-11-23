@@ -17,7 +17,7 @@ import shutil
 from mint_ids import mint
 
 PACKAGE = Path(__file__).resolve().parents[1]
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 ENGINE_FILES = ["lecture.js", "player.css", "plot.js", "base.css"]
 CORE_TOOLS = ["qa.mjs", "export.mjs", "serve.py", "mint_ids.py"]
 LECTURE_JS = re.compile(r'<script src="\.\./sdk/lecture\.js[^"]*"></script>')

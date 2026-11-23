@@ -23,7 +23,7 @@
  * A message bridge to a host frame is an add-on built on these hooks, not part of the engine.
  */
 (function () {
-  const VERSION = '1.6.0';
+  const VERSION = '1.6.1';
   const scenes = {};
   const listeners = {};
   let deck = null;
@@ -62,6 +62,9 @@
   function scene(name, factory) { scenes[name] = factory; }
   // lowercase Latin letters only: Greek symbols (Δ, Ω) keep their meaning
   const lower = (t) => t.replace(/[A-ZÄÖÜ]/g, (c) => c.toLowerCase());
+  // data-title may carry _X / ^X (or _{…} / ^{…}) markup: as HTML it becomes sub/sup, as plain text the markers go
+  const titleHtml = (t) => (t || '').replace(/_\{([^}]*)\}|_([A-Za-z0-9])/g, (m, a, b) => `<sub>${a ?? b}</sub>`).replace(/\^\{([^}]*)\}|\^([A-Za-z0-9+−-])/g, (m, a, b) => `<sup>${a ?? b}</sup>`);
+  const titleText = (t) => (t || '').replace(/[_^]\{([^}]*)\}/g, '$1').replace(/[_^]([A-Za-z0-9+−-])/g, '$1');
 
   function start(meta = {}) {
     const theme = meta.theme || document.documentElement.dataset.deckTheme || 'neutral';
@@ -110,7 +113,7 @@
         api.el('div', { class: 'chrome top', 'aria-hidden': 'true' }, s,
           `<span>${meta.course || ''}</span><span class="c">${meta.code || ''} · ${meta.title || ''}${section ? ' · ' + section : ''}</span><span>${String(i + 1).padStart(2, '0')}</span>`);
         api.el('div', { class: 'chrome bot', 'aria-hidden': 'true' }, s,
-          `<span>${lower(s.dataset.title || '')}</span><span>${opt ? '<span class="opt">' + words.buffer + '</span>' : ''}</span>`);
+          `<span>${lower(titleHtml(s.dataset.title))}</span><span>${opt ? '<span class="opt">' + words.buffer + '</span>' : ''}</span>`);
       }
     });
 
@@ -199,7 +202,7 @@
     ov.innerHTML = `<h3>${home ? '<a class="home" href="' + home + '">← ' + words.home + ' (h)</a>' : ''}${meta.code || ''} · ${meta.title || ''} · ${words.overview}</h3><div class="grid"></div>`;
     slides.forEach((s, k) => {
       const a = api.el('a', { class: s.hasAttribute('data-optional') ? 'opt' : '' }, $('.grid', ov),
-        `<span class="n">${String(k + 1).padStart(2, '0')}</span>${s.dataset.title || '—'}`);
+        `<span class="n">${String(k + 1).padStart(2, '0')}</span>${titleHtml(s.dataset.title) || '—'}`);
       a.addEventListener('click', () => { ov.classList.remove('show'); show(k, 0); });
     });
     const toggleOverview = () => { ov.classList.toggle('show'); $$('a', ov).forEach((a, k) => a.classList.toggle('now', k === i)); };
@@ -281,14 +284,14 @@
       updateGhost();
       if (!presenterMode) return;
       const s = slides[i];
-      $('#p-now').textContent = (i + 1) + ' · ' + (s.dataset.title || '') + (model[i].steps ? `  (schritt ${step}/${model[i].steps})` : '');
+      $('#p-now').textContent = (i + 1) + ' · ' + titleText(s.dataset.title) + (model[i].steps ? `  (schritt ${step}/${model[i].steps})` : '');
       const n = slides[i + 1], clean = (t) => (t || '').replace(/_([A-Za-z0-9])/g, '$1'), left = model[i].steps - step;
-      $('#p-next').textContent = n ? words.next + ' · ' + (i + 2) + ' · ' + (n.dataset.title || '') : words.end;
+      $('#p-next').textContent = n ? words.next + ' · ' + (i + 2) + ' · ' + titleText(n.dataset.title) : words.end;
       $('#p-pending').textContent = left > 0 ? (english ? `${left} ${left === 1 ? 'step' : 'steps'} remaining on this slide` : `noch ${left} ${left === 1 ? 'Klick' : 'Klicks'} auf dieser Folie`) + (ghostOn ? ' · ' + words.ghost : '') : (english ? 'next click: next slide' : 'nächster Klick: neue Folie');
       $('#p-notes').textContent = clean(s.dataset.notes);
       // bridge: where the talk goes next; authored per slide as data-bridge, otherwise the next slide's kicker and title
       const kick = n?.querySelector('.kicker')?.textContent.trim();
-      $('#p-bridge').textContent = s.dataset.bridge ? '→ ' + s.dataset.bridge : n ? '→ ' + (kick ? kick + ' · ' : '') + (n.dataset.title || '') : words.end;
+      $('#p-bridge').textContent = s.dataset.bridge ? '→ ' + s.dataset.bridge : n ? '→ ' + (kick ? kick + ' · ' : '') + titleText(n.dataset.title) : words.end;
       frame.style.visibility = n ? 'visible' : 'hidden';
       $('#p-preview-play').disabled = !n || !model[i + 1].steps;
       $('#p-preview-final').disabled = !n;
