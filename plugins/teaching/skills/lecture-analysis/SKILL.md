@@ -100,6 +100,7 @@ Group contiguous slide ranges into topics (`chapter` + `[start, end]`):
 - **Dividers are strong boundary candidates.**
 - **One theme an agent can hold in one head.** "Group 14" is right; "elements" is too broad; "carbon allotropes" is a slide-level subsection inside it.
 - **Slug**: lowercase ASCII, hyphenated, ≤ 30 chars.
+- **File names** carry the topic id zero-padded to two digits (`topic-01-<slug>.md`); the `lecture-build` briefs cite that form, and the PDF export orders the files by name.
 
 `--topics N` overrides the target count.
 
@@ -148,7 +149,7 @@ INPUTS:
 - Transcript (ground truth for content): <sidecar>/<chapter>/01_slides/batch-*.md, your slides only
 - Metrics: <sidecar>/<chapter>/00_ingest/metrics.json  (words, min/median font px at 1080p,
   share of text under 18 px, images, drawings; handwriting is NOT in these numbers)
-OUTPUT: <sidecar>/02_topics/topic-<id>-<slug>.md
+OUTPUT: <sidecar>/02_topics/topic-<NN>-<slug>.md  (NN = the topic id, two digits: 01, 02, …)
 
 For EVERY slide, look at the image and judge four things:
 1. TEXT LOAD AND LEGIBILITY — how much there is to read (use the metrics), whether it can be read
@@ -269,7 +270,7 @@ difficulty, grounded in the topic's transcript. LANGUAGE: <language> — everyth
 
 LECTURE: <title>   TOPIC: <title> (#<id>), chapter <chapter>, slides <start>–<end>
 INPUT: <sidecar>/<chapter>/01_slides/batch-*.md, your slides only
-OUTPUT: <sidecar>/04_questions/topic-<id>-<slug>.questions.md
+OUTPUT: <sidecar>/04_questions/topic-<NN>-<slug>.questions.md  (NN = the topic id, two digits)
 
 Mix: 4 easy, 4 medium, 2 hard (Bloom: remember/understand · apply/analyse · evaluate/create).
 - Every question is answerable from these slides (outside knowledge only for distractors).

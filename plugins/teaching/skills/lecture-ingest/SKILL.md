@@ -54,7 +54,7 @@ Fill the prompts in `references/prompts.md` (the profile from `references/profil
 
 Choose a profile (**faithful** by default, **tutor** for AI-tutor grounding). One `Agent` per chapter composes the document from the verified transcript (synth prompt); keep its name. A **check** agent then compares document and transcript, text against text: dropped slides, changed numbers, reworded claims, additions the profile does not allow. Send its findings back to the synthesis agent with `SendMessage`.
 
-**Optional fast path:** if the `Workflow` tool is available, `scripts/ingest_workflow.js` runs the same stages pipelined across chapters (chapter B extracts while chapter A verifies). Pass `args = { chapters: [{ chapter, title, pagesDir, mirrorDir, outMd?, nPages, denseSlides }], batchSize, vars: { COURSE, LANGUAGE, SLIDE_WORD, SUBJECT_TERMS, POLICY, VOICE, FORMAT }, prompts: { extract, verify, repair, synth?, check? } }`, with the prompt texts and profile blocks copied from the two reference files; leave out `outMd` for a transcript-only run.
+**Optional fast path:** if the `Workflow` tool is available, `scripts/ingest_workflow.js` runs the same stages pipelined across chapters (chapter B extracts while chapter A verifies). Pass `args = { chapters: [{ chapter, title, pagesDir, transcriptDir, outMd?, nPages, denseSlides }], batchSize, vars: { COURSE, LANGUAGE, SLIDE_WORD, SUBJECT_TERMS, POLICY, VOICE, FORMAT }, prompts: { extract, verify, repair, synth?, check? } }`, with the prompt texts and profile blocks copied from the two reference files; leave out `outMd` for a transcript-only run.
 
 ## Output
 

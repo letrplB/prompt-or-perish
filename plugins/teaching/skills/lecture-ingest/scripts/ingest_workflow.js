@@ -11,7 +11,7 @@ export const meta = {
 
 // Optional fast path for the lecture-ingest skill; the default path runs the same stages with Agent calls.
 // args = {
-//   chapters: [ { chapter, title, pagesDir, mirrorDir, outMd?, nPages, denseSlides: [] } ],   // no outMd = transcript only
+//   chapters: [ { chapter, title, pagesDir, transcriptDir, outMd?, nPages, denseSlides: [] } ],   // no outMd = transcript only
 //   batchSize?: 6,
 //   vars: { COURSE, LANGUAGE, SLIDE_WORD, SUBJECT_TERMS, POLICY, VOICE, FORMAT },   // from the chosen profile
 //   prompts: { extract, verify, repair, synth?, check? },                           // the templates of references/prompts.md
@@ -26,7 +26,7 @@ const pad = (n) => String(n).padStart(3, '0')
 
 function fill(template, ch, extra = {}) {
   const v = {
-    ...A.vars, CHAPTER: ch.chapter, TITLE: ch.title, PAGES_DIR: ch.pagesDir, MIRROR_DIR: ch.mirrorDir, OUT_MD: ch.outMd || '', ...extra,
+    ...A.vars, CHAPTER: ch.chapter, TITLE: ch.title, PAGES_DIR: ch.pagesDir, TRANSCRIPT_DIR: ch.transcriptDir, OUT_MD: ch.outMd || '', ...extra,
   }
   return template.replace(/\{\{([A-Z0-9_]+)\}\}/g, (m, k) => (k in v ? String(v[k]) : m))
 }
@@ -103,13 +103,13 @@ const results = await pipeline(
       const issues = (check && check.issues) || []
       if (issues.length) {
         await agent(
-          `Apply these findings to ${ch.outMd} in place. The slide transcript ${ch.mirrorDir}/batch-*.md is ground truth: restore dropped content, copy numbers and claims exactly from it, mark or remove additions the profile does not allow. Do not rewrite anything else.\n\nFINDINGS:\n${JSON.stringify(issues, null, 1)}\n\nReturn a short list of the edits.`,
+          `Apply these findings to ${ch.outMd} in place. The slide transcript ${ch.transcriptDir}/batch-*.md is ground truth: restore dropped content, copy numbers and claims exactly from it, mark or remove additions the profile does not allow. Do not rewrite anything else.\n\nFINDINGS:\n${JSON.stringify(issues, null, 1)}\n\nReturn a short list of the edits.`,
           { label: `fix ${ch.chapter}`, phase: 'Chapter' })
       }
       chapterDoc = issues.length ? `written, ${issues.length} check finding(s) applied` : 'written, check clean'
     }
     return {
-      chapter: ch.chapter, transcript: ch.mirrorDir, batches: `${prev.batches_ok}/${prev.batches_total}`,
+      chapter: ch.chapter, transcript: ch.transcriptDir, batches: `${prev.batches_ok}/${prev.batches_total}`,
       handwriting_slides: prev.handwriting, verified: prev.verdicts.length,
       major_findings: prev.verdicts.filter((v) => v.severity === 'major' || v.faithful === false),
       repair_summary: prev.repair, chapter_doc: chapterDoc, outMd: ch.outMd || null,
