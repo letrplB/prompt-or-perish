@@ -24,7 +24,7 @@ Everything here was built and used in real research and teaching, then cleaned o
 | **`lecture-analysis`** | Reads the transcript for what the lecture says and looks at every slide image for how it says it: topic plan, a presentation pass (text load and legibility, figures, hierarchy and consistency, pacing and builds, plus ⚠️ errors), a didactic review of the red line, and question banks per topic. |
 | **`lecture-build`** | Builds or rebuilds a whole course as animated decks with an agent team, from existing slides or from scratch: course storyline, binding decisions and design system, slide-by-slide lecture plans, parallel builders, screenshot QA of every click, refinement with the lecturer, export, and 10-minute seminar recap decks. Worker briefs and templates included. |
 | **`html-presentations`** | The deck engine: click builds, scenes whose picture is a function of the click, a presenter view with a faint preview of the next click, offline student exports (incl. SCORM) and screenshot QA of every slide and step. Ships a neutral theme; bring your own themes and add-ons as folders. |
-| **`presentation-review`** | Four-pass deck refinement (diagnose → plan → parallel drafts → integrate), grounded in Doumont's three laws with additions from Duarte and Reynolds. Content and structure, not visual style. Works with any HTML deck. |
+| **`presentation-review`** | Four-pass deck review (audit → findings and plan → parallel drafts → integrate). The audit runs the deck's QA, recomputes every number and checks concept order, visible text and timing with two independent agents; findings carry stable IDs and nothing changes until you choose. Grounded in Doumont's three laws with additions from Duarte and Reynolds. Content, structure and correctness, not visual style. Works with any HTML deck. |
 | **`exam-solutions`** | Solution keys for `.docx` exams: parses questions and points, one agent per question, model answers and grading rubrics in the exam's language, with your approval before anything is written. |
 
 How the teaching skills fit together:
@@ -37,7 +37,7 @@ flowchart LR
   B --> C["lecture-build<br/>storyline · decisions · plans"]
   S["a syllabus<br/>(from scratch)"] --> C
   C --> D["html-presentations<br/>build · screenshot QA"]
-  D --> E["presentation-review<br/>red line, optional"]
+  D --> E["presentation-review<br/>audit + red line, optional"]
   D --> F["lecture hall<br/>presenter view"]
   D --> G["students<br/>offline / SCORM export"]
 ```

@@ -2,6 +2,11 @@
 
 Both plugins share one version line.
 
+## Unreleased
+
+### Changed
+- `presentation-review` gains an **audit** before any refinement. Pass 1 now runs the deck's QA tool and looks at every slide and step, and starts two independent read-only agents: one recomputes every number and checks facts, answer keys and figures; the other checks concept order, visible text, cross-references, the time budget and the plan diff. Pass 2 writes a findings report (blockers, what holds, content errors, misleading points, concept order, visible text, plan and timing, open decisions) with stable finding IDs, and pauses: nothing in the deck changes until the presenter chooses by ID. `--focus audit` stops there. Passes 3 and 4 act only on the chosen findings; each round appends a dated status block (fixed, re-checked, still open, deliberately left). New diagnostics D19–D32, the lens briefs and the report template are in `references/audit.md`. The review file gains a section: §2 is now Findings, and the later sections move up by one. The lens agents get the QA screenshots and the deck's modules and return unnumbered findings plus a list of what they could not check; the report closes with "Not checked", defines what counts as a blocker, folds a rule broken on many slides into one finding, and sends findings whose fix lands in another deck to the series ledger.
+
 ## 1.0.0 — 2026-11-17
 
 The repository becomes a Claude Code plugin marketplace with two plugins: `research` (paper-review, paper-miner, abstract-review, session-host, docx-forensics) and `teaching` (lecture-analysis, lecture-ingest, lecture-build, html-presentations, presentation-review, exam-solutions). Skills moved from `skills/` to `plugins/<plugin>/skills/`.

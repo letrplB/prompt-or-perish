@@ -1,20 +1,23 @@
 ---
 name: presentation-review
-description: Evaluate and refine a presentation deck through an orchestrated 4-pass workflow — diagnose the red line, manifest a concrete plan in a side-by-side MD file, dispatch topical subagents to draft per-section patch manifests, then serially apply and validate. Grounded in Doumont's three laws with additions from Duarte and Reynolds. Focuses on content and structure, not visual style. Use when the user says "/presentation-review", "review this deck", "critique these slides", "refine this presentation", or provides an HTML deck and asks for feedback.
-argument-hint: [path to deck.html] [--audience "..."] [--thesis "..."] [--focus pass1|pass2|pass3|pass4|all]
+description: Audit and refine a presentation deck through an orchestrated 4-pass workflow — diagnose the red line and verify the deck (machine QA, recomputed numbers, concept order, visible text, timing), report findings with stable IDs in a side-by-side MD file and pause for the presenter's choices, dispatch topical subagents to draft per-section patch manifests, then serially apply and validate. Can stop after the findings report (audit only, nothing changed). Grounded in Doumont's three laws with additions from Duarte and Reynolds. Covers content, structure and correctness, not visual style. Use when the user says "/presentation-review", "review this deck", "check this deck before I give it", "critique these slides", "refine this presentation", or provides an HTML deck and asks for feedback.
+argument-hint: [path to deck.html] [--audience "..."] [--thesis "..."] [--focus audit|pass1|pass2|pass3|pass4|all]
 ---
 
 # Presentation Review
 
-Diagnose, plan, and refine a slide deck through a 4-pass workflow. Output a persistent review document next to the deck; dispatch subagents to deep-dive topical sections in parallel; apply changes serially from structured patch manifests.
+Audit, plan, and refine a slide deck through a 4-pass workflow. Output a persistent review document next to the deck; verify the deck with two independent agents; dispatch subagents to deep-dive topical sections in parallel; apply changes serially from structured patch manifests.
 
-**This skill is about content and structure.** It does not critique visual style, color palette, typography, or layout — assume those are intentional. If a style choice is breaking communication (type illegibly small, visual-speech competition), flag it; otherwise, don't.
+**This skill is about content, structure and correctness.** It does not critique visual style, color palette, typography, or layout — assume those are intentional. If a style choice is breaking communication (type illegibly small, visual-speech competition, a label running through a curve), flag it; otherwise, don't.
+
+**The presenter decides.** The first two passes change nothing in the deck. They end in a findings report with stable IDs; the presenter chooses what is fixed. `--focus audit` stops there.
 
 ## When to Use
 
 Invoke when the user:
 - Says `/presentation-review` with a path
 - Provides an HTML slide deck and asks for review, critique, or refinement
+- Wants a deck checked before it is shown or released ("is everything on these slides right?")
 - Says "tighten this deck", "sharpen the story", "is the red line clear?"
 - Wants Doumont-style feedback with concrete rewrites
 
@@ -26,7 +29,8 @@ Invoke when the user:
 **Strongly recommended — ASK before proceeding if missing:**
 - **Audience** — specific. "A 20-person chemistry group at Uni X" beats "scientists".
 - **Thesis** — if the audience remembers one thing, what?
-- **Duration** — affects slide count discipline.
+- **Duration** — the real slot in minutes; the time budget is checked against it.
+- **Binding material** — where the project keeps a plan or outline of this deck, agreed decisions, learning goals, earlier review notes, and the neighbouring decks if it is part of a series. What exists is read first and overrides the general rules (references/audit.md).
 
 If audience or thesis is missing, ask once:
 > *"Before I review: (1) who exactly is this for, and (2) if they remember one thing, what should it be?"*
@@ -38,19 +42,22 @@ Do not accept "general audience"; push back and ask for specifics.
 # The 4-Pass Workflow
 
 ```
-  Pass 1 · Diagnose       (main thread, solo)
-  Pass 2 · Manifest       (main thread, solo)      → writes REVIEW.md
+  Pass 1 · Diagnose       (main thread + two read-only lens agents)   → nothing changed
+  Pass 2 · Manifest       (main thread, solo)      → findings report + plan in REVIEW.md, PAUSE
+  ─────────────────────── --focus audit ends here ───────────────────────
   Pass 3 · Execute        (parallel subagents)     → each writes manifest into REVIEW.md
-  Pass 4 · Integrate      (main thread, serial)    → applies manifests, validates
+  Pass 4 · Integrate      (main thread, serial)    → applies chosen manifests, validates, status block
 ```
 
-The persistent artifact is **`{deckname}.REVIEW.md`** — created next to the HTML. It survives across sessions; a partial review can resume from any pass.
+Passes 1 and 2 are the **audit**: they verify and diagnose, and they change nothing in the deck. Passes 3 and 4 act only on what the presenter chose at the pause.
+
+The persistent artifact is **`{deckname}.REVIEW.md`** — created next to the HTML. It survives across sessions; a partial review can resume from any pass. If the project already keeps review notes in a place of its own (a notes folder, one file per deck, a ledger across a series), write there instead and follow its naming.
 
 ---
 
 ## Pass 1 — Diagnose
 
-Solo, main thread. No subagents yet. Goal: understand the deck whole.
+Main thread, plus two read-only agents in §1.5. Goal: understand the deck whole, and establish what on it is right.
 
 ### 1.0 · Detect the deck's conventions
 Before parsing, read the deck's head, the first few slides and any linked deck config or engine docs (`deck.json`, README, an authoring guide). Record the answers at the top of §1 as **Deck conventions**. Every later pass, every subagent prompt and every manifest follows them:
@@ -62,6 +69,8 @@ Before parsing, read the deck's head, the first few slides and any linked deck c
 - **Section labels and numbering**: hard-coded (`§` spans, folios) or computed by the engine at runtime
 - **Builds and scenes**: click steps (e.g. `data-step`) and any JS scene modules that draw slide content. Changing a scene's steps means editing that module, not just the HTML.
 - **Files**: single file, or the slide file plus which modules it loads
+- **Models and QA**: a model file the numbers come from, and a QA or preview tool, if the deck has them
+- **Binding material**: the plan, decisions, project rules, earlier review notes and neighbouring decks that exist (references/audit.md, "Binding material comes first"). Note what is missing.
 
 See [Known deck conventions](#known-deck-conventions) for two common patterns. If a convention is unclear, ask the user once rather than guessing.
 
@@ -91,7 +100,22 @@ Quick sweeps, not deep dives:
 - **D14 · Closing audit** — does the close earn its weight or peter out?
 - **Rhythm** — runs of >3 same-layout slides; absence of breathers.
 
-### 1.4 · Write §1 of REVIEW.md
+### 1.4 · Machine QA, then look
+If the deck has a QA or preview tool, run it over every slide and every click step, with contact sheets, into a temporary directory. Record the command and the counts. Judge each warning against its screenshot. Then look at every slide yourself, intermediate steps of animated slides included, and at dense slides and figures at full size. Without a tool, step through the deck in a browser. Keep a separate list of what only looking found. Details: references/audit.md, "Machine QA, then look".
+
+### 1.5 · Two independent lenses
+Start two read-only agents in **one message**, so they run in parallel and neither sees the other's result or your diagnosis:
+
+- **Correctness**: recomputes every number from the deck's model or stated source, checks facts, units, answer keys and what each figure claims, and compares values across the deck and its series.
+- **Didactics and visible text**: checks concept order (first use against introduction), rendered text, cross-references, the time budget against the slot, the plan diff and whether the closing covers the goals.
+
+Use the two prompt templates in references/audit.md, and fill in the screenshot directory from 1.4 and the modules the deck loads, so the agents judge the rendered slide and not only its source. Each agent returns unnumbered findings with slide, quoted text, evidence, a concrete fix and its certainty, and a list of what it could not check; the correctness agent also returns the list of what it verified. **Recheck every claimed content error yourself** before it goes into the report: an agent's mistake reads as confidently as its finding.
+
+The lenses are the expensive part: on a deck of about 40 slides with animated scenes, each agent runs for around 15 minutes and uses several hundred thousand tokens. Tell the presenter before starting them.
+
+For a short talk with no numbers or models, the correctness lens may be a pass of your own instead of an agent. Say in the report which it was.
+
+### 1.6 · Write §1 of REVIEW.md
 
 ```markdown
 # Review: {deck title}
@@ -99,6 +123,9 @@ Quick sweeps, not deep dives:
 _Reviewed by presentation-review skill. Audience: {audience}. Thesis target: {thesis}._
 
 ## §1 · Diagnosis
+
+### Deck conventions
+(from 1.0, including the binding material found and missing)
 
 ### Summary
 One paragraph. Biggest strengths, biggest weaknesses, red line clarity.
@@ -114,9 +141,26 @@ Hand off to Pass 2 without asking for approval — Pass 2 builds on this, still 
 
 ## Pass 2 — Manifest
 
-Solo, main thread. Build the concrete plan from the diagnosis.
+Solo, main thread. Turn the diagnosis and the two lens results into a findings report, then into a concrete plan.
+
+### 2.0 · Findings report
+Merge your own diagnosis, the QA result and both lens results. Drop duplicates, and fold a rule broken on many slides into one finding with a slide list; where the lenses disagree, give both readings and your own. Write **§2 · Findings** from the template in references/audit.md, in this order:
+
+- **Machine QA** — command, counts, remaining warnings, and what only looking found
+- **Blockers** — findings that are wrong and visible to the audience, or contradict a neighbouring deck or the decisions file; one line each, by ID
+- **What holds** — the arc, the numbers that re-verify, the answer keys that are correct
+- **A · Content errors** · **B · Questionable or misleading** · **C · Concept order** · **D · Visible text** · **E · Plan and timing**
+- **Options for restructuring** — only when the findings call for it; lettered, each with what it saves and costs, one recommended
+- **Open presenter decisions** — questions with options and a recommendation
+- **Not checked** — what the QA run, the lenses and you did not cover, each with what would settle it
+
+Number the findings continuously across categories (A1–A4, B5–B11, …) and never renumber them: the presenter answers by ID ("fix A1–A4 and C12"). The IDs are yours to assign; the lenses return their findings unnumbered. Every finding carries its concrete fix. A finding whose fix lands in another deck of the series keeps its ID, is marked "fix in {deck}", and goes into the series ledger. State the numbering basis: "slide numbers follow the deck as it stands: N slides".
+
+With `--focus audit`, go straight to the pause in 2.4. Sections 2.1–2.3 follow only once the presenter has chosen.
 
 ### 2.1 · Target structure
+Needed only when findings change the deck's shape (a restructuring option, a split, a cut). A deck whose findings are all in-place fixes keeps its structure; say so in §3 in one line and skip to 2.4.
+
 Decide the final shape. For each current slide, assign one of:
 - **KEEP** — no change or only minor polish (handled by subagent)
 - **REFINE** — significant rewrite needed
@@ -126,33 +170,35 @@ Decide the final shape. For each current slide, assign one of:
 - **CUT** — remove entirely
 - **NEW** — add a new slide in position X (with brief)
 
+Prefer **skipping to cutting** when the aim is to save time: a slide marked to skip live, or moved to an optional appendix, stays available to an audience that works through the deck later. Before proposing a cut or a skip, check which later slides, exercises or closing points depend on the slide (D29).
+
 ### 2.2 · Topical scoping
 Divide the refined deck into **4–8 topical scopes**. Reuse the deck's existing group tags if they exist (e.g., Primer · Steering · Failure modes · Autonomy · Practice · Outlook · Close). Rules:
 - Each scope is **contiguous** slides (to minimise renumbering conflicts)
 - Each scope has **3–6 slides** (manageable for one agent; more = split)
 - Each scope has a clear **theme** (a subagent needs to hold one idea, not a salad)
 
-### 2.3 · Write §2 and §3 of REVIEW.md
+### 2.3 · Write §3 and §4 of REVIEW.md
 
 ```markdown
-## §2 · Target Structure
+## §3 · Target Structure
 
 (Before → After table or list. Show every slide's assigned action. New slides shown in their target position.)
 
-## §3 · Agent Assignments
+## §4 · Agent Assignments
 
 ### Agent A — Foundations  [slides 02–03, § 01–02]
 **Theme**: the mental model of what an LLM is and how reasoning sits on top.
 **Goal after refinement**: two slides that make the audience able to name the base mechanism and the scratchpad extension without reading anything.
 **Slides in scope**: 02, 03
-**Known issues (from Pass 1)**:
-- Slide 02 title is a topic, not a message.
-- Slide 03 scratchpad example is niche (SN2/E2) for mixed audience.
+**Findings in scope (from §2)**:
+- D14 · Slide 02 title is a topic, not a message.
+- C9 · Slide 03 scratchpad example is niche (SN2/E2) for mixed audience.
 **Brief**:
 - Rewrite titles as messages.
 - Verify the System-1/System-2 analogy lands for the stated audience.
 - Tighten body copy; cut anything not serving the message.
-- Deliver a patch manifest at the end of §4 under "Agent A".
+- Deliver a patch manifest at the end of §5 under "Agent A".
 
 ### Agent B — Steering  [slides 04–08, § 03–07]
 ...
@@ -161,17 +207,22 @@ Divide the refined deck into **4–8 topical scopes**. Reuse the deck's existing
 ...
 ```
 
-### 2.4 · Present the plan and PAUSE
-Show the user §1–§3 of the REVIEW.md. Ask:
-> *"Here's the plan. Proceed to Pass 3 (dispatch subagents to draft the changes)? Or adjust scopes first?"*
+### 2.4 · Present the findings and PAUSE
+Show the user the findings report (§2) and, if written, the plan (§3–§4). Lead with the blockers and the open decisions. Ask:
+> *"These are the findings; nothing in the deck is changed yet. Which do you want fixed (by ID), and how do you decide the open questions?"*
 
-Do not launch subagents until confirmed.
+Nothing is edited and no drafting subagent is launched until the presenter has answered. Record the answer in the review file: chosen IDs, decisions taken, and what is deliberately left as it is.
+
+What happens next depends on the choice:
+- **A handful of in-place fixes** (texts, values, labels): skip Pass 3. The main thread applies them as Pass 4 edits.
+- **Many fixes, new slides or a restructuring**: write §3–§4 for the chosen option if not yet done, confirm the scopes, then run Pass 3.
+- **`--focus audit`, or the presenter wants to walk through the deck first**: stop here. The review file is the result; a later round resumes from it.
 
 ---
 
 ## Pass 3 — Execute
 
-Parallel subagents. One per topical scope. All invoked in a **single message with multiple Agent tool calls** so they run concurrently.
+Parallel subagents. One per topical scope. All invoked in a **single message with multiple Agent tool calls** so they run concurrently. They draft changes for the **chosen findings** and the agreed structure, nothing else.
 
 ### 3.1 · Subagent prompt template
 
@@ -190,7 +241,10 @@ DECK CONVENTIONS: {the Deck conventions block from §1: slide element, title,
 
 Your task:
 1. Read the deck file. Locate your assigned slides.
-2. Read §3 of the REVIEW.md for your agent's brief.
+2. Read §4 of the REVIEW.md for your agent's brief, and in §2 the findings it
+   lists for your scope. Draft a fix for each of them; add `finding: <ID>` to
+   the edit. Never type a number: take it from the finding's evidence or
+   recompute it from the deck's model.
 3. Run these per-slide diagnostics on every slide in your scope:
    - D1 one-sentence message test
    - D2 title-as-message check
@@ -206,7 +260,7 @@ Your task:
 5. Produce a PATCH MANIFEST (see format below). DO NOT EDIT THE HTML.
 
 Write your manifest into REVIEW.md under the heading "### Agent X manifest"
-in §4. Follow the YAML block format exactly.
+in §5. Follow the YAML block format exactly.
 
 Style guardrails:
 - Do not redesign the visual style. Keep class names, typography choices,
@@ -223,7 +277,7 @@ Subagent type: `general-purpose` (needs Read, Write — to REVIEW.md only — an
 
 ### 3.2 · Patch manifest format (enforced)
 
-Each subagent writes one block to §4 of REVIEW.md:
+Each subagent writes one block to §5 of REVIEW.md. An edit that fixes a finding names it (`finding: D14`), so Pass 4 can report by ID what was fixed:
 
 ````markdown
 ### Agent B manifest — Steering (slides 04–08)
@@ -235,6 +289,7 @@ scope_slides: [04, 05, 06, 07, 08]
 # Existing-slide edits. Each edit must be applyable by a single Edit tool call.
 edits:
   - slide: 07
+    finding: D14          # omit if the edit comes from the scope's own D1–D7 pass
     type: title
     selector: 'slide 07, <div class="title"> first child'
     before: |
@@ -298,10 +353,10 @@ Send in one message so they execute concurrently. Wait for all to finish before 
 
 ## Pass 4 — Integrate
 
-Main thread, serial. No new subagents.
+Main thread, serial. No new subagents. Apply only what the presenter chose.
 
 ### 4.1 · Read back
-Re-read REVIEW.md §4 to collect every agent's manifest.
+Re-read REVIEW.md §5 to collect every agent's manifest. If Pass 3 was skipped (a handful of in-place fixes), the edit list is the chosen findings from §2, each with the fix it already carries.
 
 ### 4.2 · Conflict detection
 Walk every manifest and flag:
@@ -330,17 +385,29 @@ Execute the sequence. After each meaningful group of edits, re-grep for the slid
 ### 4.5 · Validation pass
 After all edits, run:
 - **Structural sanity**: slide count matches the plan; where applicable, `§` label and folio sequences are continuous, the positional notes count equals the slide count, and stable IDs are unique.
-- **Render check**: if the deck has a QA or preview tool, run it; otherwise open the deck in a browser and step through every touched slide, including its builds.
+- **Render check**: if the deck has a QA or preview tool, run it; otherwise open the deck in a browser and step through every touched slide, including its builds. Look at the screenshot of every touched slide and step; a clean exit is not a look.
+- **Numbers and references**: every changed value is recomputed, and after any insert, cut or reorder every cross-reference ("see slide N") is followed again (D19, D25).
+- **After a restructure**: re-run the concept-order check and the time sum (D26, D27).
 - **Quick D1–D2 sweep**: for every touched slide, confirm the new title is a message (or intentionally not) and the slide has one distillable message.
 - **Red line regression**: re-list new messages; does the arc still read as a story?
 
-### 4.6 · Write §5 of REVIEW.md
+### 4.6 · Write §6 of REVIEW.md
+
+Each round of changes appends one dated status block. Earlier sections and earlier blocks are not rewritten, so the file shows what was found, what was chosen and what was done.
 
 ```markdown
-## §5 · Applied Changes
+## §6 · Applied Changes
+
+### Status {date}: {what triggered the round, e.g. "after the presenter's choices"}
+
+**Fixed:** A1–A4, C12 (one line each; note where the applied text differs from the proposal).
+**Re-checked:** {QA counts; which slides and steps were looked at}.
+**Still open:** B5–B8, E21.
+**Deliberately left as they are:** D17 ({reason}).
+**Also changed:** {anything that was not a finding}.
 
 {N} slides edited. {M} new slides. {K} reorders.
-Section count: before {X} → after {Y}.
+Section count: before {X} → after {Y}. Slide numbers now: {N} slides.
 
 ### Change log
 - Slide 07 title: rewritten.
@@ -360,13 +427,22 @@ Section count: before {X} → after {Y}.
 "..." (new implicit thesis, per-slide message list)
 ```
 
-Tell the user what changed, offer a targeted next pass if anything is weak.
+Tell the user what changed and what is still open, by ID. Offer a targeted next pass if anything is weak.
+
+### 4.7 · Later rounds
+When the presenter comes back with comments, typically after clicking through the deck, treat each comment as a finding: fix it, re-run QA for the touched slides, look, and append a new status block with one bullet per comment. New findings continue the ID numbering. If a comment shows a class of error the audit missed, say so and suggest adding a check for it to the project's rules or QA tool. For a series of decks, keep the one-line-per-deck ledger described in references/audit.md.
 
 ---
 
-# Diagnostic Reference (D1–D18)
+# Diagnostic Reference (D1–D32)
 
-Shared across Pass 1 (broad) and Pass 3 (per-agent deep dive).
+Shared across Pass 1 (broad) and Pass 3 (per-agent deep dive). D1–D18 below cover message, structure and story. **D19–D32 cover correctness, rendered text and the plan**; they are spelled out in references/audit.md and are what the two lenses in §1.5 run:
+
+| | Diagnostics |
+|---|---|
+| Correctness | D19 recompute every number · D20 answer keys · D21 figures state facts · D22 one quantity, one value · D23 series consistency |
+| Rendered text | D24 rendered-text leaks · D25 cross-references · D26 defined on the slide at first use |
+| Plan and time | D27 time budget · D28 time against weight · D29 skip, do not delete · D30 plan diff · D31 goals covered · D32 builds |
 
 ## Per-slide — Message (D1–D7)
 
@@ -447,21 +523,22 @@ Respect the style. Critique content and structure, not chosen aesthetic. The ski
 # Operational notes
 
 ## Parallel vs serial (deliberate design)
-- **Parallel** is used in Pass 3 (analysis and drafting). Subagents work on disjoint scopes; they write to different headings in REVIEW.md. No file collision.
+- **Parallel** is used in Pass 1 (the two lenses) and Pass 3 (analysis and drafting). The lenses read the same deck independently and only return findings. Pass 3 subagents work on disjoint scopes; they write to different headings in REVIEW.md. No file collision.
 - **Serial** is used in Pass 4 (application). All writes to the HTML deck go through the orchestrator, one Edit at a time.
 
-Subagents **never** edit the HTML. They only write manifests into REVIEW.md. This is the invariant that makes the workflow safe.
+Subagents **never** edit the HTML. Lens agents return findings; Pass 3 agents only write manifests into REVIEW.md. This is the invariant that makes the workflow safe.
 
 ## The REVIEW.md artifact
-- Persists next to the deck as `{deckname}.REVIEW.md`.
-- Survives sessions. A user can say "continue the review from Pass 3" and the skill can resume.
-- Sections: §1 Diagnosis · §2 Target Structure · §3 Agent Assignments · §4 Patch Manifests · §5 Applied Changes.
+- Persists next to the deck as `{deckname}.REVIEW.md`, or in the place the project already uses for review notes.
+- Survives sessions. A user can say "continue the review from Pass 3" or "I walked through it, here are my comments", and the skill can resume.
+- Sections: §1 Diagnosis · §2 Findings · §3 Target Structure · §4 Agent Assignments · §5 Patch Manifests · §6 Applied Changes (one dated status block per round).
 - Each section is appended; nothing is overwritten. The file tells the story of the review itself.
+- A review file written before the findings report existed has five sections (§2 Target Structure … §5 Applied Changes). Resume it under its own numbering.
 
 ## Pause points (where the user steers)
-- Between Pass 2 and Pass 3: show the plan, confirm scopes.
+- After Pass 2: show the findings and, if written, the plan. The presenter chooses findings by ID and decides the open questions. With `--focus audit` the review ends here.
 - Between Pass 3 and Pass 4: show the aggregated manifests, let user cherry-pick which changes to apply (or apply all).
-- After Pass 4: show the change log and validation, offer targeted follow-up.
+- After Pass 4: show the status block and validation, offer targeted follow-up.
 
 ## Known deck conventions
 Two patterns this skill has been used on. Treat them as examples; §1.0 decides what the deck in front of you does.
