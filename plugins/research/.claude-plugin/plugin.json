@@ -1,6 +1,6 @@
 {
   "name": "research",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Research work with Claude Code: mine literature into schema-checked datasets (measurand vocabulary, reusable modules, vision-verified numbers), multi-agent paper review with reference verification, senior-co-author review of conference abstracts, session-host briefings, and forensic checks of .docx files for AI generation.",
   "author": {
     "name": "bastian beitzinger"

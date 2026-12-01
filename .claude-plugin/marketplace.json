@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Claude Code skills for academic work: mining and reviewing the literature, preparing to chair a session, checking documents for AI generation, and transcribing, analysing and rebuilding lecture courses as animated HTML decks.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "research",
       "source": "./plugins/research",
       "description": "Research work with Claude Code: mine literature into schema-checked datasets (measurand vocabulary, reusable modules, vision-verified numbers), multi-agent paper review with reference verification, senior-co-author review of conference abstracts, session-host briefings, and forensic checks of .docx files for AI generation.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "bastian beitzinger"
       },
@@ -31,8 +31,8 @@
     {
       "name": "teaching",
       "source": "./plugins/teaching",
-      "description": "Transcribe lecture PDFs (handwriting included) into verified transcripts, analyse how lectures present their content, build and rebuild courses as animated HTML decks with an agent team (scene engine, presenter view, screenshot QA, SCORM export), review decks for their red line, and write exam solution keys with grading rubrics.",
-      "version": "1.0.0",
+      "description": "Transcribe lecture PDFs (handwriting included) into verified transcripts, analyse how lectures present their content, build and rebuild courses as animated HTML decks with an agent team (scene engine, presenter view, screenshot QA, SCORM export), audit decks for correctness and their red line before refining them, and write exam solution keys with grading rubrics.",
+      "version": "1.1.0",
       "author": {
         "name": "bastian beitzinger"
       },
